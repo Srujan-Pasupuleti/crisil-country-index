@@ -14,7 +14,7 @@ export type PillarRow = {
   references: { title: string; publisher: string; date: string | null; url: string | null }[];
   kpis?: KpiView[];                    // framework data: the KPI evidence behind the score
 };
-export type KpiScale = { levels: KpiLevel[]; max: number };
+export type KpiScale = { levels: KpiLevel[]; min?: number; max: number };
 type Band = { label: string; min: number; max: number; fill: string; ink?: string };
 
 const diffOf = (r: PillarRow) => (r.score != null && r.median != null ? Math.round(r.score) - Math.round(r.median) : null); // from the whole numbers shown
@@ -172,7 +172,7 @@ function Detail({ r, max, kpiScale, colour, compact = false }: { r: PillarRow; m
         <>
           {/* 17px: between the pillar name (20px) and the indicator names (15px) */}
           <h4 className="mt-6 text-lead font-semibold leading-snug tracking-[-0.01em] text-ink">Indicators <span className="num">({r.kpis.length})</span></h4>
-          <div className="mt-3"><KpiBreakdown kpis={r.kpis} levels={kpiScale.levels} max={kpiScale.max} compact={compact} colour={colour} /></div>
+          <div className="mt-3"><KpiBreakdown kpis={r.kpis} levels={kpiScale.levels} min={kpiScale.min} max={kpiScale.max} compact={compact} colour={colour} /></div>
         </>
       ) : <>
       <h4 className="label mt-6 text-muted">Assessment rationale</h4>

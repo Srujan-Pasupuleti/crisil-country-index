@@ -10,6 +10,16 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Country page › Scoring scale: steps 4 and 2 added** (user request, as on the methodology
+page; not yet deployed): each indicator's scale now has one card per score, 5 High, 4,
+3 Moderate, 2, 1 Low (five across once the panel is 640px wide, a little less padding;
+stacked below). 4 and 2 show "—" until the workbook defines anchors for them. Route counts
+and "This score" now land on 4 and 2 too: a route scored 4 used to appear only in the
+"scored between the defined levels" note. A new `.lvl-2` chip shade sits between 3 and 1.
+Phones and the score drawer show indicators compactly, without the scale, as before.
+Files: `components/public/country/KpiBreakdown.tsx`, `PillarExplorer.tsx` (`min`),
+`app/globals.css` (`.kpi-scale`, `.lvl-2`).
+
 **Hero comparison: Version 5, the original in the GRA website's design language** (user
 request; comparison site only, not yet deployed): `/hero/gra` is the original hero itself
 (same content, photographic globe and hand-off into the explorer) with `look="gra"`, which

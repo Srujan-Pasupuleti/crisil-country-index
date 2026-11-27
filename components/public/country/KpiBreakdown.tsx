@@ -20,7 +20,8 @@ const levelOf = (levels: KpiLevel[], s: number | null) => (s == null ? null : le
 export const kpiScoreLabel = (levels: KpiLevel[], byRoute: boolean, s: number | null) => (byRoute ? (s == null ? null : "route average") : levelOf(levels, s));
 const share = (w: number) => `${Math.round(w * 1000) / 10}%`;
 
-export function KpiBreakdown({ kpis, levels, max, compact = false, colour = PILLAR_COLOURS[0] }: { kpis: KpiView[]; levels: KpiLevel[]; max: number; compact?: boolean; colour?: string }) {
+/** `min` is the bottom of the KPI scale (default: its lowest defined level). */
+export function KpiBreakdown({ kpis, levels, max, min, compact = false, colour = PILLAR_COLOURS[0] }: { kpis: KpiView[]; levels: KpiLevel[]; max: number; min?: number; compact?: boolean; colour?: string }) {
   if (!kpis.length) return <p className="text-ui text-muted">No KPI detail is published for this pillar.</p>;
   // each slice starts where the previous indicator's ended, so the pies read as one pie
   // of the pillar split across its rows (as on the methodology page)
@@ -74,7 +75,7 @@ export function KpiBreakdown({ kpis, levels, max, compact = false, colour = PILL
             ) : null}
 
             {!compact && s != null && (def.anchors.high || def.anchors.low) && (
-              <ScoringScale def={def} score={score} levels={levels} />
+              <ScoringScale def={def} score={score} levels={levels} min={min ?? Math.min(...levels.map((l) => l.score))} max={max} />
             )}
 
             {score && score.references.length > 0 && (
@@ -110,27 +111,31 @@ export function KpiBreakdown({ kpis, levels, max, compact = false, colour = PILL
   );
 }
 
-/** An indicator's scoring anchors as three steps, high to low as on the methodology page,
- *  each with its level chip and what it means. The step a single judgement sits on is
- *  labelled "This score" (not highlighted); a by-route indicator instead marks each step
- *  with how many routes scored it. A score between the defined levels is said in words under the steps.
- *  Text only, never colour. */
-function ScoringScale({ def, score, levels }: { def: KpiView["def"]; score: KpiScore | null; levels: KpiLevel[] }) {
+/** An indicator's scoring anchors as one step per score on the scale, high to low (5 High, 4,
+ *  3 Moderate, 2, 1 Low; user request 2026-11-27, as on the methodology page), each with its
+ *  score chip, its level name where it has one, and what it means. The workbook defines
+ *  anchors only for the named levels, so the scores between them show "—" until it does.
+ *  The step a single judgement sits on is labelled "This score" (not highlighted); a by-route
+ *  indicator instead marks each step with how many routes scored it. A score that is no step
+ *  (not a whole number) is said in words under the steps. Text only, never colour. */
+function ScoringScale({ def, score, levels, min, max }: { def: KpiView["def"]; score: KpiScore | null; levels: KpiLevel[]; min: number; max: number }) {
   const lv = [...levels].sort((a, b) => b.score - a.score);
   // the anchors are named high / moderate / low: map them onto the top, middle and bottom level
   const anchorFor = (i: number) => (i === 0 ? def.anchors.high : i === lv.length - 1 ? def.anchors.low : lv.length === 3 ? def.anchors.moderate : "");
-  const steps = lv.map((l, i) => ({ ...l, text: anchorFor(i) })).filter((x) => x.text);
+  // every whole score on the scale (just the named levels on a long scale)
+  const scores = max - min <= 6 ? Array.from({ length: max - min + 1 }, (_, i) => max - i) : lv.map((l) => l.score);
+  const steps = scores.map((n) => { const i = lv.findIndex((l) => l.score === n); return { score: n, label: i >= 0 ? lv[i].label : "", text: i >= 0 ? anchorFor(i) : "" }; });
   const routeScores = def.by_route ? (score?.routes ?? []).map((r) => r.score).filter((x): x is number => x != null) : [];
   const single = def.by_route ? null : score?.score ?? null;
   const countAt = (n: number) => routeScores.filter((x) => x === n).length;
-  const offLevel = def.by_route ? routeScores.filter((x) => !lv.some((l) => l.score === x)).length : 0;
-  const between = single != null && !lv.some((l) => l.score === single)
-    ? (() => { const above = lv.filter((l) => l.score > single).at(-1); const below = lv.find((l) => l.score < single); return above && below ? `${below.label} and ${above.label}` : null; })()
+  const offLevel = def.by_route ? routeScores.filter((x) => !steps.some((st) => st.score === x)).length : 0;
+  const between = single != null && !steps.some((st) => st.score === single)
+    ? (() => { const above = steps.filter((st) => st.score > single).at(-1); const below = steps.find((st) => st.score < single); return above && below ? `${below.label || below.score} and ${above.label || above.score}` : null; })()
     : null;
   return (
     <div className="kpi-scale-wrap mt-3">
       <p className="text-caption font-semibold text-muted">Scoring scale</p>
-      <ul className="kpi-scale">
+      <ul className="kpi-scale" style={{ "--steps": steps.length } as React.CSSProperties}>
         {steps.map((st) => {
           // label only a single judgement's step; routes spread over levels, so they get counts
           const on = !def.by_route && single === st.score;
@@ -139,18 +144,18 @@ function ScoringScale({ def, score, levels }: { def: KpiView["def"]; score: KpiS
             <li key={st.score}>
               <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                 <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-ink">
-                  <span className={`lvl lvl-${st.score}`}>{st.score}</span>{st.label}
+                  <span className={`lvl lvl-${st.score}`}>{st.score}</span>{st.label}{!st.label && <span className="sr-only">: between the named levels</span>}
                 </span>
                 {on && <span className="whitespace-nowrap text-caption font-semibold text-ink">This score</span>}
                 {def.by_route && n > 0 && <span className="text-caption font-semibold text-ink num">{n} route{n === 1 ? "" : "s"}</span>}
               </span>
-              <span className="mt-4 block text-caption leading-relaxed text-ink-2 first-letter:uppercase">{dashRanges(st.text)}</span>
+              <span className="mt-4 block text-caption leading-relaxed text-ink-2 first-letter:uppercase">{dashRanges(st.text) || "—"}</span>
             </li>
           );
         })}
       </ul>
       {between && <p className="mt-1.5 text-caption text-muted num">Scored {fmtKpi(single!)}: between {between}.</p>}
-      {offLevel > 0 && <p className="mt-1.5 text-caption text-muted num">{offLevel} route{offLevel === 1 ? "" : "s"} scored between the defined levels.</p>}
+      {offLevel > 0 && <p className="mt-1.5 text-caption text-muted num">{offLevel} route{offLevel === 1 ? "" : "s"} scored between the steps.</p>}
     </div>
   );
 }
