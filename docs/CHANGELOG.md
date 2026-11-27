@@ -10,6 +10,17 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Country rankings: the search is now a multi-select** (user request, both sites; not yet
+deployed): typing lists the matching countries (name or ISO code) with checkboxes; checking
+one or more narrows the table (and the phone list) to them, ranks still over all countries.
+Away from the field it shows the country's name when one is checked, "x selected" when more.
+Focused with nothing typed, the list shows the current selection to uncheck; it stays open
+while checking. Arrows, Enter and Escape work; the × clears the selection; the selection
+survives a trip to a country profile and back. The typed text no longer filters the table
+by itself. Menu styled like the Band / Rank by menus.
+Files: `components/public/explorer/CountryMultiSelect.tsx` (new), `Rankings.tsx`,
+`app/globals.css` (`.ms-check`).
+
 **Methodology › Indicators & scoring anchors: new design** (user request, Figma 142:78165,
 for the 3-country site; not yet deployed): each pillar card's title gains its indicator
 count; a header row lists every score on the indicator scale (5 (High), 4, 3 (Moderate), 2,

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { allBands, bandFor, formatAsOf } from "@/lib/bands";
 import { compareRanks, ranksOn, type RankChange } from "@/lib/ranking";
-import { ChevronDown, Close, Search, SortArrows } from "@/components/ui/icons";
+import { ChevronDown, SortArrows } from "@/components/ui/icons";
 import { Select } from "@/components/ui/Select";
 import { COMPOSITE, useExplorer, type SummaryCountry } from "./ExplorerContext";
+import { CountryMultiSelect } from "./CountryMultiSelect";
 import { nCountries } from "@/lib/plural";
 
 const PAGE = 25;
@@ -28,8 +29,8 @@ type Dir = "desc" | "asc";
  *  Previous ranking / Movement vs. previous (ranked only) follow the active measure too, and
  *  come from the previous assessment period's stored scores (lib/ranking.ts compareRanks):
  *  "—" with the reason whenever there is no valid comparison — never an inferred rank.
- *  Search (name or ISO code) and the band filter (on the active measure; shared with the
- *  map legend) work in both modes. Rows appear 25 at a time. Every score opens the
+ *  The country search (multi-select: check one or more countries, found by name or ISO code)
+ *  and the band filter (on the active measure; shared with the map legend) work in both modes. Rows appear 25 at a time. Every score opens the
  *  rationale drawer; a country name opens its profile directly. Columns, bands and labels all come from the workbook. */
 export function Rankings() {
   const { summary, selectedId, measure, setMeasure, measureLabel, valueOf, overview, bandFilter, setBands, openScore, activeScore } = useExplorer();
@@ -37,7 +38,7 @@ export function Rankings() {
   const bands = allBands(meta.score_bands);
   const [mode, setMode] = useState<Mode>("ranked");
   const [dir, setDir] = useState<Dir>("desc");
-  const [q, setQ] = useState("");
+  const [sel, setSel] = useState<string[]>([]); // countries checked in the search; none = all
   const [expanded, setExpanded] = useState<string | null>(null);
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
   const pendingJump = useRef<string | null>(null);
@@ -48,8 +49,8 @@ export function Rankings() {
     ...(meta.show_composite ? [{ key: COMPOSITE, label: "Composite" }] : []),
   ];
   const scoreOf = (c: SummaryCountry, key: string) => (key === COMPOSITE ? c.composite_score : c.scores[key] ?? null);
-  const n = norm(q.trim());
-  const searched = useMemo(() => countries.filter((c) => !n || norm(c.name).includes(n) || norm(c.iso_code).startsWith(n)), [countries, n]);
+  const searched = useMemo(() => (sel.length ? countries.filter((c) => sel.includes(c.country_id)) : countries), [countries, sel]);
+  const selKey = [...sel].sort().join(",");
 
   // ranks on the active measure, over every country (never just the rows on screen), and the
   // same measure's ranks in the previous period
@@ -74,7 +75,7 @@ export function Rankings() {
   }, [searched, filterBand, valueOf, meta.score_bands, mode, dir]);
 
   // how many rows are rendered: resets whenever what is being browsed changes
-  const sig = `${mode}|${measure}|${dir}|${n}|${filterBand ? [...filterBand].join(",") : ""}`;
+  const sig = `${mode}|${measure}|${dir}|${selKey}|${filterBand ? [...filterBand].join(",") : ""}`;
   const [win, setWin] = useState({ sig, count: PAGE });
   const limit = win.sig === sig ? win.count : PAGE;
   const setLimit = (count: number) => setWin({ sig, count });
@@ -114,18 +115,19 @@ export function Rankings() {
 
   // back from a country profile: restore this section's own state and scroll position
   useEffect(() => {
-    let saved: { mode: Mode; dir: Dir; q: string; count: number; y: number } | null = null;
+    let saved: { mode: Mode; dir: Dir; sel?: string[]; count: number; y: number } | null = null;
     try { saved = JSON.parse(sessionStorage.getItem(SAVED) ?? "null"); sessionStorage.removeItem(SAVED); } catch { /* storage blocked */ }
     if (!saved) return;
     // one-off restore after hydration (the page itself stays static)
     /* eslint-disable react-hooks/set-state-in-effect */
-    setMode(saved.mode); setDir(saved.dir); setQ(saved.q);
-    setWin({ sig: `${saved.mode}|${measure}|${saved.dir}|${norm(saved.q.trim())}|${bandFilter ? [...bandFilter].join(",") : ""}`, count: saved.count });
+    const savedSel = saved.sel ?? [];
+    setMode(saved.mode); setDir(saved.dir); setSel(savedSel);
+    setWin({ sig: `${saved.mode}|${measure}|${saved.dir}|${[...savedSel].sort().join(",")}|${bandFilter ? [...bandFilter].join(",") : ""}`, count: saved.count });
     /* eslint-enable react-hooks/set-state-in-effect */
     restoreY.current = saved.y;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (restoreY.current != null) { const y = restoreY.current; restoreY.current = null; requestAnimationFrame(() => window.scrollTo(0, y)); } });
-  const remember = () => { try { sessionStorage.setItem(SAVED, JSON.stringify({ mode, dir, q, count: limit, y: window.scrollY })); } catch { /* storage blocked */ } };
+  const remember = () => { try { sessionStorage.setItem(SAVED, JSON.stringify({ mode, dir, sel, count: limit, y: window.scrollY })); } catch { /* storage blocked */ } };
   const rememberRef = useRef(remember);
   useEffect(() => { rememberRef.current = remember; });
   useEffect(() => {
@@ -139,8 +141,8 @@ export function Rankings() {
     if (key === measure && !overview) setDir((d) => (d === "desc" ? "asc" : "desc"));
     else { setMeasure(key); setDir("desc"); }
   };
-  const narrowed = !!n || !!filterBand;
-  const clearAll = () => { setQ(""); setBands(null); };
+  const narrowed = sel.length > 0 || !!filterBand;
+  const clearAll = () => { setSel([]); setBands(null); };
   const singleBand = filterBand?.size === 1 ? [...filterBand][0] : null;
   const bandCounts = bands.map((b) => searched.filter((c) => { const v = valueOf(c); return v != null && bandFor(v, meta.score_bands).index === b.index; }).length);
   const rankLabel = measure === COMPOSITE ? "Composite" : measureLabel;
@@ -229,11 +231,8 @@ export function Rankings() {
             </label>
           ))}
         </div>
-        <label className="field col-span-12 flex h-11 min-w-0 items-center gap-2.5 bg-raised px-3 max-[359px]:col-span-20 lg:min-w-[200px] lg:max-w-[300px] lg:flex-1">
-          <Search size={16} className="shrink-0 text-muted" /><span className="sr-only">Search countries</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search countries…" className="min-w-0 flex-1 bg-transparent text-ui text-ink placeholder:text-muted outline-none" />
-          {q && <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="grid size-6 place-items-center text-muted hover:text-ink"><Close size={14} /></button>}
-        </label>
+        <CountryMultiSelect countries={countries} selected={sel} onChange={setSel}
+          className="col-span-12 min-w-0 max-[359px]:col-span-20 lg:min-w-[200px] lg:max-w-[300px] lg:flex-1" />
         <Select label="Band" value={singleBand != null ? String(singleBand) : filterBand ? "multi" : "all"} active={!!filterBand} minMenuWidth={260}
           onChange={(v) => setBands(v === "all" ? null : new Set([Number(v)]))} className="col-span-10 min-w-0 [&>span]:sr-only lg:w-auto lg:[&>span]:not-sr-only [&>button]:lg:w-[200px]"
           options={[
@@ -265,8 +264,8 @@ export function Rankings() {
         ))}
       </ul>
 
-      {/* A–Z: jump to a letter (hidden while searching, so the two don't fight) */}
-      {mode === "az" && !n && (
+      {/* A–Z: jump to a letter (hidden while countries are picked, so the two don't fight) */}
+      {mode === "az" && sel.length === 0 && (
         <nav aria-label="Jump to letter" className="az-nav mt-4 flex gap-0.5 overflow-x-auto [scrollbar-width:none]">
           {LETTERS.map((L) => {
             const has = letters.has(L);
@@ -281,8 +280,8 @@ export function Rankings() {
 
       {rows.length === 0 && (
         <div className="mt-8 border-y border-line py-10 text-center">
-          <p className="text-body text-ink">No countries match{n && <> “{q.trim()}”</>}{filterBand && <> in this band</>}.</p>
-          <p className="mt-1 text-small text-muted">Try another spelling or ISO code, or clear the filters.</p>
+          <p className="text-body text-ink">No countries match{sel.length > 0 && <> the selected {sel.length === 1 ? "country" : "countries"}</>}{filterBand && <> in this band</>}.</p>
+          <p className="mt-1 text-small text-muted">Change the selection or clear the filters.</p>
           <button type="button" onClick={clearAll} className="mt-4 text-small font-semibold text-link underline decoration-1 underline-offset-4">Reset filters</button>
         </div>
       )}

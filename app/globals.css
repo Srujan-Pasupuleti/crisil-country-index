@@ -610,6 +610,12 @@ button.score-cell[data-active] .rank-score { outline: 2px solid var(--indicator)
 .sel-option { transition: background-color .08s; }
 .sel-option.is-hi { background: var(--bg-sunken); }
 .sel-option[aria-selected="true"] { box-shadow: inset 2px 0 0 var(--indicator); }
+/* the rankings' multi-select country search (CountryMultiSelect): a checkbox per option,
+   its border dark enough for 3:1 against the menu, filled with the indicator when checked */
+.ms-check { display: grid; place-items: center; width: 16px; height: 16px; flex-shrink: 0; border: 1.5px solid var(--muted);
+  border-radius: 3px; color: transparent; }
+.sel-option[aria-selected="true"] .ms-check { background: var(--indicator); border-color: var(--indicator); color: var(--bg); }
+.ms-check svg { stroke-width: 4px; } /* the shared Check drawn at 12px: 1.5px, not 0.75px */
 
 /* country profile header (country/[slug]/page.tsx): compact, calm charcoal with the hero
  * grid and only a soft teal air on the right; the map card uses dark map tokens. */
