@@ -5,6 +5,7 @@ import { pillarColour } from "@/components/ui/WeightPie";
 import { ExploreCta, MethodologyCta } from "../HeroActions";
 import { nextPeriod, numberWord } from "./copy";
 import { HERO_TOPIC } from "../topic";
+import { HeroLogos } from "../HeroLogos";
 
 /** Hero option 3 · "Edition cover" (Figma 60:211 light, 68:74589 dark): headline, a line on
  *  what the index is, the two calls to action and the edition cadence on the left; this
@@ -35,11 +36,8 @@ export function HeroEdition({ summary, sample, dark = false }: { summary: IndexS
       <div id="hero-stage" data-globe="line" className="relative flex flex-1 flex-col">
       <div id="hero-intro" className="hero-edition-body">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="hero-alt-eyebrow">Global country index</p>
-            {sample && <p className="hero-alt-tag">Sample data — not a Crisil assessment</p>}
-          </div>
-          <h1 id="hero-h" className="hero-alt-title mt-4">
+          <HeroLogos />
+          <h1 id="hero-h" className="hero-alt-title mt-8">
             Global readiness, measured by the <span className="hero-alt-accent block">{HERO_TOPIC}</span>
           </h1>
           <p className="hero-alt-lead mt-6 max-w-[540px]">
@@ -49,6 +47,7 @@ export function HeroEdition({ summary, sample, dark = false }: { summary: IndexS
             <ExploreCta />
             <MethodologyCta />
           </div>
+          {sample && <p className="mt-3 text-caption text-muted">Sample data — not a Crisil assessment</p>}
           <p className="mt-8 text-small text-muted">
             Updated monthly · Next edition <span className="font-semibold text-ink-2">{formatAsOf(nextPeriod(meta.as_of))}</span>
           </p>

@@ -4,12 +4,14 @@ import { ExploreCta, HeroHalfGlobe, MethodologyCta } from "./HeroActions";
 import { HeroStars } from "./HeroStars";
 import { HeroMetrics, type HeroMetricData } from "./HeroMetrics";
 import { HERO_TOPIC } from "./topic";
+import { HeroLogos } from "./HeroLogos";
 
 /** Immersive dark hero: eyebrow, headline, one line of context, two CTAs, three index-wide
  *  metrics, and the half-globe in the lower part. On lg and up that half-globe is the
  *  Country Explorer's globe, drawn up here by ExploreWorkspace and carried down into the
  *  explorer on scroll; below lg the hero shows its own (HeroHalfGlobe).
- *  Always dark (both themes), fading into the light page below.
+ *  Always dark (both themes), fading into the light page below. At the top, the partner
+ *  logos (HeroLogos); the sample-data notice is a small line under the buttons.
  *  `look="gra"`: the hero comparison's Version 5, the same hero in the Global Renewables
  *  Alliance website's design language (styling only, globals.css "Version 5"). */
 export function Hero({ summary, sample = true, look }: { summary: IndexSummary; sample?: boolean; look?: "gra" }) {
@@ -30,9 +32,8 @@ export function Hero({ summary, sample = true, look }: { summary: IndexSummary; 
         <HeroStars />
         <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
         <div id="hero-intro" className="wrap relative z-10 pt-[clamp(36px,5.5vh,64px)] text-center">
-          <p className="hero-eyebrow">Global country index</p>
-          {sample && <p className="hero-sample mx-auto mt-3 w-fit border border-white/15 px-2.5 py-1 text-caption font-semibold text-[var(--h-ink)]">Sample data — not a Crisil assessment</p>}
-          <h1 id="hero-h" className="hero-title mx-auto mt-3 max-w-[1100px]">
+          <HeroLogos />
+          <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[1100px]">
             Understanding global readiness with the <span className="hero-accent">{HERO_TOPIC}</span>.
           </h1>
           <p className="mx-auto mt-4 max-w-[640px] text-lead leading-[1.65] text-[var(--h-muted)] sm:text-lead">
@@ -42,6 +43,8 @@ export function Hero({ summary, sample = true, look }: { summary: IndexSummary; 
             <ExploreCta />
             <MethodologyCta />
           </div>
+          {/* the sample-data notice, small, under the buttons (the logos took its place at the top) */}
+          {sample && <p className="mt-4 text-caption text-[var(--h-muted)]">Sample data — not a Crisil assessment</p>}
           <div className="mx-auto mt-[clamp(28px,4.5vh,44px)] max-w-[760px]">
             <HeroMetrics {...metrics} />
           </div>

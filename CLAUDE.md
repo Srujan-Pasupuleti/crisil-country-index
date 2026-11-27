@@ -203,8 +203,13 @@ load-bearing subset that must never be silently violated.
 - **Sample-data banner while data is placeholder.** Site-wide, persistent:
   "Sample data — not a Crisil assessment". Pair with `robots: noindex, nofollow`
   until real data lands. Controlled by `SHOW_SAMPLE_DATA_BANNER`.
+  *On the home page (user's choice, 2026-11-27):* a small line under the hero's buttons,
+  not a badge at the top (the partner logos took that place). Keep it there.
 - **No Crisil branding yet.** No logo, no brand colours, no company name in UI
   chrome until the brand kit arrives. Neutral styling only.
+  *Exception at the user's request (2026-11-27):* every hero opens with the partner lock-up
+  (`components/public/hero/HeroLogos.tsx`): the GRA logo (`public/logos/gra-logo.png`) and a
+  "CRISIL LOGO" placeholder box, to be swapped for the real Crisil logo there.
 - **Disclaimer slot, always present.** Footer block populated from
   `meta.disclaimer`. Reserve the layout space now even with placeholder text.
 - **Every published snapshot names who published it and when.** `published_by`

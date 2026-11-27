@@ -10,6 +10,19 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Hero: partner logos replace the label and the sample-data badge** (user request, Figma
+146:78169 and 152:78173; all five heroes, both sites; not yet deployed): the "Global country
+index" label and the "Sample data — not a Crisil assessment" badge give way to the GRA logo
+and a Crisil logo placeholder, 48px tall (40px on phones) with a 1×32px rule between them
+(the user's sizing). The GRA PNG (1920×1080, opaque, white bands) is cropped to its artwork
+with object-fit, served resized by next/image (no new dependency) and multiplied onto light
+grounds; on dark grounds (Original, Version 4, Version 5, and Versions 2–3 in the dark
+theme) the pair sits on a white plate, as its lettering is dark. At the user's choice the
+sample-data notice stays, as a small line under the buttons (under the search in Version 2).
+CLAUDE.md records both exceptions. Unused label/badge styles removed.
+Files: `components/public/hero/HeroLogos.tsx` (new), `public/logos/gra-logo.png` (new),
+`Hero.tsx`, `compare/HeroMeasure.tsx`, `compare/HeroEdition.tsx`, `app/globals.css`, `CLAUDE.md`.
+
 **Comparison site redeployed** (user request): crisil-hero-compare now at 618f88d, with
 Version 5's livelier band colours (checked live; the other versions keep theirs). The
 3-country site was not redeployed: this change has no visible effect there (it runs

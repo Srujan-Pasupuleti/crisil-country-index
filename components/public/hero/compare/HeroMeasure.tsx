@@ -5,6 +5,7 @@ import { pillarColour, pillarInk } from "@/components/ui/WeightPie";
 import { HeroSearch } from "./HeroSearch";
 import { numberWord } from "./copy";
 import { HERO_TOPIC } from "../topic";
+import { HeroLogos } from "../HeroLogos";
 
 /** Hero option 2 · "What we measure" (Figma 60:150): a light hero with the headline, a line
  *  on how markets are assessed and a country search on the left; the pillars and their
@@ -29,10 +30,7 @@ export function HeroMeasure({ summary, sample }: { summary: IndexSummary; sample
 
       <div className="hero-measure-body">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="hero-alt-eyebrow">Global country index</p>
-            {sample && <p className="hero-alt-tag">Sample data — not a Crisil assessment</p>}
-          </div>
+          <HeroLogos />
           <h1 id="hero-h" className="hero-alt-title mt-10">
             Understanding global readiness with the <span className="hero-alt-accent">{HERO_TOPIC}</span>.
           </h1>
@@ -42,6 +40,7 @@ export function HeroMeasure({ summary, sample }: { summary: IndexSummary; sample
           <div className="mt-10 max-w-[640px]">
             <HeroSearch summary={summary} />
           </div>
+          {sample && <p className="mt-3 text-caption text-muted">Sample data — not a Crisil assessment</p>}
         </div>
 
         {weighted.length > 0 && (

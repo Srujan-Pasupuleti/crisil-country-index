@@ -275,7 +275,6 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
   /* fade the grid out behind the text block */
   mask-image: radial-gradient(ellipse 46% 38% at 50% 26%, transparent 30%, #000 80%);
 }
-.hero-eyebrow { display: block; font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--h-muted); }
 .hero-title { font-size: var(--fs-display); line-height: 1.06; letter-spacing: -0.035em; font-weight: 700; color: var(--h-ink); text-wrap: balance; }
 .hero-accent { background: linear-gradient(100deg, #b5d94a, #3cc9c2); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -300,6 +299,26 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
 .hero-scroll:hover { color: #fff; }
 @keyframes float-down { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
 .hero-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* hero partner lock-up (HeroLogos.tsx): GRA logo | Crisil logo, 48px tall, a 1×32px rule
+ * between. The GRA PNG is cropped to its artwork (it fills the width, centred, with white
+ * bands above and below: 1920×730 of 1920×1080) and multiplied, so on a light ground its white
+ * vanishes. Dark grounds (the Original and Version 5 heroes, the dark edition cover, and the
+ * light options in the dark theme) put the pair on a white plate, as the lettering is dark.
+ * Fixed colours: the plate is always white. Phones: 40px logos. */
+.hero-logos { display: inline-flex; align-items: center; gap: 20px; vertical-align: top; }
+.hero-logo-gra { width: auto; height: 48px; aspect-ratio: 1920 / 730; object-fit: cover; mix-blend-mode: multiply; }
+.hero-logos-rule { flex-shrink: 0; width: 1px; height: 32px; background: #c4c8bb; }
+.hero-logo-crisil { display: grid; place-items: center; height: 48px; aspect-ratio: 16 / 9; background: #eceee6; color: #1f211c;
+  font-size: 11px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.hero .hero-logos, .hero-edition.is-dark .hero-logos, :root[data-theme="dark"] .hero-alt .hero-logos {
+  padding: 10px 18px; background: #fff; border-radius: 10px; box-shadow: 0 1px 2px rgb(0 0 0 / .25); }
+.hero[data-look="gra"] .hero-logos { border-radius: 15px; } /* GRA's rounder corners */
+@media (max-width: 479px) {
+  .hero-logos { gap: 14px; }
+  .hero-logo-gra, .hero-logo-crisil { height: 40px; }
+  .hero-logos-rule { height: 26px; }
+}
 
 /* ── Hero stage and the shared globe (Globe.tsx, ExploreWorkspace.tsx) ──────
  * lg and up: the stage is one viewport tall and its half-globe is the explorer's globe,
@@ -422,8 +441,6 @@ html:has(.hero-alt) body, html.tx-ready:has(.hero-alt) body { background: var(--
 .hero-alt-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .3;
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 80px 80px; background-position: 40px 20px; }
-.hero-alt-eyebrow { font-size: var(--fs-caption); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.hero-alt-tag { padding: 3px 10px; border: 1px solid var(--line-strong); background: var(--bg); font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); }
 .hero-alt-title { font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; color: var(--ink); text-wrap: balance; }
 .hero-alt-accent { background: linear-gradient(90deg, #5b8a00, #00807c); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-alt-lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--muted); }
@@ -479,7 +496,6 @@ html:has(.hero-alt) body, html.tx-ready:has(.hero-alt) body { background: var(--
 .hero-edition.is-dark { --bg: #101718; --ink: #f4f7f5; --ink-2: #dfe2d8; --muted: #a9b5b3; --line: rgb(255 255 255 / .12); --line-strong: rgb(255 255 255 / .12); --bg-sunken: #1a2324; --grid-line: rgb(255 255 255 / .1); }
 .hero-edition.is-dark .hero-figure { background: #141d1f; }
 .hero-edition.is-dark .hero-alt-accent { background-image: linear-gradient(90deg, #b5d94a, #3cc9c2); }
-.hero-edition.is-dark .hero-alt-eyebrow { color: #8b9794; }
 .hero-edition.is-dark .hero-alt-ctas .hero-btn-ghost { color: #fff; }
 
 /* the switcher between the four home pages (review build only): a bar of its own above the
@@ -545,11 +561,9 @@ html.tx-ready .explore-reveal { opacity: var(--explore-in, 1); transform: transl
   background: radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%);
 }
 .hero[data-look="gra"] .hero-grid { background-image: url(/hero/gra-lines.svg); background-size: cover; background-position: center; }
-.hero[data-look="gra"] .hero-eyebrow { color: #00bcf3; letter-spacing: .12em; }
 .hero[data-look="gra"] .hero-title { font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
 .hero[data-look="gra"] .hero-title::after { content: ""; display: block; width: 72px; height: 3px; margin: 24px auto 0; border-radius: 2px; background: #95c11f; }
 .hero[data-look="gra"] .hero-accent { background: none; color: #8cc63f; }
-.hero[data-look="gra"] .hero-sample { border-radius: 999px; padding-inline: 12px; }
 .hero[data-look="gra"] .hero-btn { border-radius: 15px; }
 .hero[data-look="gra"] .hero-btn-primary { background: #95c11f; color: #05072b; }
 .hero[data-look="gra"] .hero-btn-primary:hover { background: #a6d12f; }
