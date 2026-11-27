@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Batch redeployed to both preview sites** (user request): now at 42aa6ae: hero comparison
+Version 5 (crisil-hero-compare) and the five-step scoring scale on country pages
+(crisil-country-index-sigma), each checked on the live site. Production unchanged.
+
 **Country page › Scoring scale: steps 4 and 2 added** (user request, as on the methodology
 page; not yet deployed): each indicator's scale now has one card per score, 5 High, 4,
 3 Moderate, 2, 1 Low (five across once the panel is 640px wide, a little less padding;
