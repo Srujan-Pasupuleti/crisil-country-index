@@ -570,6 +570,65 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
     radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
 }
 
+/* ── Version 5, the rest of the home page (user request 2026-11-27: "the entire homepage") ──
+ * Everything around the GRA hero in the same design language: GRA's cool slate neutrals for
+ * the site's warm greys, blue links and markers, section headings in GRA blue at semibold in
+ * one colour (no gradient word) with the 150×2px lime rule 20px under them (as on
+ * globalrenewablesalliance.org), rounded lime buttons with navy text, 10px corners on fields,
+ * toggles and menus, the score distribution on a full-width slate band with the line texture,
+ * and the closing card in the hero's navy. Dark theme: the same on GRA navy. Score-band
+ * colours are data and stay as they are.
+ * Scoped with :has() to the page that carries the Version 5 hero, so no other page and no
+ * other version changes. Contrast (light): ink 15:1, muted 6:1, blue 5.9:1, lime-ink eyebrow
+ * 5.9:1 on white; (dark) ink 18:1, muted 8:1, blue heading 9:1 on the navy. */
+:root:not([data-theme="dark"]):has(.hero[data-look="gra"]) {
+  --ink: #1d2733; --ink-2: #353535; --muted: #586373;
+  --bg-sunken: #eef2f7; --line: #e2e8f0; --line-strong: #c5cfdc;
+  --link: #0069b3; --indicator: #0069b3; --focus: #0069b3; --tab-active-bg: #eaf3fa; --seg-on-bg: #0069b3;
+  --gra-heading: #0069b3; --gra-band: #eef2f7; --gra-lines: url(/hero/gra-lines-light.svg);
+  --gra-composite: #e8f1f9; --gra-composite-rule: #8fb6dc;
+}
+:root[data-theme="dark"]:has(.hero[data-look="gra"]) {
+  --bg: #060923; --bg-raised: #0b1030; --bg-sunken: #0d1335; --ink: #f2f5fb; --ink-2: #d3d9e8; --muted: #9aa5c3;
+  --line: #1b2249; --line-strong: #2a3363; --link: #5cc8f5; --indicator: #00bcf3; --focus: #00bcf3; --tab-active-bg: #10193f;
+  --explore-bg: #060923; --seg-on-bg: #f2f5fb;
+  --gra-heading: #6cc3f5; --gra-band: #0a0f2e; --gra-lines: url(/hero/gra-lines.svg);
+  --gra-composite: #0f1b40; --gra-composite-rule: #2f5a8a;
+}
+:root:has(.hero[data-look="gra"]) { --btn-bg: #95c11f; --btn-ink: #05072b; --btn-box: transparent; }
+/* section labels and headings */
+:root:has(.hero[data-look="gra"]) .eyebrow { color: var(--brand-ink); }
+:root:has(.hero[data-look="gra"]) :is(#explore-h, #rankings-h, #dist-h) { color: var(--gra-heading); font-weight: 600; letter-spacing: -0.01em; }
+:root:has(.hero[data-look="gra"]) :is(#explore-h, #rankings-h, #dist-h, #method-h)::after { content: ""; display: block; width: 150px; height: 2px; margin-top: 20px; background: #95c11f; }
+:root:has(.hero[data-look="gra"]) :is(#explore-h, #rankings-h, #dist-h) .grad-text { background: none; color: inherit; }
+/* buttons: GRA's rounded lime, label and arrow together */
+:root:has(.hero[data-look="gra"]) .btn { border-radius: 15px; gap: 8px; padding: 6px 14px 6px 20px; }
+:root:has(.hero[data-look="gra"]) .btn:hover { background: #a6d12f; box-shadow: none; }
+:root:has(.hero[data-look="gra"]) .btn .box { width: 20px; background: none; }
+/* fields, toggles, menus, chips: softened corners */
+:root:has(.hero[data-look="gra"]) :is(.field, .seg-toggle) { border-radius: 10px; overflow: hidden; }
+:root:has(.hero[data-look="gra"]) :is(.view-toggle, .map-controls) { border-radius: 10px; } /* their tooltips sit outside: no clipping */
+:root:has(.hero[data-look="gra"]) .view-toggle label:first-child .view-toggle-btn { border-radius: 9px 0 0 9px; }
+:root:has(.hero[data-look="gra"]) .view-toggle label:last-child .view-toggle-btn { border-radius: 0 9px 9px 0; }
+:root:has(.hero[data-look="gra"]) .map-controls > :first-child { border-radius: 9px 9px 0 0; }
+:root:has(.hero[data-look="gra"]) .map-controls > :last-child { border-radius: 0 0 9px 9px; }
+:root:has(.hero[data-look="gra"]) .sel-menu:not(.is-sheet) { border-radius: 12px; }
+:root:has(.hero[data-look="gra"]) .score-chip { border-radius: 6px; }
+:root:has(.hero[data-look="gra"]) .rank-table { --composite-bg: var(--gra-composite); --composite-rule: var(--gra-composite-rule); }
+/* the score distribution on a full-width slate band with the line texture (GRA's alternating
+   white and slate sections); main clips the band's sideways reach, so the page never scrolls sideways */
+:root:has(.hero[data-look="gra"]) main { overflow-x: clip; }
+:root:has(.hero[data-look="gra"]) #distribution { position: relative; isolation: isolate; margin-top: clamp(1rem, 3vw, 2rem); padding-block: clamp(3rem, 6vw, 4.5rem); }
+:root:has(.hero[data-look="gra"]) #distribution::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw);
+  background: var(--gra-lines) center / cover no-repeat, var(--gra-band); }
+/* the closing card in the hero's navy, with the line texture for the grid and GRA's button */
+:root:has(.hero[data-look="gra"]) .closing { --ink-2: #c3cbe0; --muted: #9aa5c3; --focus: #00bcf3;
+  background: radial-gradient(70% 120% at 85% 0%, rgb(11 42 92 / .7), transparent 70%), #05072b; }
+:root:has(.hero[data-look="gra"]) .closing-grid { background-image: url(/hero/gra-lines.svg); background-size: cover; background-position: center; }
+:root:has(.hero[data-look="gra"]) .closing .hero-btn { border-radius: 15px; }
+:root:has(.hero[data-look="gra"]) .closing .hero-btn-primary { justify-content: center; gap: 8px; padding: 0 22px; color: #05072b; }
+:root:has(.hero[data-look="gra"]) .closing .hero-btn-primary .box { width: auto; height: auto; background: none; }
+
 /* score distribution: one segmented bar (ScoreDistribution.tsx) */
 .dist-seg { transition: opacity .25s ease, flex-grow .5s var(--ease-out-expo), box-shadow .2s; }
 .dist-seg[data-dim] { opacity: .45; }

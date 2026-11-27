@@ -25,7 +25,8 @@ load-bearing subset that must never be silently violated.
   - `crisil-hero-compare.vercel.app`: the same with `HERO_COMPARE=1`: five home pages
     (Original, Version 2 "What we measure", Version 3 "Edition cover", Version 4 the dark
     edition cover, Version 5 the original in the Global Renewables Alliance website's design
-    language: `Hero look="gra"`, styling only, "Version 5" in globals.css) switched from a bar
+    language: `Hero look="gra"`, styling only; the whole home page follows it through CSS
+    scoped with `:root:has(.hero[data-look="gra"])`, "Version 5" in globals.css) switched from a bar
     above the page (`lib/hero-compare.ts`, `components/public/hero/compare/`). Links that
     leave the home page are turned off there (`HomeOnlyLinks`). Off everywhere else:
     `/hero/*` is not found.

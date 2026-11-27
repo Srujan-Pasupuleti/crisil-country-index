@@ -10,6 +10,18 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Hero comparison Version 5: the whole home page in the GRA style** (user request: "not
+just the hero"; comparison site only, not yet deployed). On the page with the Version 5
+hero only (CSS scoped with `:root:has(.hero[data-look="gra"])`, so nothing else changes):
+GRA's cool slate neutrals, blue links and selection markers; section headings in GRA blue
+at semibold, one colour, with GRA's 150×2px lime rule under them; rounded lime buttons with
+navy text (explorer panel, distribution, score drawer); 10px corners on fields, toggles and
+map controls, 12px menus, 6px score chips; a light-blue composite column; the score
+distribution on a full-width slate band with the line texture (new light version,
+`public/hero/gra-lines-light.svg`); the closing card in the hero's navy with the texture and
+GRA button. Dark theme: the same on GRA navy. Score-band colours (data) unchanged.
+Files: `app/globals.css` ("Version 5, the rest of the home page"), `public/hero/gra-lines-light.svg`, `CLAUDE.md`.
+
 **Batch redeployed to both preview sites** (user request): now at 42aa6ae: hero comparison
 Version 5 (crisil-hero-compare) and the five-step scoring scale on country pages
 (crisil-country-index-sigma), each checked on the live site. Production unchanged.
