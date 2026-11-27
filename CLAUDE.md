@@ -22,10 +22,13 @@ load-bearing subset that must never be silently violated.
 - **Two preview sites on Vercel, team `unthinkable3`** (Vercel login on this Mac: account
   `pasupuletisrujan-3525`; it is separate from the Claude account):
   - `crisil-country-index-sigma.vercel.app`: the site as it is, with the 3-country data.
-  - `crisil-hero-compare.vercel.app`: the same with `HERO_COMPARE=1`: four home pages
+  - `crisil-hero-compare.vercel.app`: the same with `HERO_COMPARE=1`: five home pages
     (Original, Version 2 "What we measure", Version 3 "Edition cover", Version 4 the dark
-    edition cover) switched from a bar above the page (`lib/hero-compare.ts`,
-    `components/public/hero/compare/`). Off everywhere else: `/hero/*` is not found.
+    edition cover, Version 5 the original in the Global Renewables Alliance website's design
+    language: `Hero look="gra"`, styling only, "Version 5" in globals.css) switched from a bar
+    above the page (`lib/hero-compare.ts`, `components/public/hero/compare/`). Links that
+    leave the home page are turned off there (`HomeOnlyLinks`). Off everywhere else:
+    `/hero/*` is not found.
   - Neither has a database or admin; each shows the published 3-country version plus the May
     2026 placeholder period, copied (names/emails/file names scrubbed) into
     `.data/deploy/<site>/.data/admin`. Changing their data means updating that copy.

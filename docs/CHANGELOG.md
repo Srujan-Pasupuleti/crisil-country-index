@@ -10,6 +10,21 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Hero comparison: Version 5, the original in the GRA website's design language** (user
+request; comparison site only, not yet deployed): `/hero/gra` is the original hero itself
+(same content, photographic globe and hand-off into the explorer) with `look="gra"`, which
+only restyles it after globalrenewablesalliance.org: deep navy instead of charcoal (the
+scrolling backdrop too), a flowing line texture instead of the grid (an original drawing,
+`public/hero/gra-lines.svg`), Open Sans semibold headline with GRA's short lime rule under
+it, GRA campaign colours for the eyebrow (cyan) and topic (green), rounded lime buttons with
+navy text (GRA's white-on-lime fails contrast). No GRA logo, imagery or copy; Open Sans
+kept (their site uses it for headings; Roboto body and the brand's Futura PT not added).
+The switcher now centres the current version on phones, where five no longer fit.
+Files: `components/public/hero/Hero.tsx` (`look`), `HomePage.tsx`, `lib/hero-compare.ts`,
+`app/(public)/hero/gra/page.tsx` (new), `compare/SwitcherInView.tsx` (new),
+`compare/HeroSwitcher.tsx`, `app/globals.css` ("Version 5"), `public/hero/gra-lines.svg`,
+`CLAUDE.md`.
+
 **Batch deployed to both preview sites** (user request): crisil-country-index-sigma and
 crisil-hero-compare now run `batch/2026-11-27` at 4c91ec0: the "Corporate Sourcing Index"
 headlines, the Indicators & scoring anchors redesign and the multi-select country search

@@ -1,4 +1,5 @@
 import { HERO_VARIANTS, type HeroVariant } from "@/lib/hero-compare";
+import { SwitcherInView } from "./SwitcherInView";
 
 /** Review builds only (HERO_COMPARE=1): a bar above the page (in the flow, so it
  *  never covers the hero) with a segmented control that moves between the four home pages, one per hero option. Plain <a> links, so
@@ -16,6 +17,7 @@ export function HeroSwitcher({ current }: { current: HeroVariant }) {
           </li>
         ))}
       </ul>
+      <SwitcherInView />
     </nav>
   );
 }

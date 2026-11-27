@@ -9,8 +9,10 @@ import { HERO_TOPIC } from "./topic";
  *  metrics, and the half-globe in the lower part. On lg and up that half-globe is the
  *  Country Explorer's globe, drawn up here by ExploreWorkspace and carried down into the
  *  explorer on scroll; below lg the hero shows its own (HeroHalfGlobe).
- *  Always dark (both themes), fading into the light page below. */
-export function Hero({ summary, sample = true }: { summary: IndexSummary; sample?: boolean }) {
+ *  Always dark (both themes), fading into the light page below.
+ *  `look="gra"`: the hero comparison's Version 5, the same hero in the Global Renewables
+ *  Alliance website's design language (styling only, globals.css "Version 5"). */
+export function Hero({ summary, sample = true, look }: { summary: IndexSummary; sample?: boolean; look?: "gra" }) {
   const { meta, countries } = summary;
   // the topic (topic.ts) is highlighted; the rest stays white
 
@@ -22,14 +24,14 @@ export function Hero({ summary, sample = true }: { summary: IndexSummary; sample
     <>
     {/* one backdrop for the whole hand-off: charcoal at the top blending to the explorer's
         sage as the page scrolls (--bg-mix, set by ExploreWorkspace). No band, no edge. */}
-    <div aria-hidden className="tx-backdrop" />
-    <section id="hero" aria-labelledby="hero-h" className="hero relative isolate overflow-clip">
+    <div aria-hidden className="tx-backdrop" data-look={look} />
+    <section id="hero" aria-labelledby="hero-h" className="hero relative isolate overflow-clip" data-look={look}>
       <div id="hero-stage" className="hero-stage relative">
         <HeroStars />
         <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
         <div id="hero-intro" className="wrap relative z-10 pt-[clamp(36px,5.5vh,64px)] text-center">
           <p className="hero-eyebrow">Global country index</p>
-          {sample && <p className="mx-auto mt-3 w-fit border border-white/15 px-2.5 py-1 text-caption font-semibold text-[var(--h-ink)]">Sample data — not a Crisil assessment</p>}
+          {sample && <p className="hero-sample mx-auto mt-3 w-fit border border-white/15 px-2.5 py-1 text-caption font-semibold text-[var(--h-ink)]">Sample data — not a Crisil assessment</p>}
           <h1 id="hero-h" className="hero-title mx-auto mt-3 max-w-[1100px]">
             Understanding global readiness for <span className="hero-accent">{HERO_TOPIC}</span>.
           </h1>

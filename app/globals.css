@@ -533,6 +533,43 @@ html.tx-ready .explore-reveal { opacity: var(--explore-in, 1); transform: transl
   html.tx-ready .hero-grid, html.tx-ready .hero canvas.stars { opacity: 1; }
 }
 
+/* ── Version 5 (hero comparison only): the original hero in the Global Renewables Alliance
+ * website's design language. Same content, globe and hand-off (Hero look="gra"); only the
+ * look changes: GRA's deep navy for the charcoal, a flowing line texture (an original drawing,
+ * public/hero/gra-lines.svg) for the grid, Open Sans semibold headings with GRA's short lime
+ * rule under them, GRA campaign colours for the accents (cyan eyebrow, green topic), and its
+ * rounded lime buttons (with navy text: GRA's white-on-lime is under 3:1).
+ * Contrast on the navy: ink 18:1, muted 10:1, green 9:1, cyan 8:1, navy on lime 9:1. */
+.hero[data-look="gra"] {
+  --h-bg: #05072b; --h-bg-2: #080b36; --h-muted: #b6bfd8; --h-teal: #00bcf3; --focus: #00bcf3;
+  background: radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%);
+}
+.hero[data-look="gra"] .hero-grid { background-image: url(/hero/gra-lines.svg); background-size: cover; background-position: center; }
+.hero[data-look="gra"] .hero-eyebrow { color: #00bcf3; letter-spacing: .12em; }
+.hero[data-look="gra"] .hero-title { font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
+.hero[data-look="gra"] .hero-title::after { content: ""; display: block; width: 72px; height: 3px; margin: 24px auto 0; border-radius: 2px; background: #95c11f; }
+.hero[data-look="gra"] .hero-accent { background: none; color: #8cc63f; }
+.hero[data-look="gra"] .hero-sample { border-radius: 999px; padding-inline: 12px; }
+.hero[data-look="gra"] .hero-btn { border-radius: 15px; }
+.hero[data-look="gra"] .hero-btn-primary { background: #95c11f; color: #05072b; }
+.hero[data-look="gra"] .hero-btn-primary:hover { background: #a6d12f; }
+.hero[data-look="gra"] .hero-btn-primary .box { background: none; }
+.hero[data-look="gra"] .hero-btn-ghost { border-color: rgb(255 255 255 / .55); }
+.hero[data-look="gra"] .hero-btn-ghost:hover { border-color: #fff; background: #fff; color: #05072b; }
+@media (min-width: 640px) {
+  /* GRA's buttons: label and arrow together, no arrow box */
+  .hero[data-look="gra"] .hero-btn { height: 48px; }
+  .hero[data-look="gra"] .hero-btn-primary { justify-content: center; gap: 8px; padding: 0 24px; }
+  .hero[data-look="gra"] .hero-btn-primary .box { width: auto; height: auto; }
+}
+/* the shared scrolling backdrop and the phone hand-off, from the navy instead of the charcoal */
+html.tx-ready .tx-backdrop[data-look="gra"] { background: color-mix(in oklab, var(--explore-bg) calc(var(--bg-mix, 0) * 100%), #05072b); }
+html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%); }
+@media (max-width: 1023.98px) {
+  html.tx-ready .hero[data-look="gra"] { background: linear-gradient(180deg, transparent calc(100% - 180px), var(--explore-bg) 100%),
+    radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
+}
+
 /* score distribution: one segmented bar (ScoreDistribution.tsx) */
 .dist-seg { transition: opacity .25s ease, flex-grow .5s var(--ease-out-expo), box-shadow .2s; }
 .dist-seg[data-dim] { opacity: .45; }

@@ -25,7 +25,7 @@ export async function HomePage({ hero = "original" }: { hero?: HeroVariant }) {
   return (
     <ExplorerProvider summary={summary}>
       {heroCompare() && <><HeroSwitcher current={hero} /><HomeOnlyLinks /></>}
-      {hero === "original" ? <Hero summary={summary} sample={sample} />
+      {hero === "original" || hero === "gra" ? <Hero summary={summary} sample={sample} look={hero === "gra" ? "gra" : undefined} />
         : hero === "measure" ? <HeroMeasure summary={summary} sample={sample} />
         : <HeroEdition summary={summary} sample={sample} dark={hero === "edition-dark"} />}
 
