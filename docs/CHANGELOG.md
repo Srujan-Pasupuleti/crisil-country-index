@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Batch redeployed to both preview sites** (user request): both now at 52f5694: the shorter
+scale note beside the strip on the methodology page and the one-box "Contact Us"; each
+checked on the live sites (all five comparison versions). Production unchanged.
+
 **Scale note shorter, strip beside it; "Contact Us" in one box** (user request; both sites;
 not yet deployed): the scale strip's line now ends "…and 1 (Low)." (the clause about 4 and 2
 removed; the strip shows them). On the methodology page the line sits on the left and the
