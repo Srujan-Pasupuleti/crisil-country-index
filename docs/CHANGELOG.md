@@ -10,6 +10,11 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Batch redeployed to both preview sites** (user request): now at d715bb3: the reworded hero
+headlines (both sites), the scoring-scale side sheet with its button on phones too
+(country pages), and Version 5's whole page in the GRA style (comparison site); each
+checked on the live sites. Production unchanged.
+
 **Hero headlines reworded around the index name** (user's choice of the options suggested;
 both sites; not yet deployed): "readiness for Corporate Sourcing Index" read as if the index
 were the thing to be ready for. Now: Original, Versions 2 and 5 "Understanding global
