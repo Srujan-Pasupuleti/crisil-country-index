@@ -10,6 +10,11 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Batch redeployed to both preview sites** (user request): both now at e04adf3: the partner
+logos in every hero (sample notice under the buttons), the contact section with the dummy
+emails, and the 5-to-1 scale strip with three-level tables and sheets; each checked on the
+live sites (all five comparison versions). Production unchanged.
+
 **Scoring scale: 4 and 2 out of the tables, the whole 1–5 scale shown instead** (user
 request; both sites; not yet deployed): the methodology's indicator tables and the country
 page's scoring-scale sheet go back to the anchored levels only (5 High, 3 Moderate, 1 Low;
