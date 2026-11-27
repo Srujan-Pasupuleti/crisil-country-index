@@ -10,6 +10,11 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Comparison site redeployed** (user request): crisil-hero-compare now at 618f88d, with
+Version 5's livelier band colours (checked live; the other versions keep theirs). The
+3-country site was not redeployed: this change has no visible effect there (it runs
+d715bb3); production unchanged.
+
 **Version 5: livelier band colours** (user request; comparison site only, not yet
 deployed): each step of the band ramp in `lib/bands.ts` is now a CSS variable with the
 same colour as its fallback (`var(--band-3, #699F6C)`), so every other page renders exactly
