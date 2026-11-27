@@ -10,6 +10,12 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Scoring scale button on phones too** (user request; not yet deployed): the country page's
+compact phone view now shows each indicator's "Scoring scale" button; the sheet fills the
+screen there. The score drawer still leaves it out (`KpiBreakdown` `scale` prop, default
+off when compact; `PillarExplorer` turns it on).
+Files: `components/public/country/KpiBreakdown.tsx`, `PillarExplorer.tsx`.
+
 **Country page: the scoring scale moves into a side sheet** (user request; not yet
 deployed): under each indicator, a "Scoring scale" button replaces the five inline cards and
 opens a side sheet (the score drawer's modal dialog: Escape or a click outside closes it,

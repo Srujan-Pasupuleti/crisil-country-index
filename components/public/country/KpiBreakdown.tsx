@@ -21,8 +21,10 @@ const levelOf = (levels: KpiLevel[], s: number | null) => (s == null ? null : le
 export const kpiScoreLabel = (levels: KpiLevel[], byRoute: boolean, s: number | null) => (byRoute ? (s == null ? null : "route average") : levelOf(levels, s));
 const share = (w: number) => `${Math.round(w * 1000) / 10}%`;
 
-/** `min` is the bottom of the KPI scale (default: its lowest defined level). */
-export function KpiBreakdown({ kpis, levels, max, min, compact = false, colour = PILLAR_COLOURS[0] }: { kpis: KpiView[]; levels: KpiLevel[]; max: number; min?: number; compact?: boolean; colour?: string }) {
+/** `min` is the bottom of the KPI scale (default: its lowest defined level). `scale` shows each
+ *  indicator's "Scoring scale" button; by default only when not compact (the country page
+ *  asks for it in its compact phone view too; the score drawer leaves it out). */
+export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = !compact, colour = PILLAR_COLOURS[0] }: { kpis: KpiView[]; levels: KpiLevel[]; max: number; min?: number; compact?: boolean; scale?: boolean; colour?: string }) {
   if (!kpis.length) return <p className="text-ui text-muted">No KPI detail is published for this pillar.</p>;
   // each slice starts where the previous indicator's ended, so the pies read as one pie
   // of the pillar split across its rows (as on the methodology page)
@@ -75,7 +77,7 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, colour =
               </p>
             ) : null}
 
-            {!compact && s != null && (def.anchors.high || def.anchors.low) && (
+            {scale && s != null && (def.anchors.high || def.anchors.low) && (
               <ScoringScaleSheet name={def.name} steps={scaleSteps(def, levels, min ?? Math.min(...levels.map((l) => l.score)), max)} />
             )}
 
