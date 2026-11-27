@@ -1,0 +1,40 @@
+import { showSampleNotice, summarise } from "@/lib/data";
+import { getSiteSnapshot } from "@/lib/preview";
+import { heroCompare, type HeroVariant } from "@/lib/hero-compare";
+import { ExplorerProvider } from "@/components/public/explorer/ExplorerContext";
+import { ExploreWorkspace } from "@/components/public/explorer/ExploreWorkspace";
+import { Rankings } from "@/components/public/explorer/Rankings";
+import { ScoreDistribution } from "@/components/public/explorer/ScoreDistribution";
+import { NotPublished } from "@/components/public/NotPublished";
+import { Hero } from "@/components/public/hero/Hero";
+import { HeroMeasure } from "@/components/public/hero/compare/HeroMeasure";
+import { HeroEdition } from "@/components/public/hero/compare/HeroEdition";
+import { HeroSwitcher } from "@/components/public/hero/compare/HeroSwitcher";
+import { HomeOnlyLinks } from "@/components/public/hero/compare/HomeOnlyLinks";
+
+/** The home page: a hero, then the explorer, rankings and distribution. `hero` picks the
+ *  hero; only "original" is used on the real site — the others exist for the hero
+ *  comparison build (lib/hero-compare.ts), which also shows the switcher and turns off
+ *  every link that leaves the home page (HomeOnlyLinks). */
+export async function HomePage({ hero = "original" }: { hero?: HeroVariant }) {
+  const snapshot = await getSiteSnapshot();
+  if (!snapshot) return <NotPublished />;
+  const summary = summarise(snapshot);
+  const sample = showSampleNotice(snapshot.meta);
+
+  return (
+    <ExplorerProvider summary={summary}>
+      {heroCompare() && <><HeroSwitcher current={hero} /><HomeOnlyLinks /></>}
+      {hero === "original" ? <Hero summary={summary} sample={sample} />
+        : hero === "measure" ? <HeroMeasure summary={summary} sample={sample} />
+        : <HeroEdition summary={summary} sample={sample} dark={hero === "edition-dark"} />}
+
+      <ExploreWorkspace />
+
+      <div className="section-pad"><Rankings /></div>
+
+      <ScoreDistribution />
+
+    </ExplorerProvider>
+  );
+}

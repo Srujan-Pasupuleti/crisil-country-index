@@ -8,7 +8,134 @@ To catch edits nobody has logged yet: `scripts/changes.sh` lists files changed s
 log was last brought up to date (`scripts/changes.sh diff` for the full diff). After
 logging them, run `scripts/changes.sh mark`.
 
+## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
+
+**Everything since 9908cca grouped into one batch, to deploy together** (user request):
+all the entries below down to 9908cca (hero comparison build and its home-only links,
+methodology CFE note, globe and edition-cover work, the preview deploy script and its fix)
+are one commit on branch `batch/2026-11-27`. Not pushed or merged: merging into `main` and
+pushing deploys the original production site; `scripts/deploy-preview.sh both` redeploys
+the two preview sites. `Claude outputs/` stays out of git.
+
 ## 2026-11-27 · Claude Code session · uncommitted
+
+**Hero comparison build: links that leave the home page are turned off** (user request:
+the review should stay on the home page). On the four home pages, only when
+`HERO_COMPARE=1`: every link to another page (About/Explore methodology, the pillars
+figure, country names in the rankings, "View country profile" in the panel, the score
+drawer's full-assessment link, outside links such as sources and the Earth image credit)
+keeps its look but takes no pointer, is `aria-disabled` and out of the tab order; clicks
+that still reach one are cancelled. In-page links (#map, #rankings, skip link) and the
+switcher still work. The Version 2 hero search now selects the country in the explorer
+and scrolls there instead of opening its profile. The real site is unchanged. Deployed to
+crisil-hero-compare.vercel.app (user request).
+Files: `components/public/hero/compare/HomeOnlyLinks.tsx` (new), `HeroSearch.tsx`,
+`components/public/HomePage.tsx`, `app/globals.css`.
+
+**Fix: `deploy-preview.sh` stopped before deploying the 3-country site** (found running
+`both` at the user's request): macOS's bash 3.2 treats an empty array as unset under
+`set -u`, and the country site has no build settings, so `"${flags[@]}"` aborted with
+"unbound variable". Now `${flags[@]+"${flags[@]}"}`. Made on branch
+`fix/deploy-preview-empty-env`.
+Files: `scripts/deploy-preview.sh`.
+
+**One-command redeploy of the preview sites, for working from another Claude account**
+(user request): each site's Vercel project link, scrubbed dataset and build settings moved
+from a temporary folder into git-ignored `.data/deploy/{country,compare}/`;
+`scripts/deploy-preview.sh country|compare|both [--dry]` rebuilds the clean upload folder
+and deploys (dry run checked: identical to the hand-built uploads). CLAUDE.md gains a
+"Hosted previews and the hero comparison" section for the next session.
+Files: `scripts/deploy-preview.sh` (new), `CLAUDE.md`.
+
+**Both hosted previews redeployed with the current code** (user request): the 3-country
+site (crisil-country-index-sigma.vercel.app, comparison off) and the hero comparison site
+(crisil-hero-compare.vercel.app, `HERO_COMPARE=1`), both from clean copies of the working
+tree with the same two scrubbed datasets; this brings the CFE note and everything since
+9908cca to the 3-country site.
+
+**Methodology › About: what carbon-free electricity means** (user request, Figma 131:75615):
+under the index description, a lime-tinted note (12% brand on the page, #f2f8e4; 16px
+padding) with a 24px leaf icon and "Carbon-free Electricity: Carbon-free electricity (CFE)
+is electrical power generated from sources that produce no carbon dioxide emissions during
+operation…" in 13px. Fixed wording, like the other methodology notes. New `Leaf` icon (the
+Phosphor outline exported from the Figma icon set).
+Files: `app/(public)/methodology/page.tsx`, `components/ui/icons.tsx`, `app/globals.css` (`.cfe-note`).
+
+**Edition covers: the globe stays behind the hero** (user request): the travelling globe
+(the explorer's, z 1) was drawn over the see-through hero, so its lines crossed the
+cards, the sample tag and the methodology button. From lg the edition hero is now layered
+above it (z 2, still see-through), and the sample tag has its own background. Comparison
+site redeployed.
+Files: `app/globals.css`.
+
+**Line globe keeps its outline** (user request): in the line look the sphere's round edge
+had faded with the shaded sphere; the limb circle is now its own layer (`.gl-rim`) that
+stays, a little stronger while the line look is on. Unchanged elsewhere (it fades with the
+photographic Earth as before). Comparison site redeployed.
+Files: `components/public/explorer/Globe.tsx`, `app/globals.css`.
+
+**Hero comparison: top bar, one travelling line globe, smooth dark fade** (user request):
+- The switcher is a bar of its own above the page (in the flow, never over a hero), with
+  the options named Original, Version 2, Version 3 and Version 4.
+- Versions 3 and 4 have one globe: on large screens the explorer's own globe stands in for
+  the hero's line drawing (#hero-stage[data-globe="line"]), centred behind the hero at the
+  drawing's size, drawn as faint outlines (new `--line` blend in the globe styles), and on
+  scroll moves down into the explorer and fills in — the original's hand-off with a line
+  look instead of the photographic Earth. Below lg the static drawing stays (no travel,
+  as the original's phone layout).
+- Version 4 fades from dark to the explorer's light ground like the original: from lg the
+  original's scrolling backdrop; below lg the hero's last 180px turn into the light ground.
+Files: `lib/hero-compare.ts`, `components/public/HomePage.tsx`,
+`components/public/hero/compare/{HeroEdition,HeroSwitcher}.tsx`,
+`components/public/explorer/ExploreWorkspace.tsx`, `app/globals.css`.
+
+**Hero options: floating Earth fixed; line globe kept** (user request): the photographic
+Earth that floated over the option heroes came from in-app navigation: switching from
+Original kept the original home page mounted (hidden), and the new page's explorer found
+its hero and flew its globe towards it. The switcher now uses plain links (a full page
+load per option), so each option starts clean. The edition covers' line-drawn globe,
+briefly removed by a misreading, is restored (it becomes the explorer's globe on the next
+screen), and the extra top padding the original hero had in the comparison build is
+removed, so the original looks as it did. Comparison site redeployed.
+Files: `components/public/hero/compare/HeroSwitcher.tsx`, `components/public/hero/compare/HeroEdition.tsx`,
+`app/globals.css`, `public/hero/*.svg`.
+
+**Hero comparison build: the original home page and three hero options** (user request,
+Figma page "Hero — current + refined"): four home pages switched with a segmented control
+pinned to the top of the window — `/` (original), `/hero/measure` ("What we measure",
+60:150), `/hero/edition` ("Edition cover", 60:211) and `/hero/edition-dark` (68:74589).
+Only when `HERO_COMPARE=1` (lib/hero-compare.ts); otherwise the three pages are not found
+and there is no switcher, so the real site is unchanged. The options are built from the
+published data (pillars and weights, countries assessed, band split, reporting period
+and next edition) and never name or score a single country; their pillar weights use
+`PILLAR_INK` (pillar colours darkened for text, ≥3:1 as large text). The home page is now
+one `HomePage` component taking the hero; the explorer skips the globe hand-off when the
+page has no original hero (no `#hero-stage`). The country search gains an optional hero
+size with a Search button. New icons CalendarBlank and ArrowsClockwise; the edition
+cover's line-drawn globe is in `public/hero/` (light and dark, from Figma). The option
+copy ("A monthly assessment of how ready each market is for corporate procurement of
+round-the-clock clean power…") is fixed in code, as designed. Deployed as a separate
+Vercel project, crisil-hero-compare (Unthinkable team), at
+https://crisil-hero-compare.vercel.app, with the same 3-country data as the preview site.
+Files: `lib/hero-compare.ts`, `components/public/HomePage.tsx`,
+`components/public/hero/compare/*` (new), `app/(public)/page.tsx`,
+`app/(public)/hero/{measure,edition,edition-dark}/page.tsx` (new),
+`components/public/explorer/ExploreWorkspace.tsx`, `components/public/CountryCombobox.tsx`,
+`components/ui/icons.tsx`, `components/ui/WeightPie.tsx`, `public/hero/*.svg`,
+`app/globals.css`.
+
+**Deployed commit 9908cca as a separate design-preview site** (user request): a new
+Vercel project `crisil-country-index` under the Unthinkable team, at
+https://crisil-country-index-sigma.vercel.app, built from a clean export of the commit
+(no workbooks, PDFs or `.env`). First deployed with the bundled 196-country sample;
+then, at the user's request, redeployed with only the local site's data: the published
+3-country version (Nov 2026) and the May 2026 placeholder period it compares against,
+copied into the deploy copy's `.data/admin` with uploader names, emails, file names and
+validation notes blanked. The deploy copy's `next.config.ts` also traces `.data/admin` into
+the server functions. Nothing of this is in the repo. Sample notice and noindex as locally.
+No database or admin sign-in there, so `/admin` is unavailable; data changes mean
+redeploying. The original project (crisil-country-index.vercel.app, another account) is
+unchanged; 9908cca is not yet pushed to GitHub.
 
 **Indicator sources as badges** (user request): each source under "Sources" (title ·
 publisher, linked when the workbook gives a URL) is a square badge with a white fill and

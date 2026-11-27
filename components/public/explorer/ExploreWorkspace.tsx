@@ -38,6 +38,9 @@ export function ExploreWorkspace() {
   const [view, setView] = useState<View>("globe");
   const [arrived, setArrived] = useState(true);
   const [heroBlend, setHeroBlend] = useState(1); // 0 hero presentation … 1 explorer camera
+  // the hero's globe look: "photo" (the original's Earth) or "line" (a hero option whose
+  // line-drawn globe becomes this globe: #hero-stage[data-globe="line"])
+  const [lineHero, setLineHero] = useState(false);
   const [desktop, setDesktop] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [panelOpen, setPanelOpen] = useState(true);
@@ -84,6 +87,14 @@ export function ExploreWorkspace() {
     const layout = () => {
       const stage = document.getElementById("hero-stage"), intro = document.getElementById("hero-intro"), fl = flyer.current;
       if (!stage || !intro || !fl) return;
+      if (stage.dataset.globe === "line") {
+        // the line globe sits centred behind the hero, as large as the design's drawing
+        // (a 1000px square, the sphere 83% of it; at most 140% of the window's width)
+        const r = Math.min(1000, window.innerWidth * 1.4) * 0.4167;
+        drop = -stage.offsetHeight / 2;
+        size = r / (0.47 * Math.min(fl.offsetWidth, fl.offsetHeight));
+        return;
+      }
       const cy = stage.offsetHeight;
       const room = cy - (intro.offsetTop + intro.offsetHeight + 40); // intro to fold, with breathing room
       const r = Math.max(200, Math.min(room * 1.34, stage.offsetWidth * 0.48));
@@ -103,12 +114,12 @@ export function ExploreWorkspace() {
     const apply = () => {
       raf = 0;
       const fl = flyer.current, sl = slot.current, map = document.getElementById("map"), stage = document.getElementById("hero-stage");
-      if (!fl || !sl || !map || !stage) return;
+      if (!fl || !sl || !map) return; // no stage: a hero without the globe hand-off (hero options)
       const root = document.documentElement, hint = scrollHint.current, intro = document.getElementById("hero-intro");
       const end = map.getBoundingClientRect().top + window.scrollY - headerHeight();
       let k = end > 0 ? Math.min(1, Math.max(0, window.scrollY / end)) : 1;
       if (reduce.matches) k = k < 0.5 ? 0 : 1;
-      const travel = mq.matches && !expandedRef.current;
+      const travel = mq.matches && !expandedRef.current && !!stage;
       const out = smooth(0, 0.3, k), mix = smooth(0.4, 0.66, k), reveal = travel ? smooth(0.8, 0.95, k) : 1;
       root.style.setProperty("--hero-out", out.toFixed(3));
       root.style.setProperty("--bg-mix", mix.toFixed(3));
@@ -120,7 +131,7 @@ export function ExploreWorkspace() {
       map.querySelectorAll<HTMLElement>(".explore-reveal:not(#explore-head)").forEach((el) => { el.inert = reveal < 0.5; });
 
       if (!travel) {
-        fl.style.transform = ""; fl.style.setProperty("--photo", "0"); setArrived(true); setHeroBlend(1);
+        fl.style.transform = ""; fl.style.setProperty("--photo", "0"); fl.style.setProperty("--line", "0"); setArrived(true); setHeroBlend(1);
         if (hint) hint.style.visibility = "hidden";
         // the hand-over: compositor-only (opacity, translate, scale in CSS); still under
         // reduced motion — both globes simply stay where they are
@@ -130,11 +141,14 @@ export function ExploreWorkspace() {
         return;
       }
       const e = smooth(0, 0.82, k);
-      const st = stage.getBoundingClientRect(), sr = sl.getBoundingClientRect();
+      const st = stage!.getBoundingClientRect(), sr = sl.getBoundingClientRect();
       const dx = st.left + st.width / 2 - (sr.left + sr.width / 2);
       const dy = st.bottom + drop - (sr.top + sr.height / 2);
       fl.style.transform = `translate(${dx * (1 - e)}px, ${dy * (1 - e)}px) scale(${size + (1 - size) * e})`;
-      fl.style.setProperty("--photo", String(1 - smooth(0.36, 0.66, k)));
+      // the hero look fades into the explorer globe: photographic Earth, or line drawing
+      const line = stage!.dataset.globe === "line";
+      fl.style.setProperty(line ? "--line" : "--photo", String(1 - smooth(0.36, 0.66, k)));
+      fl.style.setProperty(line ? "--photo" : "--line", "0");
       setArrived(k >= ARRIVED);
       // the drawn camera: exactly the hero's early on, the visitor's once in place
       setHeroBlend(Math.round(smooth(0.35, 0.82, k) * 400) / 400);
@@ -147,7 +161,7 @@ export function ExploreWorkspace() {
       }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(apply); };
-    const onResize = () => { setDesktop(mq.matches); layout(); measureMobile(); apply(); };
+    const onResize = () => { setDesktop(mq.matches); setLineHero(document.getElementById("hero-stage")?.dataset.globe === "line"); layout(); measureMobile(); apply(); };
 
     onResize();
     flyer.current?.setAttribute("data-ready", "");
@@ -261,7 +275,7 @@ export function ExploreWorkspace() {
             <div ref={slot} data-view={view} data-arrived={arrived || undefined} className="explorer-viewer">
               <div ref={flyer} data-arrived={arrived || undefined} className="globe-fly">
                 <Globe ref={globeRef} items={globeItems} {...geoProps} mode={arrived ? "explore" : "intro"}
-                  onActivate={enterExplorer} label="Explore countries on the globe" photo={desktop && !expanded} controls heroBlend={heroBlend} />
+                  onActivate={enterExplorer} label="Explore countries on the globe" photo={desktop && !expanded && !lineHero} controls heroBlend={heroBlend} />
               </div>
               <div className="flat-layer" inert={!flat}>
                 <WorldMap ref={mapRef} items={items} {...geoProps} metricLabel={measureLabel} />

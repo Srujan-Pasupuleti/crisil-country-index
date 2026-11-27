@@ -1,5 +1,5 @@
 "use client";
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { bandFor, fmtScore } from "@/lib/bands";
 import type { ScopeCountry, ScoreBand } from "@/lib/types";
 import { Search } from "@/components/ui/icons";
@@ -13,15 +13,18 @@ const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
  *  assessment scope without scores (`unavailable`) are listed after the assessed matches, as
  *  "Assessment not yet available" — shown, but not selectable: there is nothing to open. */
 export function CountryCombobox({
-  countries, unavailable = [], bands, onSelect, autoFocus, placeholder = "Find a country", className = "", size = "md", showCount = true,
+  countries, unavailable = [], bands, onSelect, autoFocus, placeholder = "Find a country", className = "", size = "md", showCount = true, submitLabel,
 }: {
   countries: CountryOption[]; unavailable?: ScopeCountry[]; bands: ScoreBand[]; onSelect: (c: CountryOption) => void;
-  autoFocus?: boolean; placeholder?: string; className?: string; size?: "md" | "lg" | "toolbar"; showCount?: boolean;
+  autoFocus?: boolean; placeholder?: string; className?: string; size?: "md" | "lg" | "toolbar" | "hero"; showCount?: boolean;
+  /** "hero": a tall search field with a button (`submitLabel`) that opens the best match */
+  submitLabel?: string;
 }) {
   const id = useId();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
 
   const results = useMemo(() => {
     const n = norm(q.trim());
@@ -41,10 +44,10 @@ export function CountryCombobox({
   return (
     <div className={`relative ${className}`}>
       <label htmlFor={`${id}-in`} className="sr-only">{placeholder}</label>
-      <div className={`field flex items-center gap-3 bg-raised px-4 ${size === "lg" ? "h-14" : size === "toolbar" ? "h-12" : "h-11"}`}>
+      <div className={size === "hero" ? "hero-search" : `field flex items-center gap-3 bg-raised px-4 ${size === "lg" ? "h-14" : size === "toolbar" ? "h-12" : "h-11"}`}>
         <Search className="shrink-0 text-muted" />
         <input
-          id={`${id}-in`} role="combobox" aria-expanded={showList} aria-controls={`${id}-list`} aria-autocomplete="list"
+          ref={input} id={`${id}-in`} role="combobox" aria-expanded={showList} aria-controls={`${id}-list`} aria-autocomplete="list"
           aria-activedescendant={showList && results[active] ? `${id}-o${active}` : undefined}
           autoFocus={autoFocus} autoComplete="off" spellCheck={false} placeholder={placeholder} value={q}
           className="min-w-0 flex-1 self-stretch bg-transparent text-body text-ink placeholder:text-muted focus:outline-none"
@@ -58,7 +61,10 @@ export function CountryCombobox({
             else if (e.key === "Escape" && q) { e.stopPropagation(); setQ(""); }
           }}
         />
-        {showCount && <span className="hidden text-caption text-muted sm:inline num">{nCountries(countries.length)}</span>}
+        {showCount && size !== "hero" && <span className="hidden text-caption text-muted sm:inline num">{nCountries(countries.length)}</span>}
+        {submitLabel && (
+          <button type="button" className="hero-search-btn" onClick={() => { const c = results[active] ?? results[0]; if (c) pick(c); else input.current?.focus(); }}>{submitLabel}</button>
+        )}
       </div>
       {showList && (
         <ul id={`${id}-list`} role="listbox" aria-label="Countries" className="absolute inset-x-0 top-full z-30 mt-1 max-h-80 overflow-auto border border-line bg-raised py-1 shadow-lift">

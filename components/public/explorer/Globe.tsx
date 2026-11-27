@@ -399,8 +399,9 @@ export function Globe({ ref, items, bands, neutral, activeBands, selectedId, onS
               <path d={drawing.coast} stroke="var(--globe-coast)" strokeWidth=".85" />
             </g>
           </g>
-          {/* a crisp limb, so the sphere's edge reads against the page */}
-          {viewZoom < 1.02 && <circle cx={w / 2} cy={h / 2} r={R} fill="none" stroke="var(--globe-coast)" strokeOpacity=".35" strokeWidth="1" className="gl-light" pointerEvents="none" />}
+          {/* a crisp limb, so the sphere's edge reads against the page — and, in a hero option's
+              line look (--line), the drawing's outline (.gl-rim stays when the sphere fades) */}
+          {viewZoom < 1.02 && <circle cx={w / 2} cy={h / 2} r={R} fill="none" stroke="var(--globe-coast)" strokeOpacity=".35" strokeWidth="1" className="gl-rim" pointerEvents="none" />}
         </svg>
       )}
       {/* atmosphere between the land and the interactive marks */}

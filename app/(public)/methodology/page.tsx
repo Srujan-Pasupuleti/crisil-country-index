@@ -9,7 +9,7 @@ import { Prose } from "@/components/public/Prose";
 import { NotPublished } from "@/components/public/NotPublished";
 import { SectionNav } from "@/components/public/methodology/SectionNav";
 import { StickyPageHead } from "@/components/public/methodology/StickyPageHead";
-import { Bank, ChevronDown, ChevronRight, Database, FadersHorizontal, FileCheck, Files, GlobeGrid, Info, Scales, Search, Stack } from "@/components/ui/icons";
+import { Bank, ChevronDown, ChevronRight, Database, Leaf, FadersHorizontal, FileCheck, Files, GlobeGrid, Info, Scales, Search, Stack } from "@/components/ui/icons";
 
 /* The page's sections, in order (Figma: Crisil, node 16:72019). The left-hand tabs and the
  * sections below are both built from this list, so they can't drift apart. */
@@ -111,6 +111,15 @@ export default async function MethodologyPage() {
               </div>
             )}
           </div>
+          {/* Figma 131:75615: what "carbon-free electricity" means, under the description.
+           * Fixed wording, like the other methodology notes. */}
+          <p className="cfe-note">
+            <Leaf size={24} className="shrink-0 text-[#5b8a00]" />
+            <span className="text-small leading-[19.5px] text-ink-2">
+              <strong className="mr-1 font-semibold">Carbon-free Electricity:</strong>
+              Carbon-free electricity (CFE) is electrical power generated from sources that produce no carbon dioxide emissions during operation. Unlike “renewable energy,” which focuses on naturally replenished sources, carbon-free electricity includes both renewables and other zero-carbon or low-carbon firm sources.
+            </span>
+          </p>
         </Section>
 
         <Section id="scoring">

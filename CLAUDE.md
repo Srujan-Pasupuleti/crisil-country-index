@@ -17,6 +17,32 @@ load-bearing subset that must never be silently violated.
 - The log is committed with the code, and the repo is public: describe code and wording
   only, never client data.
 
+## Hosted previews and the hero comparison (from 2026-11-27)
+
+- **Two preview sites on Vercel, team `unthinkable3`** (Vercel login on this Mac: account
+  `pasupuletisrujan-3525`; it is separate from the Claude account):
+  - `crisil-country-index-sigma.vercel.app`: the site as it is, with the 3-country data.
+  - `crisil-hero-compare.vercel.app`: the same with `HERO_COMPARE=1`: four home pages
+    (Original, Version 2 "What we measure", Version 3 "Edition cover", Version 4 the dark
+    edition cover) switched from a bar above the page (`lib/hero-compare.ts`,
+    `components/public/hero/compare/`). Off everywhere else: `/hero/*` is not found.
+  - Neither has a database or admin; each shows the published 3-country version plus the May
+    2026 placeholder period, copied (names/emails/file names scrubbed) into
+    `.data/deploy/<site>/.data/admin`. Changing their data means updating that copy.
+- **To update them:** make the change, then `scripts/deploy-preview.sh country|compare|both`
+  (run it in the user's Terminal, where the Vercel login works; `--dry` builds the upload
+  folder without deploying). It uploads only tracked/not-ignored files plus the site's
+  git-ignored setup in `.data/deploy/` — never `.env*`, workbooks or PDFs. Builds take 10–30
+  minutes. It deploys the working tree, committed or not.
+- **The original production site** (`crisil-country-index.vercel.app`, another Vercel
+  account, auto-deploys from GitHub `main`) is NOT updated by this: everything since
+  `ced7b98` is unpushed (`9908cca` is committed locally; later work is uncommitted).
+- **Versions 3 & 4 globe:** on lg the explorer's own globe stands in for the hero's line
+  drawing (`#hero-stage[data-globe="line"]`, `--line` blend in the globe CSS) and travels into
+  the explorer like the original's photo Earth; below lg the static SVG in `public/hero/`
+  shows. The switcher uses plain `<a>` links on purpose (in-app navigation kept the previous
+  home page mounted and its globe hand-off ran on the next page).
+
 ## State of the build (last session ended 2026-08-12)
 
 - **BUILD_PLAN Phases 0–6 are complete and verified**: data layer, template +
