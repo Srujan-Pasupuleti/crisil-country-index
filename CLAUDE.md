@@ -209,7 +209,9 @@ load-bearing subset that must never be silently violated.
   chrome until the brand kit arrives. Neutral styling only.
   *Exception at the user's request (2026-11-27):* every hero opens with the partner lock-up
   (`components/public/hero/HeroLogos.tsx`): the GRA logo (`public/logos/gra-logo.png`) and a
-  "CRISIL LOGO" placeholder box, to be swapped for the real Crisil logo there.
+  "CRISIL LOGO" placeholder box, to be swapped for the real Crisil logo there. The home page
+  also ends with both partners' contact details (`components/public/ContactStrip.tsx`, after
+  the closing card): emails still "To be confirmed", filled in that file's `CONTACTS`.
 - **Disclaimer slot, always present.** Footer block populated from
   `meta.disclaimer`. Reserve the layout space now even with placeholder text.
 - **Every published snapshot names who published it and when.** `published_by`

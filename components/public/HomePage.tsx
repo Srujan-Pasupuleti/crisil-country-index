@@ -11,6 +11,8 @@ import { HeroMeasure } from "@/components/public/hero/compare/HeroMeasure";
 import { HeroEdition } from "@/components/public/hero/compare/HeroEdition";
 import { HeroSwitcher } from "@/components/public/hero/compare/HeroSwitcher";
 import { HomeOnlyLinks } from "@/components/public/hero/compare/HomeOnlyLinks";
+import { ClosingSection } from "@/components/public/ClosingSection";
+import { ContactStrip } from "@/components/public/ContactStrip";
 
 /** The home page: a hero, then the explorer, rankings and distribution. `hero` picks the
  *  hero; only "original" is used on the real site — the others exist for the hero
@@ -34,6 +36,11 @@ export async function HomePage({ hero = "original" }: { hero?: HeroVariant }) {
       <div className="section-pad"><Rankings /></div>
 
       <ScoreDistribution />
+
+      {/* the closing card, then the partners' contact details (the layout's closing card
+          skips the home pages so these two stay together, in this order) */}
+      <ClosingSection home />
+      <ContactStrip />
 
     </ExplorerProvider>
   );

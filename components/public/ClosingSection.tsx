@@ -6,10 +6,14 @@ import { ArrowUpRight } from "@/components/ui/icons";
 /** The closing card on every public page: the methodology introduction on a dark,
  *  inset surface (no site footer: the embedding host provides its own). Not shown on
  *  /methodology, which needs no link to itself; that page carries the full disclaimer.
+ *  The home pages ("/" and the hero comparison's /hero/*) render their own (`home`), so the
+ *  partner contacts can follow it (HomePage, ContactStrip); the layout's copy skips them.
  *  usePathname is safe here — unlike useSearchParams it does not push the markup out
  *  of the static HTML. */
-export function ClosingSection() {
-  if (usePathname().startsWith("/methodology")) return null;
+export function ClosingSection({ home = false }: { home?: boolean }) {
+  const path = usePathname();
+  if (path.startsWith("/methodology")) return null;
+  if (!home && (path === "/" || path.startsWith("/hero/"))) return null;
   return (
     <div className="wrap pb-[clamp(2rem,4vw,3rem)]">
       <section aria-labelledby="method-h" className="closing">

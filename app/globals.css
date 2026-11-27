@@ -620,8 +620,8 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
 :root:not([data-theme="dark"]):has(.hero[data-look="gra"]) :is(.rank-score:not(.is-composite), .legend-chip) { --chip-mix: 65%; }
 /* section labels and headings */
 :root:has(.hero[data-look="gra"]) .eyebrow { color: var(--brand-ink); }
-:root:has(.hero[data-look="gra"]) :is(#explore-h, #rankings-h, #dist-h) { color: var(--gra-heading); font-weight: 600; letter-spacing: -0.01em; }
-:root:has(.hero[data-look="gra"]) :is(#explore-h, #rankings-h, #dist-h, #method-h)::after { content: ""; display: block; width: 150px; height: 2px; margin-top: 20px; background: #95c11f; }
+:root:has(.hero[data-look="gra"]) :is(#explore-h, #rankings-h, #dist-h, #contact-h) { color: var(--gra-heading); font-weight: 600; letter-spacing: -0.01em; }
+:root:has(.hero[data-look="gra"]) :is(#explore-h, #rankings-h, #dist-h, #method-h, #contact-h)::after { content: ""; display: block; width: 150px; height: 2px; margin-top: 20px; background: #95c11f; }
 :root:has(.hero[data-look="gra"]) :is(#explore-h, #rankings-h, #dist-h) .grad-text { background: none; color: inherit; }
 /* buttons: GRA's rounded lime, label and arrow together */
 :root:has(.hero[data-look="gra"]) .btn { border-radius: 15px; gap: 8px; padding: 6px 14px 6px 20px; }
@@ -636,6 +636,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
 :root:has(.hero[data-look="gra"]) .map-controls > :last-child { border-radius: 0 0 9px 9px; }
 :root:has(.hero[data-look="gra"]) .sel-menu:not(.is-sheet) { border-radius: 12px; }
 :root:has(.hero[data-look="gra"]) .score-chip { border-radius: 6px; }
+:root:has(.hero[data-look="gra"]) .contact-card { border-radius: 20px; }
 :root:has(.hero[data-look="gra"]) .rank-table { --composite-bg: var(--gra-composite); --composite-rule: var(--gra-composite-rule); }
 /* the score distribution on a full-width slate band with the line texture (GRA's alternating
    white and slate sections); main clips the band's sideways reach, so the page never scrolls sideways */
@@ -716,6 +717,14 @@ button.score-cell[data-active] .rank-score { outline: 2px solid var(--indicator)
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 90%);
           mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 90%); }
 .closing-cta:hover .box { transform: translate(2px, -2px); }
+
+/* partner contacts (ContactStrip.tsx): two cards after the home page's closing card, each
+ * with its logo (40px; the hero lock-up's logo styles), name, email and website. The GRA
+ * logo's lettering is dark, so in the dark theme the logo sits on a small white plate. */
+.contact-card { padding: 24px; border: 1px solid var(--line); background: var(--bg); }
+.contact-logo { display: inline-flex; align-items: center; }
+.contact-logo :is(.hero-logo-gra, .hero-logo-crisil) { height: 40px; }
+:root[data-theme="dark"] .contact-logo { padding: 8px 12px; background: #fff; border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { .closing-cta:hover .box { transform: none; } }
 
 /* Select (components/ui/Select.tsx): trigger + anchored listbox */

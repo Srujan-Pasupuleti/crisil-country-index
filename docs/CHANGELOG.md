@@ -10,6 +10,18 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Home page: partner contact details** (user request, option 1 of the placements suggested;
+all five versions, both sites; not yet deployed): a "Contact" strip after the "How the
+scores are built" card, one card each for the Global Renewables Alliance and Crisil: logo,
+name, email and website. The emails are not supplied yet ("To be confirmed"); websites are
+the public ones (globalrenewablesalliance.org, crisil.com). Details live in `CONTACTS` in the
+component. To keep the strip after the closing card, the home pages render their own closing
+card and the layout's copy skips them (other pages unchanged). On the comparison build email
+links stay usable (HomeOnlyLinks exempts mailto:/tel:), website links are off like the rest.
+Version 5: GRA heading and rounder cards; dark theme: logos on a white plate.
+Files: `components/public/ContactStrip.tsx` (new), `ClosingSection.tsx`, `HomePage.tsx`,
+`hero/compare/HomeOnlyLinks.tsx`, `app/globals.css`, `CLAUDE.md`.
+
 **Hero: partner logos replace the label and the sample-data badge** (user request, Figma
 146:78169 and 152:78173; all five heroes, both sites; not yet deployed): the "Global country
 index" label and the "Sample data — not a Crisil assessment" badge give way to the GRA logo
