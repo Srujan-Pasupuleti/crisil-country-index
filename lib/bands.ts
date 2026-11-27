@@ -13,12 +13,16 @@ import type { ScoreBand } from "./types";
  * changing the band. Not red-to-green, per TECH_SPEC §10. */
 // 2026-11-26: every step deepened (previously #DCE8D6 #B5D4A0 #86B988 #378176 #17645E) so the
 // bands read more clearly on white; the middle band now meets 3:1 against white (WCAG 1.4.11).
+// 2026-11-27: each fill is a CSS variable with the ramp colour as its fallback, so one page can
+// restyle the bands in CSS alone (the hero comparison's Version 5, globals.css). Nothing else
+// defines --band-1…5, so every other page shows exactly these colours. A restyle must keep
+// each step's lightness side, so the ink named here stays readable on it.
 const RAMP = [
-  { fill: "#C6DBBC", ink: "#1F211C" },
-  { fill: "#9CC487", ink: "#1F211C" },
-  { fill: "#699F6C", ink: "#1F211C" },
-  { fill: "#2C7066", ink: "#FFFFFF" },
-  { fill: "#145B55", ink: "#FFFFFF" },
+  { fill: "var(--band-1, #C6DBBC)", ink: "#1F211C" },
+  { fill: "var(--band-2, #9CC487)", ink: "#1F211C" },
+  { fill: "var(--band-3, #699F6C)", ink: "#1F211C" },
+  { fill: "var(--band-4, #2C7066)", ink: "#FFFFFF" },
+  { fill: "var(--band-5, #145B55)", ink: "#FFFFFF" },
 ] as const;
 
 export type Band = ScoreBand & { index: number; fill: string; ink: string };

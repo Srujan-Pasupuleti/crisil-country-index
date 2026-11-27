@@ -596,6 +596,14 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
   --gra-composite: #0f1b40; --gra-composite-rule: #2f5a8a;
 }
 :root:has(.hero[data-look="gra"]) { --btn-bg: #95c11f; --btn-ink: #05072b; --btn-box: transparent; }
+/* livelier band colours (user request): the same lime → green → teal order and lightness
+   sides as lib/bands.ts, more saturated (pale lime, GRA-leaning green, clear teal), so each
+   step's ink still holds: dark ink ≥5:1 on 1–3, white ≥4.7:1 on 4 and 5.9:1 on 5; the middle
+   step keeps 3:1 against white. Every chip, bar, legend, map and globe fill follows, as they
+   read --band-N. The pillar chips and legend keys take more of the colour too (65%, was 45%;
+   dark ink ≥5:1 on every tint). */
+:root:has(.hero[data-look="gra"]) { --band-1: #d3e9a0; --band-2: #a6d45a; --band-3: #4fa33f; --band-4: #11826f; --band-5: #00706e; }
+:root:not([data-theme="dark"]):has(.hero[data-look="gra"]) :is(.rank-score:not(.is-composite), .legend-chip) { --chip-mix: 65%; }
 /* section labels and headings */
 :root:has(.hero[data-look="gra"]) .eyebrow { color: var(--brand-ink); }
 :root:has(.hero[data-look="gra"]) :is(#explore-h, #rankings-h, #dist-h) { color: var(--gra-heading); font-weight: 600; letter-spacing: -0.01em; }

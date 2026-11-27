@@ -10,6 +10,16 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Version 5: livelier band colours** (user request; comparison site only, not yet
+deployed): each step of the band ramp in `lib/bands.ts` is now a CSS variable with the
+same colour as its fallback (`var(--band-3, #699F6C)`), so every other page renders exactly
+as before; the Version 5 page alone sets more saturated values (pale lime #d3e9a0, lime
+#a6d45a, green #4fa33f, teal #11826f, deep teal #00706e), keeping the lightness order and
+each step's ink, and gives the pillar chips and legend keys more of the colour (65%, was
+45%). Chips, bars, legends, the map and the globe all follow. Measured on the page: every
+ranking chip's text ≥5.1:1.
+Files: `lib/bands.ts`, `app/globals.css`.
+
 **Batch redeployed to both preview sites** (user request): now at d715bb3: the reworded hero
 headlines (both sites), the scoring-scale side sheet with its button on phones too
 (country pages), and Version 5's whole page in the GRA style (comparison site); each
