@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PILLAR_COLOURS, WeightPie, pieStarts } from "@/components/ui/WeightPie";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { getSiteSnapshot } from "@/lib/preview";
 import { showSampleNotice } from "@/lib/data";
 import { allBands, formatAsOfShort, countWord, dashRanges } from "@/lib/bands";
@@ -9,7 +9,7 @@ import { Prose } from "@/components/public/Prose";
 import { NotPublished } from "@/components/public/NotPublished";
 import { SectionNav } from "@/components/public/methodology/SectionNav";
 import { StickyPageHead } from "@/components/public/methodology/StickyPageHead";
-import { Bank, ChevronDown, ChevronRight, Database, Leaf, FadersHorizontal, FileCheck, Files, GlobeGrid, Info, Scales, Search, Stack } from "@/components/ui/icons";
+import { Bank, Caret, ChevronRight, Database, Leaf, FadersHorizontal, FileCheck, Files, GlobeGrid, Info, Scales, Search, Stack } from "@/components/ui/icons";
 
 /* The page's sections, in order (Figma: Crisil, node 16:72019). The left-hand tabs and the
  * sections below are both built from this list, so they can't drift apart. */
@@ -144,13 +144,29 @@ export default async function MethodologyPage() {
         </Section>
 
         <Section id="kpis">
-          {/* Figma 35:72330: the "per route" note, then one card per pillar — its share of the
-           * composite as a highlighted bar, and a table of indicators (weight with a small pie)
-           * against the scoring anchors. Everything comes from the framework data. */}
+          {/* Figma 142:78165 (2026-11-27): the "per route" note, then one collapsible card per
+           * pillar (name with its indicator count, its share of the composite as a highlighted
+           * bar), a header row with every score on the indicator scale (5 (High) … 1 (Low)), and
+           * each indicator as its own collapsible row: its share of the pillar with a small pie,
+           * then what each score means. Pillars and indicators start open. The workbook defines
+           * anchors only for the labelled levels (5/3/1), so the scores between them show "—".
+           * Everything comes from the framework data. */}
           {!p.framework ? <Missing what="indicator definitions" /> : (() => {
             const fw = p.framework;
             const lv = [...fw.levels].sort((a, b) => b.score - a.score);
-            const head = (i: number, fallback: string) => (lv.length === 3 ? `${lv[i].score} (${lv[i].label})` : fallback);
+            // the anchored levels, highest first, matched to the workbook's high/moderate/low texts
+            const anchored = lv.length === 3 ? lv
+              : [{ score: fw.scale.max, label: "" }, { score: Math.round((fw.scale.max + fw.scale.min) / 2), label: "" }, { score: fw.scale.min, label: "" }];
+            const KEYS = ["high", "moderate", "low"] as const;
+            // one column per score on the scale, highest first (just the anchored levels on a long scale)
+            const scores = fw.scale.max - fw.scale.min <= 6
+              ? Array.from({ length: fw.scale.max - fw.scale.min + 1 }, (_, i) => fw.scale.max - i)
+              : anchored.map((l) => l.score);
+            const cols = scores.map((score) => {
+              const i = anchored.findIndex((l) => l.score === score);
+              return { score, head: i >= 0 && anchored[i].label ? `${score} (${anchored[i].label})` : String(score), key: i >= 0 ? KEYS[i] : null };
+            });
+            const grid = { "--cols": cols.length } as CSSProperties;
             const pct = (w: number) => (asShare ? `${Math.round(w * 1000) / 10}%` : String(w));
             return (
               <div className="flex flex-col gap-8">
@@ -168,11 +184,12 @@ export default async function MethodologyPage() {
                   return (
                     // collapsible, open by default; the caret on the left of the heading toggles it
                     <details key={pl.pillar_id} open className="method-acc border border-line p-4 md:p-6"
-                      // white to a 6% tint of the pillar's colour from halfway down (Figma 35:72330)
+                      // white to a 6% tint of the pillar's colour from halfway down
                       style={{ background: `linear-gradient(to bottom, var(--bg) 50%, color-mix(in srgb, ${colour} 6%, var(--bg)))` }}>
                       <summary className="flex flex-wrap items-center gap-x-4 gap-y-2">
                         <h3 className="flex min-w-0 basis-full items-center gap-2 text-body font-semibold leading-[1.5] text-ink md:basis-0 md:flex-1">
-                          <ChevronDown size={18} className="method-acc-caret shrink-0 text-muted" />{pl.name}
+                          <Caret size={16} className="method-acc-caret shrink-0 text-muted" />
+                          <span>{pl.name} <span className="num">({ks.length})</span><span className="sr-only"> indicators</span></span>
                         </h3>
                         {pl.weight != null && (
                           <div className="flex shrink-0 items-center gap-2">
@@ -181,57 +198,43 @@ export default async function MethodologyPage() {
                           </div>
                         )}
                       </summary>
-                      {/* phones: each indicator stacked, its three anchors listed under it */}
-                      <ul className="mt-4 md:hidden">
-                        {ks.map((k, ki) => (
-                          <li key={k.kpi_id} className="border-b border-line py-4 last:border-b-0 last:pb-0">
-                            <p className="text-small font-semibold leading-[1.5] text-ink">{k.name}</p>
-                            {k.by_route && <p className="mt-0.5 text-caption leading-[1.5] text-muted">per route</p>}
-                            <p className="mt-2 flex items-center gap-1.5 text-ui font-semibold leading-[1.5] text-ink num">
-                              <WeightPie share={k.weight} start={starts[ki]} colour={colour} />
-                              <span className="sr-only">Weight </span>{Math.round(k.weight * 100)}%
-                            </p>
-                            <dl className="mt-3 grid gap-2">
-                              {([[head(0, "5 means"), k.anchors.high], [head(1, "3 means"), k.anchors.moderate], [head(2, "1 means"), k.anchors.low]] as const).map(([h, a]) => (
-                                <div key={h} className="grid grid-cols-[104px_minmax(0,1fr)] gap-3">
-                                  <dt className="text-caption uppercase leading-[1.5] text-muted">{h}</dt>
-                                  <dd className="text-caption leading-[1.5] text-ink-2 first-letter:uppercase">{dashRanges(a) || "—"}</dd>
-                                </div>
-                              ))}
-                            </dl>
-                          </li>
-                        ))}
-                      </ul>
-                      {/* wider screens: the table, as designed */}
-                      <div className="mt-6 hidden overflow-x-auto md:block">
-                        <table className="w-full min-w-[640px] table-fixed">
-                          <caption className="sr-only">{pl.name}: indicators, weights and scoring anchors</caption>
-                          <colgroup><col className="w-[278px]" /><col /><col /><col /></colgroup>
-                          <thead>
-                            <tr className="text-left text-small font-normal uppercase leading-[1.625] text-muted">
-                              {["Indicator & weightage", head(0, "5 means"), head(1, "3 means"), head(2, "1 means")].map((h) => (
-                                <th key={h} scope="col" className="border-b border-line-strong py-3 pr-4 font-normal">{h}</th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {ks.map((k, ki) => (
-                              <tr key={k.kpi_id} className="align-top [&:last-child>*]:border-b-0">
-                                <th scope="row" className="border-b border-line py-4 pr-4 text-left font-normal">
-                                  <span className="block text-small font-semibold leading-[1.5] text-ink">{k.name}</span>
-                                  {k.by_route && <span className="mt-0.5 block text-caption leading-[1.5] text-muted">per route</span>}
-                                  <span className="mt-2.5 flex items-center gap-1.5 text-ui font-semibold leading-[1.5] text-ink num">
-                                    <WeightPie share={k.weight} start={starts[ki]} colour={colour} />
-                                    <span className="sr-only">Weight </span>{Math.round(k.weight * 100)}%
+                      <div className="mt-6" style={grid}>
+                        {/* the scores as column heads (md and up); each anchor also names its score,
+                         * visibly on phones and for screen readers everywhere */}
+                        <div aria-hidden className="hidden border-b border-line-strong bg-[color-mix(in_srgb,var(--ink)_3%,transparent)] md:grid md:grid-cols-[repeat(var(--cols),minmax(0,1fr))]">
+                          {cols.map((c) => <span key={c.score} className="px-4 py-2 text-small uppercase leading-[1.625] text-muted num">{c.head}</span>)}
+                        </div>
+                        <ul>
+                          {ks.map((k, ki) => (
+                            <li key={k.kpi_id} className="border-b border-line last:border-b-0">
+                              {/* each indicator collapsible too, open by default */}
+                              <details open className="method-kpi">
+                                {/* phones: the weight goes under the name, so the name keeps the width */}
+                                <summary className="flex flex-wrap items-center gap-x-2 gap-y-1 py-2.5 md:flex-nowrap md:pr-4">
+                                  <span className="flex min-w-0 flex-1 items-center gap-2">
+                                    <Caret size={16} className="method-kpi-caret shrink-0 text-muted" />
+                                    <span className="min-w-0 text-small leading-[1.5]">
+                                      <span className="font-semibold text-ink">{k.name}</span>
+                                      {k.by_route && <span className="ml-1.5 whitespace-nowrap text-caption leading-[1.5] text-muted">(per route)</span>}
+                                    </span>
                                   </span>
-                                </th>
-                                {([k.anchors.high, k.anchors.moderate, k.anchors.low] as const).map((a, i) => (
-                                  <td key={i} className="border-b border-line py-4 pr-4 text-caption leading-[1.5] text-ink-2 first-letter:uppercase">{dashRanges(a) || "—"}</td>
-                                ))}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
+                                  <span className="flex shrink-0 basis-full items-center gap-1.5 whitespace-nowrap pl-6 text-small leading-[1.5] text-ink-2 num md:basis-auto md:pl-0">
+                                    <WeightPie share={k.weight} start={starts[ki]} colour={colour} size={14} />
+                                    {Math.round(k.weight * 100)}% of the pillar
+                                  </span>
+                                </summary>
+                                <dl className="grid gap-2 pb-4 pl-6 md:grid-cols-[repeat(var(--cols),minmax(0,1fr))] md:gap-0 md:pb-0 md:pl-0">
+                                  {cols.map((c) => (
+                                    <div key={c.score} className="grid grid-cols-[104px_minmax(0,1fr)] gap-3 md:block md:p-4">
+                                      <dt className="text-caption uppercase leading-[1.5] text-muted md:sr-only">{c.head}</dt>
+                                      <dd className="text-caption leading-[1.5] text-ink-2 first-letter:uppercase">{(c.key && dashRanges(k.anchors[c.key])) || "—"}</dd>
+                                    </div>
+                                  ))}
+                                </dl>
+                              </details>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </details>
                   );

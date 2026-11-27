@@ -999,6 +999,12 @@ body:has(.preview-bar) { --preview-h: 64px; }
 .method-acc > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .method-acc-caret { transform: rotate(-90deg); }
 .method-acc[open] .method-acc-caret { transform: none; }
+/* …and inside it each indicator is one too (Figma 142:78165), with the same caret */
+.method-kpi > summary { list-style: none; cursor: pointer; }
+.method-kpi > summary::-webkit-details-marker { display: none; }
+.method-kpi > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.method-kpi-caret { transform: rotate(-90deg); }
+.method-kpi[open] .method-kpi-caret { transform: none; }
 /* RouteTable: a route with a rationale opens it in a full-width row under its own row */
 .route-row { cursor: pointer; }
 .route-toggle { display: inline-flex; align-items: flex-start; gap: 6px; text-align: left; font: inherit; color: inherit; }

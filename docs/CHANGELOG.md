@@ -10,6 +10,18 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Methodology › Indicators & scoring anchors: new design** (user request, Figma 142:78165,
+for the 3-country site; not yet deployed): each pillar card's title gains its indicator
+count; a header row lists every score on the indicator scale (5 (High), 4, 3 (Moderate), 2,
+1 (Low)); each indicator is now its own collapsible row (caret, name, "(per route)", a 14px
+pie and "x% of the pillar") with its anchors in one column per score. Pillars and indicators
+start open. The workbook only defines anchors for the labelled levels, so 4 and 2 show "—"
+(the design's Lorem ipsum there is placeholder). Phones: anchors listed under each
+indicator with their score, weight under the name. New 16px caret icon as in the design.
+The page is shared code, so the comparison build has it too (its links don't reach it).
+Files: `app/(public)/methodology/page.tsx`, `components/ui/icons.tsx` (`Caret`),
+`app/globals.css` (`.method-kpi`).
+
 **Home-page headlines say "Corporate Sourcing Index"** (user request, both sites; not yet
 deployed): the topic the four hero versions highlighted ("24/7 carbon-free electricity",
 taken from the published index name) is now "Corporate Sourcing Index", set once in

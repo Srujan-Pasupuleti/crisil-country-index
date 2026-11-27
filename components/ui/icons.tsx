@@ -62,6 +62,9 @@ export const CalendarBlank = ({ size, className }: P) => (<svg {...base(size)} c
 export const ArrowsClockwise = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M21 12h6V6M11 20H5v6" /><path d="M7.97 8.36a11 11 0 0 1 15.5.12L27 12M24.03 23.64a11 11 0 0 1-15.5-.12L5 20" /></svg>); // ArrowsClockwise
 /** Light weight (1.5px stroke on a 24px grid), as in the design's step arrows. */
 export const ChevronRight = ({ size, className }: P) => (<svg {...base(size)} viewBox="0 0 24 24" strokeWidth={1.5} className={className}><path d="M9 4.5 16.5 12 9 19.5" /></svg>); // CaretRight, Light
+/** The methodology accordions' caret: 1.5px stroke on a 16px grid, as in Figma 142:78165.
+ *  Points down; turned -90° it is that design's CaretRight (the closed state). */
+export const Caret = ({ size = 16, className }: P) => (<svg {...base(size)} viewBox="0 0 16 16" strokeWidth={1.5} className={className}><path d="M13 6 8 11 3 6" /></svg>); // CaretDown, 16px
 /** Light weight (1.5px stroke on a 20px grid). */
 export const Info = ({ size, className }: P) => (<svg {...base(size)} viewBox="0 0 20 20" strokeWidth={1.5} className={className}><circle cx="10" cy="10" r="7.5" /><path d="M9.375 9.375a.625.625 0 0 1 .625.625v3.125a.625.625 0 0 0 .625.625" /><circle cx="9.688" cy="6.563" r=".781" {...dot} /></svg>); // Info, Light
 
