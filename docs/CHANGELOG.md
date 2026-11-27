@@ -10,6 +10,17 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Hero headlines reworded around the index name** (user's choice of the options suggested;
+both sites; not yet deployed): "readiness for Corporate Sourcing Index" read as if the index
+were the thing to be ready for. Now: Original, Versions 2 and 5 "Understanding global
+readiness with the **Corporate Sourcing Index**."; Versions 3 and 4 "Global readiness,
+measured by the **Corporate Sourcing Index**"; Version 2's line under it "…to calculate its
+Corporate Sourcing Index score."; and the line under the Original (and Version 5) headline
+says what the readiness is for: "Explore how ready each country is for corporate
+clean-power sourcing across key assessment pillars, …".
+Files: `components/public/hero/Hero.tsx`, `compare/HeroMeasure.tsx`, `compare/HeroEdition.tsx`,
+`topic.ts` (comment).
+
 **Scoring scale button on phones too** (user request; not yet deployed): the country page's
 compact phone view now shows each indicator's "Scoring scale" button; the sheet fills the
 screen there. The score drawer still leaves it out (`KpiBreakdown` `scale` prop, default

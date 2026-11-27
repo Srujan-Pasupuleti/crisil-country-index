@@ -33,10 +33,10 @@ export function Hero({ summary, sample = true, look }: { summary: IndexSummary; 
           <p className="hero-eyebrow">Global country index</p>
           {sample && <p className="hero-sample mx-auto mt-3 w-fit border border-white/15 px-2.5 py-1 text-caption font-semibold text-[var(--h-ink)]">Sample data — not a Crisil assessment</p>}
           <h1 id="hero-h" className="hero-title mx-auto mt-3 max-w-[1100px]">
-            Understanding global readiness for <span className="hero-accent">{HERO_TOPIC}</span>.
+            Understanding global readiness with the <span className="hero-accent">{HERO_TOPIC}</span>.
           </h1>
           <p className="mx-auto mt-4 max-w-[640px] text-lead leading-[1.65] text-[var(--h-muted)] sm:text-lead">
-            Explore country-level readiness across key assessment pillars, supported by transparent scoring, methodology and evidence.
+            Explore how ready each country is for corporate clean-power sourcing across key assessment pillars, supported by transparent scoring, methodology and evidence.
           </p>
           <div className="hero-ctas mt-8 flex flex-wrap items-center justify-center gap-3">
             <ExploreCta />

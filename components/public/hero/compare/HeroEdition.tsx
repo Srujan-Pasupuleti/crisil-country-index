@@ -40,7 +40,7 @@ export function HeroEdition({ summary, sample, dark = false }: { summary: IndexS
             {sample && <p className="hero-alt-tag">Sample data — not a Crisil assessment</p>}
           </div>
           <h1 id="hero-h" className="hero-alt-title mt-4">
-            Global readiness for <span className="hero-alt-accent block">{HERO_TOPIC}</span>
+            Global readiness, measured by the <span className="hero-alt-accent block">{HERO_TOPIC}</span>
           </h1>
           <p className="hero-alt-lead mt-6 max-w-[540px]">
             A monthly assessment of how ready each market is for corporate procurement of round-the-clock clean power, across {numberWord(pillars.length)} weighted pillars.

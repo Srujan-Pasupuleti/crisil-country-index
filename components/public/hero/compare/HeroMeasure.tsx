@@ -34,10 +34,10 @@ export function HeroMeasure({ summary, sample }: { summary: IndexSummary; sample
             {sample && <p className="hero-alt-tag">Sample data — not a Crisil assessment</p>}
           </div>
           <h1 id="hero-h" className="hero-alt-title mt-10">
-            Understanding global readiness for <span className="hero-alt-accent">{HERO_TOPIC}</span>.
+            Understanding global readiness with the <span className="hero-alt-accent">{HERO_TOPIC}</span>.
           </h1>
           <p className="hero-alt-lead mt-6 max-w-[560px]">
-            Each market is assessed across {numberWord(pillars.length)} weighted pillars to determine its readiness for {HERO_TOPIC}.
+            Each market is assessed across {numberWord(pillars.length)} weighted pillars to calculate its {HERO_TOPIC} score.
           </p>
           <div className="mt-10 max-w-[640px]">
             <HeroSearch summary={summary} />
