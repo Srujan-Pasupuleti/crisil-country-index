@@ -80,6 +80,9 @@ load-bearing subset that must never be silently violated.
   while only a few markets are assessed. The hero shows index-wide figures only — never one
   country's name or score. The official index name (and "energy" vs "electricity" in
   "24/7 CFE") is still a placeholder awaiting the client; it lives in the data, not code.
+  *One exception, at the user's choice (2026-11-27):* the home-page hero headlines (all four
+  versions) say "Corporate Sourcing Index" from `components/public/hero/topic.ts`, not a
+  topic derived from the index name; everything else still shows `meta.index_name`.
 - **Agreed with the client:** pillars/composite shown 0–100 (pillar = KPI average
   ÷ 5 × 100); bands Low 0–39 / Moderate 40–69 / High 70–100 (placeholder until
   Crisil sets them); a KPI with no score is *not assessed* — excluded and its

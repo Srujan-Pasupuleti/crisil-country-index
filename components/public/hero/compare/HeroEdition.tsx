@@ -3,7 +3,8 @@ import { allBands, bandFor, formatAsOf } from "@/lib/bands";
 import { FadersHorizontal, GlobeGrid, Stack } from "@/components/ui/icons";
 import { pillarColour } from "@/components/ui/WeightPie";
 import { ExploreCta, MethodologyCta } from "../HeroActions";
-import { nextPeriod, numberWord, subjectOf } from "./copy";
+import { nextPeriod, numberWord } from "./copy";
+import { HERO_TOPIC } from "../topic";
 
 /** Hero option 3 · "Edition cover" (Figma 60:211 light, 68:74589 dark): headline, a line on
  *  what the index is, the two calls to action and the edition cadence on the left; this
@@ -12,7 +13,6 @@ import { nextPeriod, numberWord, subjectOf } from "./copy";
  *  Index-wide only: the band split counts countries, it never names one. */
 export function HeroEdition({ summary, sample, dark = false }: { summary: IndexSummary; sample: boolean; dark?: boolean }) {
   const { meta, pillars, countries } = summary;
-  const base = subjectOf(meta.index_name);
   const bands = allBands(meta.score_bands);
   const counts = bands.map((b) => countries.filter((c) => c.composite_score != null && bandFor(c.composite_score, meta.score_bands).index === b.index).length);
   const scored = counts.reduce((t, n) => t + n, 0);
@@ -40,7 +40,7 @@ export function HeroEdition({ summary, sample, dark = false }: { summary: IndexS
             {sample && <p className="hero-alt-tag">Sample data — not a Crisil assessment</p>}
           </div>
           <h1 id="hero-h" className="hero-alt-title mt-4">
-            Global readiness for <span className="hero-alt-accent block">{base}</span>
+            Global readiness for <span className="hero-alt-accent block">{HERO_TOPIC}</span>
           </h1>
           <p className="hero-alt-lead mt-6 max-w-[540px]">
             A monthly assessment of how ready each market is for corporate procurement of round-the-clock clean power, across {numberWord(pillars.length)} weighted pillars.

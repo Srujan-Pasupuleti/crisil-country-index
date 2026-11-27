@@ -3,7 +3,8 @@ import { formatAsOfShort } from "@/lib/bands";
 import { ArrowsClockwise, CalendarBlank, GlobeGrid } from "@/components/ui/icons";
 import { pillarColour, pillarInk } from "@/components/ui/WeightPie";
 import { HeroSearch } from "./HeroSearch";
-import { numberWord, subjectOf } from "./copy";
+import { numberWord } from "./copy";
+import { HERO_TOPIC } from "../topic";
 
 /** Hero option 2 · "What we measure" (Figma 60:150): a light hero with the headline, a line
  *  on how markets are assessed and a country search on the left; the pillars and their
@@ -11,7 +12,6 @@ import { numberWord, subjectOf } from "./copy";
  *  strip along the bottom. Index-wide only: no country is named or scored here. */
 export function HeroMeasure({ summary, sample }: { summary: IndexSummary; sample: boolean }) {
   const { meta, pillars, countries } = summary;
-  const base = subjectOf(meta.index_name);
   const weighted = pillars.filter((p) => p.weight != null);
   const pct = (w: number) => `${Math.round(w * 100)}%`;
   // two staggered columns, as designed: left column tall then short, right short then tall
@@ -34,10 +34,10 @@ export function HeroMeasure({ summary, sample }: { summary: IndexSummary; sample
             {sample && <p className="hero-alt-tag">Sample data — not a Crisil assessment</p>}
           </div>
           <h1 id="hero-h" className="hero-alt-title mt-10">
-            Understanding global readiness for <span className="hero-alt-accent">{base}</span>.
+            Understanding global readiness for <span className="hero-alt-accent">{HERO_TOPIC}</span>.
           </h1>
           <p className="hero-alt-lead mt-6 max-w-[560px]">
-            Each market is assessed across {numberWord(pillars.length)} weighted pillars to determine its readiness for {base}.
+            Each market is assessed across {numberWord(pillars.length)} weighted pillars to determine its readiness for {HERO_TOPIC}.
           </p>
           <div className="mt-10 max-w-[640px]">
             <HeroSearch summary={summary} />

@@ -3,12 +3,7 @@ import { formatAsOfShort } from "@/lib/bands";
 import { ExploreCta, HeroHalfGlobe, MethodologyCta } from "./HeroActions";
 import { HeroStars } from "./HeroStars";
 import { HeroMetrics, type HeroMetricData } from "./HeroMetrics";
-
-/** The index's subject, from its published name: "Digital Infrastructure Readiness
- *  Index" → "digital infrastructure readiness". Nothing about the topic is hardcoded. */
-function subjectOf(indexName: string) {
-  return indexName.replace(/\s+index\s*$/i, "").trim().toLowerCase();
-}
+import { HERO_TOPIC } from "./topic";
 
 /** Immersive dark hero: eyebrow, headline, one line of context, two CTAs, three index-wide
  *  metrics, and the half-globe in the lower part. On lg and up that half-globe is the
@@ -17,9 +12,7 @@ function subjectOf(indexName: string) {
  *  Always dark (both themes), fading into the light page below. */
 export function Hero({ summary, sample = true }: { summary: IndexSummary; sample?: boolean }) {
   const { meta, countries } = summary;
-  const subject = subjectOf(meta.index_name);
-  const base = subject.replace(/\s+readiness$/, "");
-  // the short topic ("24/7 carbon-free electricity") is highlighted; the rest stays white
+  // the topic (topic.ts) is highlighted; the rest stays white
 
   // global figures only: the hero never singles out one country (a global site; with few
   // countries assessed, even an average would effectively be one country's score)
@@ -38,7 +31,7 @@ export function Hero({ summary, sample = true }: { summary: IndexSummary; sample
           <p className="hero-eyebrow">Global country index</p>
           {sample && <p className="mx-auto mt-3 w-fit border border-white/15 px-2.5 py-1 text-caption font-semibold text-[var(--h-ink)]">Sample data — not a Crisil assessment</p>}
           <h1 id="hero-h" className="hero-title mx-auto mt-3 max-w-[1100px]">
-            Understanding global readiness for <span className="hero-accent">{base}</span>.
+            Understanding global readiness for <span className="hero-accent">{HERO_TOPIC}</span>.
           </h1>
           <p className="mx-auto mt-4 max-w-[640px] text-lead leading-[1.65] text-[var(--h-muted)] sm:text-lead">
             Explore country-level readiness across key assessment pillars, supported by transparent scoring, methodology and evidence.

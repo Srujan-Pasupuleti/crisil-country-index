@@ -10,6 +10,16 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Home-page headlines say "Corporate Sourcing Index"** (user request, both sites; not yet
+deployed): the topic the four hero versions highlighted ("24/7 carbon-free electricity",
+taken from the published index name) is now "Corporate Sourcing Index", set once in
+`components/public/hero/topic.ts`, including Version 2's "…readiness for" line. At the
+user's choice this applies to the headlines only: the data is unchanged, so the rankings
+caption, methodology, country pages and page titles still show the index name. Noted in
+CLAUDE.md as the one exception to "the index name lives in the data".
+Files: `components/public/hero/topic.ts` (new), `Hero.tsx`, `compare/HeroEdition.tsx`,
+`compare/HeroMeasure.tsx`, `compare/copy.ts` (unused `subjectOf` removed), `CLAUDE.md`.
+
 **Everything since 9908cca grouped into one batch, to deploy together** (user request):
 all the entries below down to 9908cca (hero comparison build and its home-only links,
 methodology CFE note, globe and edition-cover work, the preview deploy script and its fix)
