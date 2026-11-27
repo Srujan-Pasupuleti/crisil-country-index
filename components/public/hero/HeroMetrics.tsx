@@ -12,8 +12,8 @@ export type HeroMetricData = {
  *  about any one country — the hero speaks for the whole (global) index. */
 export function HeroMetrics({ count, pillars, asOf }: HeroMetricData) {
   const cell = "relative flex min-w-0 flex-col items-center px-3 py-3 text-center sm:px-5";
-  const value = "text-[25px] font-medium leading-none tracking-tight text-[var(--h-ink)]/90 num sm:text-[30px]";
-  const label = "mt-2 text-[12.5px] tracking-wide text-[var(--h-muted)] sm:text-[13.5px]";
+  const value = "text-heading-m font-semibold leading-none tracking-tight text-[var(--h-ink)]/90 num sm:text-heading-l";
+  const label = "mt-2 text-caption tracking-wide text-[var(--h-muted)] sm:text-small";
   const hit = "hero-metric outline-none";
 
   return (
@@ -39,9 +39,9 @@ export function HeroMetrics({ count, pillars, asOf }: HeroMetricData) {
         <dd className={`order-1 ${value} whitespace-nowrap`}>{asOf}</dd>
       </div>
       <div className="col-span-2 flex justify-center pt-4 sm:hidden">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.04] px-3.5 py-1.5 text-[12.5px] leading-none">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.04] px-3.5 py-1.5 text-caption leading-none">
           <dt className="text-[var(--h-muted)]">Data as of</dt>
-          <dd className="font-medium text-[var(--h-ink)]/90 num">{asOf}</dd>
+          <dd className="font-semibold text-[var(--h-ink)]/90 num">{asOf}</dd>
         </div>
       </div>
     </dl>

@@ -1,0 +1,27 @@
+/* Pillar colours and the indicator weight pie, shared by the methodology page and the
+ * indicator headings on the country page and the explorer's score drawer. */
+
+/** Brand-led categorical palette for pillars (GRA teal / lime family, then charcoal and
+ *  orange), by the pillar's position in display order — never by name, so a new pillar is
+ *  a spreadsheet row, not a code change. */
+export const PILLAR_COLOURS = ["#00706d", "#95c11f", "#00aaa6", "#4f6e00", "#353535", "#ff6300"];
+export const pillarColour = (index: number) => PILLAR_COLOURS[((index % PILLAR_COLOURS.length) + PILLAR_COLOURS.length) % PILLAR_COLOURS.length];
+
+/** An indicator's share of its pillar as a small pie on a faded disc of the pillar's colour
+ *  (Figma 35:72330, 95:74992). The slice runs clockwise from 12 o'clock, starting at `start`
+ *  (a share of 1; the methodology page passes the weights before it, so a pillar's pies read
+ *  as one pie split across its rows). Decorative: the weight is always also given as text. */
+export function WeightPie({ share, start = 0, colour, size = 16 }: { share: number; start?: number; colour: string; size?: number }) {
+  const s = Math.min(Math.max(share, 0), 1);
+  const pt = (f: number) => { const a = f * 2 * Math.PI; return `${(8 + 8 * Math.sin(a)).toFixed(3)} ${(8 - 8 * Math.cos(a)).toFixed(3)}`; };
+  return (
+    <svg aria-hidden width={size} height={size} viewBox="0 0 16 16" className="shrink-0">
+      <circle cx={8} cy={8} r={8} fill={colour} opacity={0.2} />
+      {s >= 0.999 ? <circle cx={8} cy={8} r={8} fill={colour} />
+        : s > 0 && <path d={`M8 8L${pt(start)}A8 8 0 ${s > 0.5 ? 1 : 0} 1 ${pt(start + s)}Z`} fill={colour} />}
+    </svg>
+  );
+}
+
+/** Where each indicator's slice starts in its pillar's pie: the sum of the weights before it. */
+export const pieStarts = (ks: { weight: number }[]) => ks.map((_, i) => ks.slice(0, i).reduce((t, k) => t + k.weight, 0));

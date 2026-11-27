@@ -56,8 +56,8 @@ async function Content() {
           <SectionHead id="pending-h" title="Next update" />
           <div className="pending-row">
             <div className="min-w-0">
-              <p className="flex flex-wrap items-center gap-x-3 text-[15px] font-semibold text-ink">{versionLabel(pending)} · {fmtPeriod(pending.as_of)} <StatusLabel v={pending} /></p>
-              <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-muted">
+              <p className="flex flex-wrap items-center gap-x-3 text-body font-semibold text-ink">{versionLabel(pending)} · {fmtPeriod(pending.as_of)} <StatusLabel v={pending} /></p>
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-muted">
                 <ValidationLabel v={pending.validation} />
                 <span>Uploaded by <span className="text-ink-2">{actorName(pending.created_by)}</span> on <span className="num">{fmtDate(pending.created_at)}</span></span>
                 {pending.approved_by
@@ -73,15 +73,15 @@ async function Content() {
 
       <section aria-labelledby="recent-h" className="mt-10">
         <SectionHead id="recent-h" title="Recent versions">
-          {total > recent.length && <Link href="/admin/versions" className="admin-link text-[13.5px] font-semibold">View all {total}</Link>}
+          {total > recent.length && <Link href="/admin/versions" className="admin-link text-small font-semibold">View all {total}</Link>}
         </SectionHead>
         {recent.length
           ? <VersionTable caption="Recent versions, newest first" rows={tableRows(recent, admin, source, ctx)} />
           : (
             <div className="admin-card flex flex-col items-start gap-4 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div>
-                <p className="text-[15px] font-semibold text-ink">No data uploaded yet</p>
-                <p className="mt-0.5 text-[14px] text-muted">Upload the first monthly file to get started.</p>
+                <p className="text-body font-semibold text-ink">No data uploaded yet</p>
+                <p className="mt-0.5 text-ui text-muted">Upload the first monthly file to get started.</p>
               </div>
               <Link href="/admin/upload" className="act-btn is-primary">Upload workbook<ArrowRight size={15} /></Link>
             </div>
@@ -94,8 +94,8 @@ async function Content() {
 function Field({ label, value, strong = false, wide = false, title }: { label: string; value: React.ReactNode; strong?: boolean; wide?: boolean; title?: string }) {
   return (
     <div className={`min-w-0 ${wide ? "pub-wide" : ""}`}>
-      <p className="text-[12px] text-muted">{label}</p>
-      <div className={`mt-0.5 min-w-0 text-[14.5px] ${strong ? "font-semibold text-ink" : "text-ink-2"}`} title={title}>{value}</div>
+      <p className="text-caption text-muted">{label}</p>
+      <div className={`mt-0.5 min-w-0 text-ui ${strong ? "font-semibold text-ink" : "text-ink-2"}`} title={title}>{value}</div>
     </div>
   );
 }
@@ -115,8 +115,8 @@ async function Unpublished() {
   return (
     <div className="admin-card pub-row">
       <div className="pub-wide min-w-0">
-        <p className="text-[14.5px] font-semibold text-ink">Nothing has been published from the admin yet</p>
-        <p className="mt-0.5 text-[13.5px] text-muted">
+        <p className="text-ui font-semibold text-ink">Nothing has been published from the admin yet</p>
+        <p className="mt-0.5 text-small text-muted">
           {p ? <>The public site shows the bundled sample dataset ({formatAsOf(p.meta.as_of)}, {p.countries.length} countries, {p.pillars.length} pillars){sample ? " with the sample-data notice" : ""}, because DATASET is set.</>
             : <>The public site says the index hasn&apos;t been published yet.</>}
         </p>

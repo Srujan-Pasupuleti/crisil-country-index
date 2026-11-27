@@ -32,7 +32,7 @@ export default function UploadPage() {
           <Suspense fallback={<UploadSkeleton />}><Upload /></Suspense>
         </section>
         <section aria-labelledby="how-h" className="admin-card p-5">
-          <h2 id="how-h" className="text-[15px] font-semibold text-ink">How an update goes live</h2>
+          <h2 id="how-h" className="text-body font-semibold text-ink">How an update goes live</h2>
           <Suspense fallback={<StepsSkeleton />}><Steps /></Suspense>
         </section>
       </div>
@@ -48,7 +48,7 @@ async function Steps() {
       {steps(workflowSettings().approvalRequired).map(([t, d], i) => (
         <li key={t} className="flex gap-3">
           <span aria-hidden className="step-num">{i + 1}</span>
-          <span className="min-w-0"><span className="block text-[14px] font-semibold text-ink">{t}</span><span className="block text-[13px] leading-relaxed text-muted">{d}</span></span>
+          <span className="min-w-0"><span className="block text-ui font-semibold text-ink">{t}</span><span className="block text-small leading-relaxed text-muted">{d}</span></span>
         </li>
       ))}
     </ol>
@@ -58,16 +58,16 @@ async function Steps() {
 async function Upload() {
   const admin = await requireAdmin();
   if (dataSource() === "demo") {
-    return <p className="text-[14.5px] text-muted">The console is showing demonstration records (ADMIN_DEMO_DATA=true), which are read-only. Turn them off to upload real workbooks.</p>;
+    return <p className="text-ui text-muted">The console is showing demonstration records (ADMIN_DEMO_DATA=true), which are read-only. Turn them off to upload real workbooks.</p>;
   }
-  if (!capabilitiesFor(admin).has("upload")) return <p className="text-[14.5px] text-muted">Your account can’t upload workbooks.</p>;
+  if (!capabilitiesFor(admin).has("upload")) return <p className="text-ui text-muted">Your account can’t upload workbooks.</p>;
   const f = await latestFramework();
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
         <div className="min-w-0">
-          <p className="text-[14.5px] font-semibold text-ink">Start from the template</p>
-          <p className="text-[13.5px] text-muted">{f ? `Pre-filled with the current data (${fmtPeriod(f.meta.as_of)}).` : "With the tabs and headers the upload expects."}</p>
+          <p className="text-ui font-semibold text-ink">Start from the template</p>
+          <p className="text-small text-muted">{f ? `Pre-filled with the current data (${fmtPeriod(f.meta.as_of)}).` : "With the tabs and headers the upload expects."}</p>
         </div>
         <a href="/admin/upload/template" download className="act-btn"><Download size={16} />Download template</a>
       </div>

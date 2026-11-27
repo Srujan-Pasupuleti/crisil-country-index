@@ -4,19 +4,20 @@ import { fmtScore } from "@/lib/bands";
 import { ArrowUpRight, ChevronDown } from "@/components/ui/icons";
 import type { KpiLevel } from "@/lib/types";
 import { KpiBreakdown, type KpiView } from "./KpiBreakdown";
+import { pillarColour } from "@/components/ui/WeightPie";
 
 export type PillarRow = {
   id: string; name: string; description: string;
   score: number | null; median: number | null;
-  band: { label: string; min: number; max: number; fill: string } | null;
+  band: { label: string; min: number; max: number; fill: string; ink: string } | null;
   rationale: string;
   references: { title: string; publisher: string; date: string | null; url: string | null }[];
   kpis?: KpiView[];                    // framework data: the KPI evidence behind the score
 };
 export type KpiScale = { levels: KpiLevel[]; max: number };
-type Band = { label: string; min: number; max: number; fill: string };
+type Band = { label: string; min: number; max: number; fill: string; ink?: string };
 
-const diffOf = (r: PillarRow) => (r.score != null && r.median != null ? Math.round((r.score - r.median) * 10) / 10 : null);
+const diffOf = (r: PillarRow) => (r.score != null && r.median != null ? Math.round(r.score) - Math.round(r.median) : null); // from the whole numbers shown
 const signed = (d: number) => `${d > 0 ? "+" : d < 0 ? "−" : "±"}${fmtScore(Math.abs(d))}`;
 
 /** Pillar performance and its assessments in one place. The chart is the navigation:
@@ -49,24 +50,25 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
   const label = (r: PillarRow) => r.score == null || !r.band ? `${r.name}: not scored`
     : `${r.name}: ${fmtScore(r.score)} out of ${max}, ${r.band.label}${r.median != null ? `; index median ${fmtScore(r.median)}, ${signed(diffOf(r)!)}` : ""}`;
 
-  // the row's visual content: name and score, then the bar with the median marker
-  const rowBody = (r: PillarRow, active: boolean) => (
+  // the row's visual content (Figma "Frame 166"): name and score, then a thin bar filled to
+  // the score in the band's colour, with a 2px ink line at the pillar's index median.
+  const rowBody = (r: PillarRow) => (
     <>
-      <span className="flex items-baseline justify-between gap-4">
-        <span className={`min-w-0 text-[14.5px] leading-snug ${active ? "font-semibold text-ink" : "font-medium text-ink-2 group-hover:text-ink"}`}>{r.name}</span>
+      <span className="flex items-center gap-3 text-small font-semibold leading-[19.5px]">
+        <span className="min-w-0 flex-1 text-ink">{r.name}</span>
         {r.score != null
-          ? <span className={`shrink-0 text-[17px] leading-none text-ink num transition-[font-weight] ${active ? "font-bold" : "font-semibold"}`}>{fmtScore(r.score)}</span>
-          : <span className="shrink-0 text-[12.5px] text-muted">Not scored</span>}
+          ? <span className="flex shrink-0 items-baseline gap-0.5 whitespace-nowrap num"><span className="text-ink">{fmtScore(r.score)}</span><span className="text-muted">/{max}</span></span>
+          : <span className="shrink-0 font-normal text-muted">Not scored</span>}
       </span>
-      <span aria-hidden className="pillar-track relative mt-2.5 block h-2 rounded-[3px]">
-        {r.score != null && r.band && <span className="pillar-fill absolute inset-y-0 left-0 rounded-[3px]" style={{ width: `${pct(r.score)}%`, background: r.band.fill }} />}
-        {r.median != null && <span className="absolute -inset-y-1 w-[2px] rounded-full bg-ink/70" style={{ left: `calc(${pct(r.median)}% - 1px)` }} />}
+      <span aria-hidden className="pillar-track relative mt-1.5 block h-1">
+        {r.score != null && r.band && <span className="absolute inset-y-0 left-0" style={{ width: `${pct(r.score)}%`, background: r.band.fill }} />}
+        {r.median != null && <span className="absolute -inset-y-1 w-0.5 bg-ink" style={{ left: `calc(${pct(r.median)}% - 1px)` }} />}
       </span>
     </>
   );
 
   const tooltip = (r: PillarRow) => r.score != null && r.band && (
-    <div aria-hidden className="pillar-tip pointer-events-none absolute left-4 top-[calc(100%-4px)] z-20 whitespace-nowrap rounded-[4px] border border-line bg-raised px-3 py-2 text-[12.5px] shadow-soft">
+    <div aria-hidden className="pillar-tip pointer-events-none absolute left-4 top-[calc(100%-4px)] z-20 whitespace-nowrap rounded-[4px] border border-line bg-raised px-3 py-2 text-caption shadow-soft">
       <span className="font-semibold text-ink">{r.name}</span>
       <span className="mt-0.5 block text-ink-2 num">
         {fmtScore(r.score)} · {r.band.label}
@@ -77,12 +79,13 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
 
   return (
     <section id="performance" aria-labelledby="perf-h" className="scroll-mt-24 border-t border-line py-10">
-      <h2 id="perf-h" className="text-[22px] font-semibold tracking-[-0.02em] text-ink">Pillar performance</h2>
-      <p className="mt-1 text-[14px] text-muted">Explore each pillar&rsquo;s performance, rationale and supporting evidence.</p>
+      <h2 id="perf-h" className="text-heading-s font-semibold tracking-[-0.02em] text-ink">Pillar performance</h2>
+      <p className="mt-1 text-ui text-muted">Explore each pillar&rsquo;s performance, rationale and supporting evidence.</p>
 
       {/* ── md and up: chart (navigation) left, the selected pillar's assessment right ── */}
-      <div className="mt-6 hidden gap-8 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
-        <div>
+      <div className="mt-6 hidden gap-8 md:grid md:grid-cols-[320px_minmax(0,1fr)] lg:gap-12">
+        {/* stays in view below the pinned country bar while the detail scrolls */}
+        <div className="pillar-nav">
           <ul className="grid gap-1" onMouseLeave={() => setTip(null)}>
             {rows.map((r) => {
               const active = r.id === selected;
@@ -90,8 +93,8 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
                 <li key={r.id} className="relative">
                   <button type="button" aria-pressed={active} aria-controls={`${uid}-panel`} aria-label={label(r)}
                     onClick={() => choose(r.id)} onMouseEnter={() => setTip(r.id)} onFocus={() => setTip(r.id)} onBlur={() => setTip(null)}
-                    className={`pillar-row group block w-full px-4 py-3.5 text-left ${active ? "is-active" : ""}`}>
-                    {rowBody(r, active)}
+                    className={`pillar-row group block w-full text-left ${active ? "is-active" : ""}`}>
+                    {rowBody(r)}
                   </button>
                   {tip === r.id && tooltip(r)}
                 </li>
@@ -102,7 +105,7 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
         </div>
 
         <div id={`${uid}-panel`} className="pillar-panel min-w-0">
-          {current ? <Detail key={current.id} r={current} max={max} kpiScale={kpiScale} /> : <p className="text-[14.5px] text-muted">No pillars are published.</p>}
+          {current ? <Detail key={current.id} r={current} max={max} kpiScale={kpiScale} colour={pillarColour(rows.indexOf(current))} /> : <p className="text-ui text-muted">No pillars are published.</p>}
         </div>
       </div>
 
@@ -113,11 +116,11 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
           return (
             <li key={r.id} className={`pillar-m ${open ? "is-open" : ""}`}>
               <button type="button" aria-expanded={open} aria-controls={`${uid}-m-${r.id}`} aria-label={label(r)} onClick={() => toggle(r.id)}
-                className="group flex w-full items-center gap-3 px-4 py-3.5 text-left">
-                <span className="min-w-0 flex-1">{rowBody(r, open)}</span>
+                className="group flex w-full items-center gap-3 px-5 py-4 text-left">
+                <span className="min-w-0 flex-1">{rowBody(r)}</span>
                 <ChevronDown size={16} className={`shrink-0 text-muted transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
               </button>
-              {open && <div id={`${uid}-m-${r.id}`} className="border-t border-line px-4 pb-5 pt-4"><Detail r={r} max={max} kpiScale={kpiScale} compact /></div>}
+              {open && <div id={`${uid}-m-${r.id}`} className="border-t border-line px-4 pb-5 pt-4"><Detail r={r} max={max} kpiScale={kpiScale} colour={pillarColour(rows.indexOf(r))} compact /></div>}
             </li>
           );
         })}
@@ -128,66 +131,67 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
 }
 
 /** One pillar's assessment: identity, score and band, benchmark, rationale, sources. */
-function Detail({ r, max, kpiScale, compact = false }: { r: PillarRow; max: number; kpiScale?: KpiScale; compact?: boolean }) {
+function Detail({ r, max, kpiScale, colour, compact = false }: { r: PillarRow; max: number; kpiScale?: KpiScale; colour: string; compact?: boolean }) {
   const d = diffOf(r);
   return (
     <div className="pillar-detail">
       {!compact && (
         <>
-          <h3 className="text-[20px] font-semibold leading-tight tracking-[-0.015em] text-ink">{r.name}</h3>
-          {r.description && <p className="mt-1.5 max-w-[60ch] text-[14px] leading-relaxed text-muted">{r.description}</p>}
+          <h3 className="text-heading-s font-semibold leading-tight tracking-[-0.015em] text-ink">{r.name}</h3>
+          {r.description && <p className="mt-1.5 max-w-[60ch] text-ui leading-relaxed text-muted">{r.description}</p>}
         </>
       )}
-      {compact && r.description && <p className="text-[13.5px] leading-relaxed text-muted">{r.description}</p>}
+      {compact && r.description && <p className="text-small leading-relaxed text-muted">{r.description}</p>}
 
-      {/* score, band, benchmark */}
-      <div className={`flex flex-wrap items-end gap-x-8 gap-y-3 ${compact ? "mt-3" : "mt-5 border-y border-line py-4"}`}>
+      {/* score and band, a bar to the band's colour, then the benchmark (Figma "Frame 167").
+          The bar is decorative: the numeral and band label carry the score. */}
+      <div className={`w-full ${compact ? "mt-3" : "mt-5"}`}>
         {r.score != null && r.band ? (
           <>
-            <p className="flex items-baseline gap-2">
-              <span className="text-[34px] font-semibold leading-none tracking-[-0.02em] text-ink num">{fmtScore(r.score)}</span>
-              <span className="text-[14px] text-muted num">/ {max}</span>
-            </p>
-            <p className="pb-0.5">
-              <span className="block text-[12px] text-muted">Readiness</span>
-              <span className="mt-0.5 flex items-center gap-2 text-[15px] font-semibold text-ink">
-                <span aria-hidden className="band-dot" style={{ "--chip": r.band.fill } as React.CSSProperties} />{r.band.label}
-                <span className="text-[12.5px] font-normal text-muted num">{r.band.min}–{r.band.max}</span>
+            <p className="flex items-end justify-between gap-4">
+              <span className="flex items-baseline gap-0.5 whitespace-nowrap font-semibold num">
+                <span className="text-title leading-[1.1] tracking-[-0.025em] text-ink">{fmtScore(r.score)}</span>
+                <span className="text-heading-s tracking-[-0.015em] text-muted">/{max}</span>
               </span>
+              <span className="band-chip" style={{ background: r.band.fill, color: r.band.ink }}>{r.band.label}</span>
             </p>
-            <p className="pb-0.5">
-              <span className="block text-[12px] text-muted">Index median</span>
+            <span aria-hidden className="pillar-track relative mt-2 block h-2">
+              <span className="absolute inset-y-0 left-0" style={{ width: `${Math.min(Math.max(r.score / max, 0), 1) * 100}%`, background: r.band.fill }} />
+            </span>
+            <p className="mt-2 flex flex-wrap gap-x-2 text-ui leading-[21px] text-muted num">
+              <span>Index median:</span>
               {r.median != null && d != null
-                ? <span className="mt-0.5 block text-[15px] text-ink num"><span className="font-semibold">{fmtScore(r.median)}</span> <span className="text-ink-2">· {d === 0 ? "level with the median" : `${signed(d)} points ${d > 0 ? "above" : "below"}`}</span></span>
-                : <span className="mt-0.5 block text-[14px] text-muted">Not available</span>}
+                ? <span className="inline-flex flex-wrap gap-x-1.5"><span className="font-semibold text-ink">{fmtScore(r.median)}</span><span>({d === 0 ? "level with the median" : `${signed(d)} vs median`})</span></span>
+                : <span>not available</span>}
             </p>
           </>
-        ) : <p className="text-[14.5px] text-muted">No score is published for this pillar.</p>}
+        ) : <p className="text-ui text-muted">No score is published for this pillar.</p>}
       </div>
 
       {r.kpis && kpiScale ? (
         <>
-          <h4 className="label mt-6 text-muted">What the score is built from<span className="num"> · {r.kpis.length} KPI{r.kpis.length === 1 ? "" : "s"}</span></h4>
-          <div className="mt-3"><KpiBreakdown kpis={r.kpis} levels={kpiScale.levels} max={kpiScale.max} compact={compact} /></div>
+          {/* 17px: between the pillar name (20px) and the indicator names (15px) */}
+          <h4 className="mt-6 text-lead font-semibold leading-snug tracking-[-0.01em] text-ink">Indicators <span className="num">({r.kpis.length})</span></h4>
+          <div className="mt-3"><KpiBreakdown kpis={r.kpis} levels={kpiScale.levels} max={kpiScale.max} compact={compact} colour={colour} /></div>
         </>
       ) : <>
       <h4 className="label mt-6 text-muted">Assessment rationale</h4>
       {r.rationale
-        ? <p className="mt-2 max-w-[70ch] whitespace-pre-line text-[15.5px] leading-[1.75] text-ink-2">{r.rationale}</p>
-        : <p className="mt-2 text-[14.5px] text-muted">No rationale has been published for this score.</p>}
+        ? <p className="mt-2 max-w-[70ch] whitespace-pre-line text-body leading-[1.75] text-ink-2">{r.rationale}</p>
+        : <p className="mt-2 text-ui text-muted">No rationale has been published for this score.</p>}
 
       <h4 className="label mt-7 text-muted">Supporting sources{r.references.length > 0 && <span className="num"> · {r.references.length}</span>}</h4>
-      {r.references.length === 0 ? <p className="mt-2 text-[14px] text-muted">No sources are listed for this score.</p> : (
+      {r.references.length === 0 ? <p className="mt-2 text-ui text-muted">No sources are listed for this score.</p> : (
         <ul className="mt-2 border-t border-line">
           {r.references.map((ref, i) => (
-            <li key={i} className="border-b border-line py-3 text-[14px] leading-snug">
+            <li key={i} className="border-b border-line py-3 text-ui leading-snug">
               {ref.url
-                ? <a href={ref.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-1.5 font-medium text-ink transition-colors hover:text-link">
+                ? <a href={ref.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-1.5 font-semibold text-ink transition-colors hover:text-link">
                     <span className="underline decoration-transparent underline-offset-4 transition-[text-decoration-color] group-hover:decoration-current">{ref.title || ref.url}</span>
                     <ArrowUpRight size={14} className="mt-0.5 shrink-0 text-muted group-hover:text-link" /><span className="sr-only"> (opens in a new tab)</span>
                   </a>
-                : <span className="font-medium text-ink">{ref.title || "Untitled source"}</span>}
-              <span className="mt-0.5 block text-[12.5px] text-muted">{[ref.publisher, ref.date].filter(Boolean).join(" · ") || "Publisher not stated"}</span>
+                : <span className="font-semibold text-ink">{ref.title || "Untitled source"}</span>}
+              <span className="mt-0.5 block text-caption text-muted">{[ref.publisher, ref.date].filter(Boolean).join(" · ") || "Publisher not stated"}</span>
             </li>
           ))}
         </ul>
@@ -199,8 +203,8 @@ function Detail({ r, max, kpiScale, compact = false }: { r: PillarRow; max: numb
 
 function Legend({ bands }: { bands: Band[] }) {
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 px-4 text-[12px] text-muted">
-      <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-3 w-[2px] rounded-full bg-ink/70" />Index median</span>
+    <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 px-5 text-caption text-muted">
+      <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-3 w-0.5 bg-ink" />Index median</span>
       {bands.map((b) => (
         <span key={b.label} className="inline-flex items-center gap-1.5">
           <span aria-hidden className="band-dot" style={{ "--chip": b.fill } as React.CSSProperties} />{b.label}

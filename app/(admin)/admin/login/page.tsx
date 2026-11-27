@@ -15,17 +15,17 @@ export default function LoginPage() {
       <div aria-hidden className="login-grid grid-lines" />
       <div className="w-full max-w-[420px]">
         <div className="flex flex-col items-center text-center">
-          <span className="flex items-center gap-3 text-[18px] font-bold tracking-tight text-ink"><IndexMark size={30} /><span className="ml-1">Country Index</span></span>
-          <span className="eyebrow mt-2 !text-[11.5px] !tracking-[0.14em]">Administration portal</span>
+          <span className="flex items-center gap-3 text-lead font-bold tracking-tight text-ink"><IndexMark size={30} /><span className="ml-1">Country Index</span></span>
+          <span className="eyebrow mt-2 !text-caption !tracking-[0.14em]">Administration portal</span>
         </div>
         <div className="login-card mt-7">
-          <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-ink">Welcome back</h1>
-          <p className="mt-1 text-[14.5px] leading-relaxed text-muted">Sign in to manage the Country Index.</p>
+          <h1 className="text-heading-m font-semibold tracking-[-0.02em] text-ink">Welcome back</h1>
+          <p className="mt-1 text-ui leading-relaxed text-muted">Sign in to manage the Country Index.</p>
           <div className="mt-7"><LoginForm /></div>
         </div>
         <div className="mt-6 grid justify-items-center gap-2 text-center">
           <Link href="/" className="login-back"><ArrowLeft size={15} />Back to public site</Link>
-          <p className="text-[12.5px] text-muted">Restricted to authorised administrators.</p>
+          <p className="text-caption text-muted">Restricted to authorised administrators.</p>
         </div>
       </div>
     </main>

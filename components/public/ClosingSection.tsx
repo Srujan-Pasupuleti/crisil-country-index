@@ -16,9 +16,9 @@ export function ClosingSection() {
         <div aria-hidden className="closing-grid" />
         <div className="relative flex flex-col gap-6 px-6 py-10 sm:px-10 md:flex-row md:items-center md:justify-between md:gap-10 md:py-12 lg:px-14">
           <div className="min-w-0 max-w-[620px]">
-            <p className="text-[13px] text-[var(--muted)]">How the index works</p>
-            <h2 id="method-h" className="mt-1.5 text-[clamp(1.6rem,2.6vw,2.125rem)] font-semibold leading-tight tracking-[-0.02em] text-white">How the scores are built</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-2)]">Understand the framework, scoring approach and evidence behind the Country Index.</p>
+            <p className="text-small text-[var(--muted)]">How the index works</p>
+            <h2 id="method-h" className="mt-1.5 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-white">How the scores are built</h2>
+            <p className="mt-2 text-body leading-relaxed text-[var(--ink-2)]">Understand the framework, scoring approach and evidence behind the Country Index.</p>
           </div>
           <Link href="/methodology" className="hero-btn hero-btn-primary closing-cta shrink-0 self-start !h-12 md:self-auto">Explore methodology<span className="box" aria-hidden><ArrowUpRight size={16} /></span></Link>
         </div>

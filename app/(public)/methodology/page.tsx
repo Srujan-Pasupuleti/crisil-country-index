@@ -1,14 +1,34 @@
 import type { Metadata } from "next";
+import { PILLAR_COLOURS, WeightPie, pieStarts } from "@/components/ui/WeightPie";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getSiteSnapshot } from "@/lib/preview";
 import { showSampleNotice } from "@/lib/data";
-import { allBands, formatAsOf } from "@/lib/bands";
+import { allBands, formatAsOfShort, countWord, dashRanges } from "@/lib/bands";
 import { Prose } from "@/components/public/Prose";
 import { NotPublished } from "@/components/public/NotPublished";
+import { SectionNav } from "@/components/public/methodology/SectionNav";
+import { StickyPageHead } from "@/components/public/methodology/StickyPageHead";
+import { Bank, ChevronDown, ChevronRight, Database, FadersHorizontal, FileCheck, Files, GlobeGrid, Info, Scales, Search, Stack } from "@/components/ui/icons";
 
-/* Methodology. Every word of narrative comes from the published snapshot
- * (meta.methodology.*, meta.intro, meta.disclaimer); pillars, weights, the scale and
+/* The page's sections, in order (Figma: Crisil, node 16:72019). The left-hand tabs and the
+ * sections below are both built from this list, so they can't drift apart. */
+const SECTIONS = [
+  { id: "about", label: "About the index" },
+  { id: "scoring", label: "How scores are calculated" },
+  { id: "bands", label: "Readiness bands" },
+  { id: "kpis", label: "Indicators & scoring anchors" },
+  { id: "sources", label: "Data sources" },
+  { id: "assumptions", label: "Assumptions & limitations" },
+  { id: "disclaimer", label: "Disclaimer" },
+] as const;
+type SectionId = (typeof SECTIONS)[number]["id"];
+
+/* Methodology. The narrative comes from the published snapshot (meta.methodology.framework,
+ * meta.intro, meta.disclaimer) — except "How scores are calculated", "Data sources" and
+ * "Assumptions & limitations", whose wording is fixed below (ScoreSteps, SOURCE_KINDS,
+ * ASSUMPTIONS; agreed 2026-11-26; the published meta.methodology.scoring, .sources and
+ * .assumptions texts are no longer shown). Pillars, weights, the scale, levels and
  * the readiness bands come from the same configuration the rest of the site uses.
  * Where a field is empty the page says so instead of filling the gap. */
 
@@ -23,7 +43,7 @@ export default async function MethodologyPage() {
   const { meta } = p;
   const pillars = [...p.pillars].sort((a, b) => a.display_order - b.display_order);
   const bands = allBands(meta.score_bands);
-  const period = formatAsOf(meta.as_of);
+  const periodShort = formatAsOfShort(meta.as_of); // compact labels: "Nov 2026"; sentences keep "November 2026"
   const sample = showSampleNotice(meta);
   const weighted = pillars.filter((x) => x.weight != null);
   // weights published as fractions of 1 read better as percentages; anything else is shown as published
@@ -31,171 +51,355 @@ export default async function MethodologyPage() {
   const span = meta.score_max - meta.score_min;
 
   return (
-    <article className="wrap pb-16">
-      <header className="max-w-[1040px] border-b border-line pb-8 pt-10 sm:pt-12">
-        <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
+    <article className="wrap pb-16 pt-6 sm:pt-10">
+      {/* Breadcrumb and title stay at the top while scrolling (user request 2026-11-26); the
+       * intro and meta line scroll away under them. The divider follows: it is drawn under the
+       * sticky bar once the page's own divider (below the meta line) has scrolled past. */}
+      <StickyPageHead>
+        <nav aria-label="Breadcrumb" className="text-small text-muted">
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link href="/" className="tap transition-colors hover:text-ink">{meta.index_name}</Link></li>
             <li aria-hidden>/</li>
             <li aria-current="page" className="text-ink-2">Methodology</li>
           </ol>
         </nav>
-        <h1 className="mt-3 text-[clamp(2rem,4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-ink">Methodology</h1>
-        <p className="mt-3 max-w-[60ch] text-[16.5px] leading-relaxed text-ink-2">
+        {/* the home page's section headline style (24px Bold, 32px from 640px) */}
+        <h1 className="mt-3 text-heading-m font-bold leading-tight tracking-tight text-ink sm:text-heading-l">Methodology</h1>
+      </StickyPageHead>
+      <div className="page-head-rest border-b border-line pb-10">
+        <p className="max-w-[60ch] text-lead leading-relaxed text-ink-2">
           Understand how countries are assessed, how scores are assigned and the evidence behind the Country Index.
         </p>
-        <p className="mt-4 text-[13.5px] text-muted num">
-          Reporting period {period}<span aria-hidden> · </span>{pillars.length} pillars<span aria-hidden> · </span>Scale {meta.score_min}–{meta.score_max}
+        <p className="mt-4 text-small text-muted num">
+          {/* "Updated monthly" replaced the Updates & reporting period section (2026-11-26) */}
+          Reporting period {periodShort}<span aria-hidden> · </span>Updated monthly<span aria-hidden> · </span>{pillars.length} pillars<span aria-hidden> · </span>Scale {meta.score_min}–{meta.score_max}
           {sample && <><span aria-hidden> · </span>Sample data — not a Crisil assessment</>}
         </p>
-      </header>
+      </div>
 
-      <div className="max-w-[1040px]">
-        <Section id="about" title="About the index">
-          {meta.intro && <p className="max-w-[68ch] text-[16px] leading-[1.75] text-ink-2">{meta.intro}</p>}
-          <Published text={meta.methodology.framework} what="framework description" className={meta.intro ? "mt-4" : ""} />
-        </Section>
-
-        <Section id="pillars" title="Assessment pillars">
-          {pillars.length === 0 ? <Missing what="pillar definitions" /> : (
-            <ol className="border-t border-line">
-              {pillars.map((x, i) => (
-                <li key={x.pillar_id} className="grid gap-x-8 gap-y-1 border-b border-line py-4 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)_auto]">
-                  <p className="flex gap-3 text-[15.5px] font-semibold text-ink"><span className="w-5 shrink-0 font-normal text-muted num">{i + 1}</span>{x.name}</p>
-                  <p className="pl-8 text-[15px] leading-relaxed text-ink-2 sm:pl-0">{x.description || <span className="text-muted">No description published.</span>}</p>
-                  {weighted.length > 0 && (
-                    <p className="pl-8 text-[14px] text-ink sm:pl-0 sm:text-right num">
-                      <span className="text-muted sm:hidden">Weight </span>{x.weight == null ? <span className="text-muted">—</span> : asShare ? `${Math.round(x.weight * 1000) / 10}%` : x.weight}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ol>
-          )}
-        </Section>
-
-        {p.framework && (
-          <Section id="kpis" title="Indicators and scoring anchors">
-            <p className="max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">
-              Each pillar is made up of weighted indicators (KPIs), scored from {p.framework.scale.min} to {p.framework.scale.max}
-              {p.framework.levels.length > 0 && <> — {[...p.framework.levels].sort((x, y) => x.score - y.score).map((l) => `${l.score} ${l.label}`).join(", ")}</>}.
-              {p.framework.kpis.some((k) => k.by_route) && " Indicators marked “per route” are scored for each corporate procurement route and averaged."}
-            </p>
-            {pillars.map((pl) => {
-              const ks = p.framework!.kpis.filter((k) => k.pillar_id === pl.pillar_id);
-              if (!ks.length) return null;
-              return (
-                <div key={pl.pillar_id} className="mt-7">
-                  <h3 className="text-[16px] font-semibold text-ink">{pl.name}{pl.weight != null && <span className="font-normal text-muted num"> · {asShare ? `${Math.round(pl.weight * 1000) / 10}%` : pl.weight} of the composite</span>}</h3>
-                  <div className="mt-2 overflow-x-auto">
-                    <table className="w-full min-w-[640px] text-[14px]">
-                      <caption className="sr-only">{pl.name}: indicators, weights and scoring anchors</caption>
-                      <thead><tr className="border-b border-line text-left text-[12.5px] text-muted">
-                        <th scope="col" className="py-2 pr-4 font-normal">Indicator</th><th scope="col" className="py-2 pr-4 text-right font-normal">Weight</th>
-                        <th scope="col" className="py-2 pr-4 font-normal">5 means</th><th scope="col" className="py-2 pr-4 font-normal">3 means</th><th scope="col" className="py-2 font-normal">1 means</th>
-                      </tr></thead>
-                      <tbody>
-                        {ks.map((k) => (
-                          <tr key={k.kpi_id} className="border-b border-line align-top">
-                            <th scope="row" className="py-3 pr-4 text-left font-medium text-ink">{k.name}{k.by_route && <span className="mt-0.5 block text-[12px] font-normal text-muted">per route</span>}</th>
-                            <td className="py-3 pr-4 text-right text-ink num">{Math.round(k.weight * 1000) / 10}%</td>
-                            <td className="py-3 pr-4 text-[13.5px] leading-relaxed text-ink-2">{k.anchors.high || "—"}</td>
-                            <td className="py-3 pr-4 text-[13.5px] leading-relaxed text-ink-2">{k.anchors.moderate || "—"}</td>
-                            <td className="py-3 text-[13.5px] leading-relaxed text-ink-2">{k.anchors.low || "—"}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              );
-            })}
-          </Section>
-        )}
-
-        <Section id="scoring" title="How scores are calculated">
-          <Published text={meta.methodology.scoring} what="scoring approach" />
-          <h3 className="mt-8 text-[16px] font-semibold text-ink">Readiness levels</h3>
-          <p className="mt-1 text-[14px] text-muted num">Scores run from {meta.score_min} to {meta.score_max} and fall into {bands.length} readiness levels.</p>
-          <div className="mt-4">
-            <div aria-hidden className="flex h-2.5 gap-[2px] overflow-hidden rounded-[3px]">
-              {bands.map((b) => <span key={b.label} style={{ flex: span > 0 ? b.max - b.min + 1 : 1, background: b.fill }} />)}
+      <div className="method-layout pt-10">
+        <SectionNav items={[...SECTIONS]} />
+        <div className="min-w-0">
+        <Section id="about">
+          {/* One description only: the framework text when published, else the intro. The pillars
+           * and their weights are shown once, in the donut + list below. */}
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", columnGap: "56px", rowGap: "32px" }}>
+            <div className="min-w-0" style={{ flex: "1 1 360px" }}>
+              {meta.methodology.framework.trim()
+                ? <Published text={withoutWeights(meta.methodology.framework)} what="framework description" />
+                : meta.intro ? <p className="text-lead leading-[1.75] text-ink-2">{withoutWeights(meta.intro)}</p> : <Missing what="framework description" />}
             </div>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:gap-[2px]">
-              {bands.map((b) => (
-                <li key={b.label} className="min-w-0 sm:flex-1" style={{ flexGrow: span > 0 ? b.max - b.min + 1 : 1 }}>
-                  <span className="flex items-center gap-1.5 text-[14px] font-semibold text-ink">
-                    <span aria-hidden className="band-dot sm:hidden" style={{ "--chip": b.fill } as React.CSSProperties} />{b.label}
-                  </span>
-                  <span className="block text-[13px] text-muted num">{b.min}–{b.max}</span>
-                </li>
-              ))}
-            </ul>
+            {pillars.length === 0 ? <Missing what="pillar definitions" /> : (
+              <div style={{ flex: "0 1 540px", minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "28px" }}>
+                {weighted.length > 0 && <WeightDonut pillars={pillars} />}
+                <ol style={{ flex: "1 1 260px", minWidth: 0 }}>
+                  {pillars.map((x, i) => (
+                    <li key={x.pillar_id} className="flex gap-3 border-line py-3" style={{ alignItems: "baseline", borderTopWidth: i > 0 ? 1 : 0 }}>
+                      <span aria-hidden style={{ width: 12, height: 12, flexShrink: 0, borderRadius: 3, background: PILLAR_COLOURS[i % PILLAR_COLOURS.length], transform: "translateY(1px)" }} />
+                      <div className="min-w-0" style={{ flex: 1 }}>
+                        <p className="text-body font-semibold text-ink">{x.name}</p>
+                        {x.description && <p className="mt-1 text-ui leading-relaxed text-ink-2">{x.description}</p>}
+                      </div>
+                      {weighted.length > 0 && (
+                        <p className="text-body font-semibold text-ink num" style={{ flexShrink: 0 }}>
+                          <span className="sr-only">Weight </span>{x.weight == null ? <span className="text-muted">—</span> : asShare ? `${Math.round(x.weight * 1000) / 10}%` : x.weight}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
         </Section>
 
-        <Section id="weighting" title="Weighting and composite score">
-          {weighted.length > 0 ? (
-            <>
-              <p className="max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">The published pillar weights{asShare ? ", as shares of the whole," : ""} are:</p>
-              <table className="mt-3 w-full max-w-[520px] text-[14.5px]">
-                <caption className="sr-only">Pillar weights</caption>
-                <thead><tr className="border-b border-line text-left text-[12.5px] text-muted"><th scope="col" className="py-2 font-normal">Pillar</th><th scope="col" className="py-2 text-right font-normal">Weight</th></tr></thead>
-                <tbody>
-                  {pillars.map((x) => (
-                    <tr key={x.pillar_id} className="border-b border-line">
-                      <th scope="row" className="py-2.5 text-left font-medium text-ink">{x.name}</th>
-                      <td className="py-2.5 text-right text-ink num">{x.weight == null ? <span className="text-muted">Not published</span> : asShare ? `${Math.round(x.weight * 1000) / 10}%` : x.weight}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          ) : <p className="max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">No pillar weights are published for this edition.</p>}
-          <p className="mt-4 max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">
-            {meta.show_composite
-              ? "A composite score is published for each country alongside its pillar scores."
-              : "Composite scores are not published for this edition; countries are compared pillar by pillar."}
+        <Section id="scoring">
+          <ScoreSteps p={p} />
+        </Section>
+
+        <Section id="bands">
+          <p className="text-body leading-[1.75] text-ink-2 num">
+            {meta.show_composite ? "Pillar and composite scores" : "Pillar scores"} run from {meta.score_min} to {meta.score_max} and fall into {countWord(bands.length)} readiness bands.
+          </p>
+          {/* Figma 24:72075: one block per band, widths in proportion to each band's range, the
+           * band's own fill with its ink (dark on light bands, white on deep ones) */}
+          <ul className="mt-4 flex gap-1">
+            {bands.map((b) => (
+              <li key={b.label} className="flex h-14 min-w-0 flex-col justify-center px-3"
+                style={{ flex: `${span > 0 ? b.max - b.min + 1 : 1} 1 0%`, background: b.fill, color: b.ink }}>
+                <span className="truncate text-ui font-semibold leading-[21px]">{b.label}</span>
+                <span className="truncate text-caption leading-[18px] num">{b.min}–{b.max}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="kpis">
+          {/* Figma 35:72330: the "per route" note, then one card per pillar — its share of the
+           * composite as a highlighted bar, and a table of indicators (weight with a small pie)
+           * against the scoring anchors. Everything comes from the framework data. */}
+          {!p.framework ? <Missing what="indicator definitions" /> : (() => {
+            const fw = p.framework;
+            const lv = [...fw.levels].sort((a, b) => b.score - a.score);
+            const head = (i: number, fallback: string) => (lv.length === 3 ? `${lv[i].score} (${lv[i].label})` : fallback);
+            const pct = (w: number) => (asShare ? `${Math.round(w * 1000) / 10}%` : String(w));
+            return (
+              <div className="flex flex-col gap-8">
+                {fw.kpis.some((k) => k.by_route) && (
+                  <p className="score-note !mt-0">
+                    <Info size={20} className="shrink-0 text-muted" />
+                    <span className="text-small leading-[19.5px]"><strong className="mr-1.5 font-semibold">Note:</strong>Indicators marked “per route” are scored for each corporate procurement route and averaged.</span>
+                  </p>
+                )}
+                {pillars.map((pl, pi) => {
+                  const ks = fw.kpis.filter((k) => k.pillar_id === pl.pillar_id);
+                  if (!ks.length) return null;
+                  const colour = PILLAR_COLOURS[pi % PILLAR_COLOURS.length];
+                  const starts = pieStarts(ks);
+                  return (
+                    // collapsible, open by default; the caret on the left of the heading toggles it
+                    <details key={pl.pillar_id} open className="method-acc border border-line p-4 md:p-6"
+                      // white to a 6% tint of the pillar's colour from halfway down (Figma 35:72330)
+                      style={{ background: `linear-gradient(to bottom, var(--bg) 50%, color-mix(in srgb, ${colour} 6%, var(--bg)))` }}>
+                      <summary className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <h3 className="flex min-w-0 basis-full items-center gap-2 text-body font-semibold leading-[1.5] text-ink md:basis-0 md:flex-1">
+                          <ChevronDown size={18} className="method-acc-caret shrink-0 text-muted" />{pl.name}
+                        </h3>
+                        {pl.weight != null && (
+                          <div className="flex shrink-0 items-center gap-2">
+                            {weighted.length > 1 && <PillarShareBar pillars={pillars} current={pi} />}
+                            <p className="text-small leading-[1.5] text-ink-2 num">{pct(pl.weight)} of the composite</p>
+                          </div>
+                        )}
+                      </summary>
+                      {/* phones: each indicator stacked, its three anchors listed under it */}
+                      <ul className="mt-4 md:hidden">
+                        {ks.map((k, ki) => (
+                          <li key={k.kpi_id} className="border-b border-line py-4 last:border-b-0 last:pb-0">
+                            <p className="text-small font-semibold leading-[1.5] text-ink">{k.name}</p>
+                            {k.by_route && <p className="mt-0.5 text-caption leading-[1.5] text-muted">per route</p>}
+                            <p className="mt-2 flex items-center gap-1.5 text-ui font-semibold leading-[1.5] text-ink num">
+                              <WeightPie share={k.weight} start={starts[ki]} colour={colour} />
+                              <span className="sr-only">Weight </span>{Math.round(k.weight * 100)}%
+                            </p>
+                            <dl className="mt-3 grid gap-2">
+                              {([[head(0, "5 means"), k.anchors.high], [head(1, "3 means"), k.anchors.moderate], [head(2, "1 means"), k.anchors.low]] as const).map(([h, a]) => (
+                                <div key={h} className="grid grid-cols-[104px_minmax(0,1fr)] gap-3">
+                                  <dt className="text-caption uppercase leading-[1.5] text-muted">{h}</dt>
+                                  <dd className="text-caption leading-[1.5] text-ink-2 first-letter:uppercase">{dashRanges(a) || "—"}</dd>
+                                </div>
+                              ))}
+                            </dl>
+                          </li>
+                        ))}
+                      </ul>
+                      {/* wider screens: the table, as designed */}
+                      <div className="mt-6 hidden overflow-x-auto md:block">
+                        <table className="w-full min-w-[640px] table-fixed">
+                          <caption className="sr-only">{pl.name}: indicators, weights and scoring anchors</caption>
+                          <colgroup><col className="w-[278px]" /><col /><col /><col /></colgroup>
+                          <thead>
+                            <tr className="text-left text-small font-normal uppercase leading-[1.625] text-muted">
+                              {["Indicator & weightage", head(0, "5 means"), head(1, "3 means"), head(2, "1 means")].map((h) => (
+                                <th key={h} scope="col" className="border-b border-line-strong py-3 pr-4 font-normal">{h}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {ks.map((k, ki) => (
+                              <tr key={k.kpi_id} className="align-top [&:last-child>*]:border-b-0">
+                                <th scope="row" className="border-b border-line py-4 pr-4 text-left font-normal">
+                                  <span className="block text-small font-semibold leading-[1.5] text-ink">{k.name}</span>
+                                  {k.by_route && <span className="mt-0.5 block text-caption leading-[1.5] text-muted">per route</span>}
+                                  <span className="mt-2.5 flex items-center gap-1.5 text-ui font-semibold leading-[1.5] text-ink num">
+                                    <WeightPie share={k.weight} start={starts[ki]} colour={colour} />
+                                    <span className="sr-only">Weight </span>{Math.round(k.weight * 100)}%
+                                  </span>
+                                </th>
+                                {([k.anchors.high, k.anchors.moderate, k.anchors.low] as const).map((a, i) => (
+                                  <td key={i} className="border-b border-line py-4 pr-4 text-caption leading-[1.5] text-ink-2 first-letter:uppercase">{dashRanges(a) || "—"}</td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+            );
+          })()}
+        </Section>
+
+        <Section id="sources">
+          {/* Figma 25:72144: the three kinds of source as cards, then a note. Fixed wording,
+           * like the scoring steps; the published meta.methodology.sources text is not shown. */}
+          <ul className="grid gap-4 md:grid-cols-3 md:gap-8">
+            {SOURCE_KINDS.map(({ Icon, title, text }) => (
+              <li key={title} className="score-step">
+                <Icon size={32} className="text-teal" />
+                <h3 className="mt-4 text-body font-semibold leading-[1.5] text-ink">{title}</h3>
+                <p className="mt-2 text-small leading-[19.5px] text-ink-2">{text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="score-note">
+            <Info size={20} className="shrink-0 text-muted" />
+            <span className="text-small leading-[19.5px]"><strong className="mr-1.5 font-semibold">Note:</strong>The specific sources behind each score are listed with its rationale on every country profile.</span>
           </p>
         </Section>
 
-        <Section id="sources" title="Data sources">
-          <Published text={meta.methodology.sources} what="data sources description" />
-          <p className="mt-4 max-w-[68ch] text-[14.5px] leading-relaxed text-muted">The specific sources behind each score are listed with its rationale on every country profile.</p>
+        <Section id="assumptions">
+          {/* Figma 27:72234: three rows, icon beside title and text, a divider between rows.
+           * Fixed wording (agreed 2026-11-26); meta.methodology.assumptions is not shown. */}
+          <ul>
+            {ASSUMPTIONS.map(({ Icon, title, text }) => (
+              <li key={title} className="flex items-center gap-5 border-b border-line py-6 last:border-b-0">
+                <Icon size={32} className="shrink-0 text-teal" />
+                <div className="min-w-0">
+                  <h3 className="text-body font-semibold leading-[1.5] text-ink">{title}</h3>
+                  <p className="mt-1 text-body leading-[1.5] text-ink-2">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Section>
 
-        <Section id="assumptions" title="Assumptions and limitations">
-          <Published text={meta.methodology.assumptions} what="assumptions and limitations" />
+        <Section id="disclaimer">
+          <p className="whitespace-pre-line text-body leading-[1.75] text-ink-2">{meta.disclaimer || "This index is not a credit rating."}</p>
+          {sample && <p className="mt-4 text-small font-semibold text-ink">Sample data — not a Crisil assessment</p>}
         </Section>
-
-        <Section id="updates" title="Updates and reporting period">
-          <p className="max-w-[68ch] text-[15.5px] leading-[1.75] text-ink-2">
-            The data on this site is for the reporting period <strong className="font-semibold text-ink">{period}</strong>. The index is maintained through a monthly assessment workbook; scores change on this site only when a new edition is published.
-          </p>
-        </Section>
-
-        <Section id="disclaimer" title="Disclaimer">
-          <p className="max-w-[68ch] whitespace-pre-line text-[15.5px] leading-[1.75] text-ink-2">{meta.disclaimer || "This index is not a credit rating."}</p>
-          {sample && <p className="mt-4 text-[13.5px] font-medium text-ink">Sample data — not a Crisil assessment</p>}
-        </Section>
+        </div>
       </div>
     </article>
   );
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+/** One section: heading (20px Bold, below the page title's 24/32px), 24px, content; 40px + a divider + 40px between sections. The
+ *  heading takes focus when its tab is clicked (tabIndex -1), so keyboard and screen-reader
+ *  users land where the page scrolled to. */
+function Section({ id, children }: { id: SectionId; children: ReactNode }) {
+  const title = SECTIONS.find((s) => s.id === id)!.label;
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="grid scroll-mt-4 gap-x-12 gap-y-4 border-b border-line py-10 lg:grid-cols-[220px_minmax(0,1fr)]">
-      <h2 id={`${id}-h`} className="text-[20px] font-semibold leading-snug tracking-[-0.015em] text-ink">{title}</h2>
-      <div className="min-w-0">{children}</div>
+    <section id={id} aria-labelledby={`${id}-h`} className="method-section border-b border-line py-10 first:pt-0 last:border-b-0">
+      {/* the same bold, tight style as the page title, but smaller (20px vs 24/32px) */}
+      <h2 id={`${id}-h`} tabIndex={-1} className="text-heading-s font-bold leading-tight tracking-tight text-ink outline-none">{title}</h2>
+      <div className="mt-6 min-w-0">{children}</div>
     </section>
   );
 }
 
+/* How scores are calculated, as steps (Figma 8:71): indicator → pillar → composite, then a
+ * note on indicators that could not be assessed. The wording is fixed here (it used to be the
+ * published meta.methodology.scoring text, which this page no longer shows); every number
+ * comes from the data: the indicator scale and its anchored levels, and the 0–100 range.
+ * Editions that don't publish a composite drop that step and say so. Per-route scoring is
+ * explained in the Indicators section; pillars being made of weighted indicators in About. */
+function ScoreSteps({ p }: { p: NonNullable<Awaited<ReturnType<typeof getSiteSnapshot>>> }) {
+  const { meta } = p;
+  const scale = p.framework?.scale;
+  const levels = [...(p.framework?.levels ?? [])].sort((a, b) => a.score - b.score);
+  const anchors = levels.length ? `: ${joinList(levels.map((l) => `${l.score} (${l.label})`))}` : "";
+  const steps = [
+    { Icon: FadersHorizontal, title: "Indicator scores",
+      text: scale ? `Each indicator is scored on a scale of ${scale.min} to ${scale.max} against defined anchors${anchors}.` : "Each indicator is scored against defined anchors." },
+    { Icon: Stack, title: "Pillar scores", text: `A pillar score is the weighted average of its indicator scores, expressed on a scale of ${meta.score_max}.` },
+    ...(meta.show_composite ? [{ Icon: GlobeGrid, title: "Composite score", text: `The composite score is the weighted average of the pillar scores, expressed on a scale of ${meta.score_max}.` }] : []),
+  ];
+  return (
+    <div>
+      <ol className="score-steps">
+        {steps.map(({ Icon, title, text }, i) => (
+          <li key={title} className="score-step-wrap">
+            {i > 0 && <ChevronRight size={24} className="score-step-arrow" />}
+            <div className="score-step">
+              <Icon size={32} className="text-teal" />
+              <div className="mt-4">
+                <h3 className="text-body font-semibold leading-[1.5] text-ink">{title}</h3>
+                <p className="mt-2 text-small leading-[19.5px] text-ink-2 num">{text}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {!meta.show_composite && <p className="mt-4 text-body leading-[1.5] text-ink-2">Composite scores are not published for this edition; countries are compared pillar by pillar.</p>}
+      <p className="score-note">
+        <Info size={20} className="shrink-0 text-muted" />
+        <span className="text-small leading-[19.5px]"><strong className="mr-1.5 font-semibold">Note:</strong>Indicators that cannot be assessed are excluded, and the remaining indicator weights are proportionately adjusted.</span>
+      </p>
+    </div>
+  );
+}
+
+/** The kinds of source behind the scores (Figma 25:72144). */
+const SOURCE_KINDS = [
+  { Icon: Files, title: "Policies & regulations", text: "Official policies, legislation and regulatory frameworks." },
+  { Icon: Bank, title: "Government & regulator portals", text: "Officially published data and market information." },
+  { Icon: Database, title: "Public registries", text: "Publicly disclosed commitments, such as RE100 & SBTi target dashboard." },
+];
+
+/** Assumptions and limitations (Figma 27:72234; wording agreed 2026-11-26). */
+const ASSUMPTIONS = [
+  { Icon: FileCheck, title: "Implemented policies only", text: "Only formally announced policies that are currently in practice are considered." },
+  { Icon: Scales, title: "Fair treatment of missing data", text: "Countries are not automatically penalised when comparable data is not publicly available; credible data or suitable proxies are used instead." },
+  { Icon: Search, title: "Evidence-based assessment", text: "Every score is based on available credible data, while data transparency is scored separately, in its own pillar." },
+];
+
+/** "1 (Low), 3 (Moderate) and 5 (High)". */
+function joinList(xs: string[]) {
+  return xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+}
+
 function Published({ text, what, className = "" }: { text: string; what: string; className?: string }) {
-  return text.trim() ? <Prose text={text} skipLeadingHeading className={className} /> : <Missing what={what} />;
+  return text.trim() ? <Prose text={text} skipLeadingHeading fullWidth className={className} /> : <Missing what={what} />;
 }
 
 function Missing({ what }: { what: string }) {
-  return <p className="text-[15px] text-muted">Not yet published for this edition: {what}.</p>;
+  return <p className="text-body text-muted">Not yet published for this edition: {what}.</p>;
+}
+
+/** A pillar's share of the composite: all pillar weights as one 200px bar, this pillar in
+ *  full colour and the others faded (Figma 35:72330). Decorative; the text says the number. */
+function PillarShareBar({ pillars, current }: { pillars: { pillar_id: string; weight: number | null }[]; current: number }) {
+  return (
+    <span aria-hidden className="flex h-1.5 w-[200px] max-w-[40vw]">
+      {pillars.map((x, i) => (
+        <span key={x.pillar_id} style={{ flex: `${x.weight ?? 0} 1 0%`, background: PILLAR_COLOURS[i % PILLAR_COLOURS.length],
+          opacity: i === current ? 1 : 0.2, boxShadow: "inset 0 0 0 0.5px var(--bg)" }} />
+      ))}
+    </span>
+  );
+}
+
+/** Pillar weights as a donut. Weights that don't sum to 1 are shown as shares of their total. */
+function WeightDonut({ pillars }: { pillars: { pillar_id: string; name: string; weight: number | null }[] }) {
+  const total = pillars.reduce((t, x) => t + (x.weight ?? 0), 0);
+  if (total <= 0) return null;
+  const size = 184, stroke = 28, r = (size - stroke) / 2, c = 2 * Math.PI * r, gap = 2;
+  // each segment starts where the previous ones end
+  const lens = pillars.map((x) => ((x.weight ?? 0) / total) * c);
+  const starts = lens.map((_, i) => lens.slice(0, i).reduce((t, l) => t + l, 0));
+  return (
+    <figure style={{ flex: "0 0 auto", margin: 0 }}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img"
+        aria-label={`Pillar weights: ${pillars.map((x) => `${x.name} ${Math.round(((x.weight ?? 0) / total) * 1000) / 10}%`).join(", ")}`}>
+        <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
+          {pillars.map((x, i) => (
+            <circle key={x.pillar_id} cx={size / 2} cy={size / 2} r={r} fill="none" stroke={PILLAR_COLOURS[i % PILLAR_COLOURS.length]}
+              strokeWidth={stroke} strokeDasharray={`${Math.max(lens[i] - gap, 0)} ${c}`} strokeDashoffset={-starts[i]} />
+          ))}
+        </g>
+        <text x="50%" y="47%" textAnchor="middle" style={{ fill: "var(--ink)", fontSize: 24, fontWeight: 600 }}>{pillars.length}</text>
+        <text x="50%" y="59%" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>weighted pillars</text>
+      </svg>
+    </figure>
+  );
+}
+
+/** The pillar weights are shown in the donut beside this text, so bracketed percentages
+ *  like "(30%)" are removed from the published description here to avoid repeating them
+ *  (and to keep text and chart from disagreeing if weights change). */
+function withoutWeights(text: string) {
+  return text.replace(/\s*\(\s*\d+(?:\.\d+)?\s*%\s*\)/g, "");
 }

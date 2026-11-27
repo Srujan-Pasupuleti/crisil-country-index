@@ -51,9 +51,9 @@ export function PillarSelector() {
           <label key={o.id} className="relative flex shrink-0 cursor-pointer">
             <input type="radio" name="measure" value={o.id} checked={current === o.id}
               onChange={() => (o.id === OVERVIEW ? showOverview() : setMeasure(o.id))} className="peer sr-only" />
-            <span className="relative inline-flex items-center whitespace-nowrap text-[13.5px] text-muted transition-colors hover:text-ink
-              after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:scale-x-0 after:bg-[var(--teal)] after:transition-transform after:duration-200
-              peer-checked:font-medium peer-checked:text-ink peer-checked:after:scale-x-100
+            <span className="relative inline-flex items-center whitespace-nowrap text-small text-muted transition-colors hover:text-ink
+              after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:scale-x-0 after:bg-[var(--indicator)] after:transition-transform after:duration-200
+              peer-checked:font-semibold peer-checked:text-ink peer-checked:after:scale-x-100
               peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus">{o.name}</span>
           </label>
         ))}

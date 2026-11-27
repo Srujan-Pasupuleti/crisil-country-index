@@ -60,7 +60,7 @@ export function LoginForm() {
         </p>
       )}
       <div className="grid gap-1.5">
-        <label htmlFor="email" className="text-[13.5px] font-semibold text-ink">Email address</label>
+        <label htmlFor="email" className="text-small font-semibold text-ink">Email address</label>
         <input id="email" name="email" type="email" inputMode="email" required autoComplete="username" autoCapitalize="none" spellCheck={false}
           placeholder="Enter your email address" className="login-field" value={email}
           onChange={(e) => { setEmail(e.target.value); clear("email")(); }}
@@ -68,7 +68,7 @@ export function LoginForm() {
         {invalid.email && <p id="email-msg" className="login-msg">{invalid.email}</p>}
       </div>
       <div className="grid gap-1.5">
-        <label htmlFor="password" className="text-[13.5px] font-semibold text-ink">Password</label>
+        <label htmlFor="password" className="text-small font-semibold text-ink">Password</label>
         <div className="relative">
           <input id="password" name="password" type={show ? "text" : "password"} required autoComplete="current-password"
             placeholder="Enter your password" className="login-field !pr-12" defaultValue=""

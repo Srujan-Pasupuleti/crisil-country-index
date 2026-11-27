@@ -1,0 +1,529 @@
+# Change log
+
+Every change to the site, newest first: made in a Claude Code session, in the other
+Claude chat, or by hand. Each entry says when, where it was made, what changed and why,
+and the main files. Code and wording only: no client data (scores, workbook contents).
+
+To catch edits nobody has logged yet: `scripts/changes.sh` lists files changed since the
+log was last brought up to date (`scripts/changes.sh diff` for the full diff). After
+logging them, run `scripts/changes.sh mark`.
+
+## 2026-11-27 · Claude Code session · uncommitted
+
+**Indicator sources as badges** (user request): each source under "Sources" (title ·
+publisher, linked when the workbook gives a URL) is a square badge with a white fill and
+grey border; the badges sit side by side and wrap, instead of one per line. A source with a URL makes the whole badge
+the link (title and ↗ in the link teal, no underline; darker border and grey fill on
+hover, focus outline).
+Files: `components/public/country/KpiBreakdown.tsx`, `app/globals.css` (`.src-badge`).
+
+**Indicator findings in a card** (user request): an indicator's finding and rationale
+(the assessment text) now sit in a bordered white card fading from halfway down to a 6% tint of the
+pillar's own colour (as the methodology's indicator cards), with 16 × 20px padding, so
+they stand out from the indicator's description, scale and sources. Country page and
+score drawer. Route-based indicators keep their per-route rationale rows.
+Files: `components/public/country/KpiBreakdown.tsx`, `app/globals.css` (`.kpi-finding`).
+
+**Methodology: pillar indicator cards are collapsible** (user request): each card in
+"Indicators & scoring anchors" is a native <details>, open by default, toggled by its
+heading row (pillar name, share bar, "% of the composite"). The icon-set caret sits left
+of the name, down when open, right when closed. Works without JavaScript and by keyboard.
+Files: `app/(public)/methodology/page.tsx`, `app/globals.css` (`.method-acc`).
+
+**Scoring scale: no highlight on the score's step** (user request): the box a single
+score sits on no longer gets the teal outline and fill; it keeps its "This score" label,
+so the meaning is still there in text.
+Files: `components/public/country/KpiBreakdown.tsx`, `app/globals.css` (`.kpi-scale`).
+
+**Route tables: taller rows** (user request): every route row (route, score, finding)
+has 12px above and below instead of 7px, on the country page and in the score drawer; the
+header row keeps a compact 8px under it.
+Files: `app/globals.css` (`.route-table`).
+
+**Country page: pinned country bar and sticky pillar list** (user request): once the
+header's title scrolls out of view, a compact dark bar appears at the top of the window
+with the breadcrumb, flag, name (20px) and the meta line (ISO · region · reporting period
+· sample notice). The header itself can't be sticky (the title sits inside the hero with
+the map and score), so the bar is a copy that shows when the real <h1> is gone; while
+hidden it is `inert`. It publishes its height as --country-head-h, and on tablet and
+desktop the pillar list sticks 24px below it while the pillar detail scrolls. Below an
+administrator's preview bar when previewing. Short fade, none with reduced motion.
+Files: `components/public/country/CountryStickyBar.tsx` (new), `app/(public)/country/[slug]/page.tsx`,
+`components/public/country/PillarExplorer.tsx`, `app/globals.css` (`.country-sticky`, `.pillar-nav`).
+
+**Country page: pillar list 320px wide** (user request): on tablet and desktop the
+pillar list column is a fixed 320px (as in the Figma rows) instead of two-fifths of the
+width; the selected pillar's detail takes the rest.
+Files: `components/public/country/PillarExplorer.tsx`.
+
+**Methodology: "Indicators & scoring anchors" updated to the revised Figma** (user
+request, 35:72330): each pillar card fades from white (top half) to a 6% tint of that
+pillar's own colour, computed from the pillar colour so it follows the data order and
+dark mode; the "per route" note is 13px with the bold "Note:" like the other notes. The
+table's sizes and spacing already matched the design.
+Files: `app/(public)/methodology/page.tsx`.
+
+**Methodology: "How scores are calculated" and "Data sources" updated to the revised
+Figma** (user request, 8:71 and 25:72144): the cards get a white-to-faint-teal gradient
+(from 40% down, mixed from the theme tokens so dark mode follows), card text and the
+notes are 13px (titles stay 15px), and "Note:" has 6px before the text. Wording: pillar
+and composite scores are "expressed on a scale of 100" (the 100 from the data); the
+scoring note is now "Indicators that cannot be assessed are excluded, and the remaining
+indicator weights are proportionately adjusted."; "such as RE100 & SBTi target
+dashboard". Layout and spacing were already as designed. The design's capital "I" in
+"Each Indicator" was kept lower case.
+Files: `app/(public)/methodology/page.tsx`, `app/globals.css` (`.score-step`, `.score-note`).
+
+**Country page: "Continue exploring" slimmed** (user request): it is now just the previous /
+next country in the ranking; the "Continue exploring" heading is kept for screen readers
+only. "Closest pillar profiles" is hidden until 8+ countries are
+assessed (`SIMILAR_MIN_COUNTRIES`; with 3 it just listed everyone else), and the "Back to
+country rankings" link is gone (the breadcrumb does that).
+Files: `app/(public)/country/[slug]/page.tsx`.
+
+**Pillar detail score block runs the full panel width** (user request): the score, chip
+and bar in the selected pillar's detail are no longer capped at 360px; the chip sits at
+the panel's right edge and the bar spans the panel. The median value and "(+4 vs median)" are 6px apart (was a space).
+Files: `components/public/country/PillarExplorer.tsx`.
+
+**"Sources" label over each indicator's sources** (user request): the list of cited
+sources under an indicator (title · publisher) had no heading and read like description;
+it now has a small "Sources" label in the same style as "Scoring scale". Applies on the
+country page and in the explorer's score drawer.
+Files: `components/public/country/KpiBreakdown.tsx`.
+
+**Indicator scoring scale shown as three steps** (user request): the run-on "Scale: 5 = …
+· 3 = … · 1 = …" line under each indicator on the country page is now a "Scoring scale"
+of three boxes, High → Low as on the methodology page, each with its level chip and what
+it means (first letter capitalised). For a single judgement the box the score sits on is
+outlined and labelled "This score"; a route-based indicator instead shows how many routes
+scored each level, and a note when routes scored between levels ("Scored 4: between
+Moderate and High" for a single score). Boxes sit side by side once the column is 640px
+wide (container query), else stack. Levels and anchors come from the data. Each box has 24px padding and 16px between its level and description, as the
+methodology cards.
+The last indicator in a list has no bottom rule, so only the section divider follows it.
+Files: `components/public/country/KpiBreakdown.tsx`, `app/globals.css` (`.kpi-scale`).
+
+**Indicator headings redesigned** (user request, Figma "Frame 168"): each indicator in a
+pillar's breakdown (country page and the explorer's score drawer) shows its name in 13px
+semibold; under it a 14px weight pie in the pillar's colour with "40% of the pillar" (each
+slice starting where the previous indicator's ended, as on the methodology page), then a
+divider and "Assessed for each procurement route" where that applies; on the right the
+score as "4/5" (20px, the "/5" 15px muted) over its level or "Route average". The pie
+and the pillar colours moved out of the methodology page into a shared
+`components/ui/WeightPie.tsx`, so both pages use one definition; colours go by the
+pillar's position, never its name. The methodology page looks the same.
+Files: `components/ui/WeightPie.tsx` (new), `components/public/country/KpiBreakdown.tsx`,
+`components/public/country/PillarExplorer.tsx`, `components/public/explorer/ScoreDrawer.tsx`,
+`app/(public)/methodology/page.tsx`.
+
+**Country page: "What the score is built from · 4 KPIs" is now "Indicators (4)"** (user
+request): the heading over a pillar's indicator breakdown uses the methodology page's
+term and a 17px semibold heading style, between the pillar name (20px) and the indicator
+names (15px). The explorer's score drawer uses the same heading.
+Files: `components/public/country/PillarExplorer.tsx`, `components/public/explorer/ScoreDrawer.tsx`.
+
+**Country page: selected pillar's score row redesigned** (user request, Figma "Frame 167"):
+in the pillar detail, the score with "/100", the band as an uppercase chip on the right
+(solid band fill, the band's own text colour so it stays readable on light and dark
+bands), an 8px bar filled to the score in the band colour, then "Index median: 70 (+4 vs
+median)" in 14px. Replaces the bordered row of score, "Readiness" with band range, and
+median. The band's text colour is now passed through to the explorer for the chip.
+Files: `components/public/country/PillarExplorer.tsx`, `app/(public)/country/[slug]/page.tsx`,
+`app/globals.css` (`.band-chip`, square corners).
+
+**Country page: pillar list restyled** (user request, Figma "Frame 166"): each pillar row
+has its name and "74/100" in 13px semibold (the "/100" muted) above a 4px square bar filled
+to the score in the band colour, on an ink-10% track; 16px × 20px padding. The selected
+row gets the light-green tab background and a 4px brand rule on the left, as on the
+methodology tabs. Each bar has a 2px × 12px ink line at the pillar's index median
+(added to the design after a first pass without it), keyed as "Index median" in the
+legend. Phones get the same row content.
+Files: `components/public/country/PillarExplorer.tsx`, `app/globals.css` (`.pillar-row`).
+
+**Country page: "Against the index" hidden until there are enough countries** (user
+request): the section now appears only when the histogram does (12+ assessed countries,
+`HISTOGRAM_MIN_COUNTRIES`). Below that it showed only "Too few countries… ranked #1 of 3"
+and "Higher than 67% of 3 countries", repeating the header's rank and median. It returns
+on its own as the index grows.
+Files: `app/(public)/country/[slug]/page.tsx`.
+
+**Country page: composite score block redesigned** (user request, Figma "Frame 156"):
+a 360px column with "Composite score", the score with "/100" beside it and the band label
+on the right as an uppercase chip, a bar filled to the score in the band's colour (track
+at 20%), then "Global rank: #1 of 3" and "Index median: 69" on one line. Per the updated design, the label is 13px (line
+height 19.5px) and the rank/median line 14px (line height 21px). The bar is
+decorative (numeral and band label carry the score). Colours come from the band, nothing
+hardcoded; the old `.hero-chip` style is replaced by `.score-block*`.
+Files: `app/(public)/country/[slug]/page.tsx`, `app/globals.css`.
+
+**Route rationales open under their own row** (user request, to cut the wall of text):
+the separate "Rationale for each route" block is gone. In a by-route KPI's table, each
+route name with a rationale is now a button with the icon set's caret (right when closed,
+down when open, `aria-expanded`); it opens that route's rationale in a full-width row
+beneath it, running the full width of the table. Clicking anywhere on the row also
+toggles it; the underline on hover only appears on devices that can hover. Applies on the
+country page and in the explorer's score drawer. This replaces the caret change below.
+Files: `components/public/country/RouteTable.tsx` (new client component),
+`components/public/country/KpiBreakdown.tsx`, `app/globals.css` (`.route-*`; the
+`.route-why` styles removed).
+
+**"Rationale for each route" uses the icon set's caret** (user request): the browser's
+filled disclosure triangle is replaced by the Phosphor CaretDown (`ChevronDown`, 14px),
+turned to point right while closed and down when open. Applies on the country page and
+in the explorer's score drawer (same component).
+Files: `components/public/country/KpiBreakdown.tsx`, `app/globals.css` (`.route-why`).
+
+**Country pages show the country's region** (user request): the line under the country
+name now reads "IND · APAC · Reporting period …". The region comes from a new optional
+`region` column on the workbook's countries tab, so it is data, not code; a workbook
+without the column still uploads and simply shows no region. Carried through validation,
+the computed payload (assessed and not-yet-assessed countries) and the site types.
+Locally, Version 8 (all three countries APAC, nothing else changed) was uploaded and
+published; the hosted site needs the same upload.
+Files: `lib/cfe/template.ts`, `lib/cfe/validate.ts`, `lib/cfe/types.ts`,
+`lib/cfe/compute.ts`, `lib/types.ts`, `app/(public)/country/[slug]/page.tsx`.
+
+**Globe SVG exports in `Claude outputs/`** (found by `scripts/changes.sh`, not made in
+this session): `globe-dark.svg`, `globe-light.svg`, `globe-line.svg` added. Not used by
+the site.
+
+## 2026-11-27 · Claude Code session · uncommitted
+
+**Methodology breadcrumb, title and divider stay at the top while scrolling** (user
+request): the breadcrumb and "Methodology" are a sticky bar (`StickyPageHead`, new client
+component); the intro line and meta line scroll away under it. The divider appears under
+the bar once the page's own divider has scrolled up behind it, so there is always one line.
+- The side tabs stick 24px below the bar (desktop) or directly under it (phones, where the
+  tab row is also sticky), and section jumps land below both. The bar's height is measured
+  and published as `--page-head-h`; when an administrator's preview bar is showing, its
+  height is measured too (`--preview-h` on `<body>`; CSS estimates cover first paint).
+- Measured: desktop bar 101px (tabs at 125px, sections land at 125px); phone bar 118px
+  (breadcrumb wraps) + 45px tab row; preview mode bar under the 54px preview bar.
+- Header markup split: `<header class="page-head">` (breadcrumb + h1) and
+  `.page-head-rest` (intro + meta + the divider). Spacing above the breadcrumb unchanged
+  (40px / 56px). Styles in `app/globals.css` (`.page-head`, `--stick`); the old fixed
+  preview-bar offsets are replaced by the variables.
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Indicator weight pies match the design**: each slice now sits at its running position
+in its pillar (after the indicators listed before it, clockwise from 12 o'clock) instead
+of every slice starting at the top, so a pillar's pies read as one pie split across its
+rows. Checked against the Figma SVGs (e.g. Policy 40% ends at 12.70,14.47; its 10% runs
+3.30,1.53 → top). Applies to the table and the phone layout. `WeightPie` gains a `start`;
+`pieStarts()` in `app/(public)/methodology/page.tsx`.
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Indicators stack on phones** (below 768px; user request): instead of a sideways-scrolling
+table, each indicator shows its name, "per route", weight with the pie, and then its three
+anchors as a list ("5 (HIGH) — …", "3 (MODERATE) — …", "1 (LOW) — …"), with a divider between
+indicators. Card padding 16px on phones (24px from 768px), and the pillar name gets its own
+line above the share bar. From 768px the table is unchanged. Both are built from the same
+data; only one is displayed at a time. `app/(public)/methodology/page.tsx`
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Indicators & scoring anchors follows the Figma design** (node 35:72330):
+- The "per route" line is now a grey note (with the info icon) at the top.
+- One bordered card per pillar (24px padding, 32px apart). Header: pillar name (15px
+  SemiBold), a 200px bar of all pillar weights with this pillar solid and the others at 20%,
+  and "30% of the composite".
+- Table per card: "Indicator & weightage" (278px) then the anchor columns headed from the
+  data's levels ("5 (High)", "3 (Moderate)", "1 (Low)"; shown in capitals). Indicator name
+  13px SemiBold, "per route" 12px, then the weight (14px SemiBold) beside a 16px pie of its
+  share of the pillar in the pillar's colour. Anchors 12px, first letter capitalised for
+  display only (the data is unchanged). Header rule `--line-strong`, row rules `--line`,
+  none under the last row.
+- Everything still comes from the framework data; pillar colours are the donut's palette.
+  New helpers `PillarShareBar` and `WeightPie` in `app/(public)/methodology/page.tsx`.
+- Phones: each table scrolls sideways inside its card (as before); the indicator column
+  takes most of the width there.
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**"Updates & reporting period" section removed** (user's choice, option A): the reporting
+period was already in the page header, so the header meta line now reads "Reporting period
+Nov 2026 · Updated monthly · 4 pillars · Scale 0–100 …" and the section and its tab are gone
+(7 sections now). "Scores change only when a new edition is published" was dropped as
+implied by "Updated monthly". Nothing linked to `#updates`.
+- "Updated monthly" is fixed wording, as the removed sentence was ("maintained through a
+  monthly assessment workbook"); if the cadence changes, it's one line in `page.tsx`.
+- **Figma**: the layout (node 16:72019) still shows 8 sections and needs the same change.
+- `app/(public)/methodology/page.tsx`, `loading.tsx`
+
+## 2026-11-26 · Claude Code session · published locally (data, not code)
+
+**Disclaimer trimmed to what isn't demo-specific**: now "This index is not a credit
+rating." Removed: "Scores are from the CSI framework V2 working assessment (11 November
+2026) and are subject to stakeholder validation before final publication." and
+"Indonesia and Philippines scores are placeholders for prototype review, not Crisil
+assessments."
+- Published content (`meta.disclaimer`), so: source updated in git-ignored
+  `.data/cfe/import-settings.json` and `.data/cfe/framework.json`; Version 7 (Version 6 with
+  only the disclaimer changed, same 41 warnings) uploaded and published in the **local** admin.
+  The admin's change review showed "Reworded: Disclaimer" (the summary fix works).
+- **The live Vercel site is unchanged** until the same text is uploaded and published there.
+- Kept on purpose: the "Sample data — not a Crisil assessment" line under it. It's not
+  part of the disclaimer text; the site shows it automatically while the data is marked as
+  a sample (CLAUDE.md non-negotiable) and drops it once real data is published.
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Assumptions & limitations rows have no left/right padding** (updated Figma): 24px top and
+bottom only, so the icons line up with the section heading. `app/(public)/methodology/page.tsx`
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Assumptions & limitations follows the Figma design** (node 27:72234): three rows —
+Implemented policies only · Fair treatment of missing data · Evidence-based assessment —
+each a 32px teal icon beside a 15px SemiBold title and 15px text, 24px padding, a divider
+between rows. Text at 15px like the other card sections (the design shows 13px).
+- Wording is the version agreed in this session and used in the design: it keeps
+  "**publicly** available", pairs the proxies with missing data, and says data transparency
+  is "scored separately, **in its own pillar**".
+- **Fixed in code** (`ASSUMPTIONS` in `app/(public)/methodology/page.tsx`); the published
+  `meta.methodology.assumptions` text (workbook `methodology_assumptions`) is no longer shown.
+  Of the methodology texts, only `framework` (About the index) is still published-data.
+- New icons in `components/ui/icons.tsx` from the Figma page: FileCheck, Scales; the
+  magnifying glass reuses `Search`.
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Card headings back to 15px SemiBold** in "How scores are calculated" and "Data sources"
+(user request; were 17px). The card text stays 15px Regular, so the headings stand out by
+weight. `app/(public)/methodology/page.tsx`
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Data sources follows the Figma design** (node 25:72144): three cards — Policies &
+regulations, Government & regulator portals, Public registries — each with a teal icon,
+then the grey note "The specific sources behind each score are listed with its rationale on
+every country profile." Three equal cards, 32px apart, across the content column; stacked
+16px apart below 768px. Card titles 17px and text 15px, as the user set for the scoring
+cards (the design shows 15/13px).
+- **Wording is fixed in code** (`SOURCE_KINDS` in `app/(public)/methodology/page.tsx`); the
+  published `meta.methodology.sources` text (workbook `methodology_sources`) is no longer
+  shown on the site. Nothing from it is lost: the cards name the same three kinds of source,
+  and the note covers "each score cites its sources". "RE100 & SBTi" written as "RE100 and
+  the SBTi target dashboard", as in the published text.
+- New icons in `components/ui/icons.tsx` from the Figma page: Files, Bank, Database.
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Readiness bands follow the Figma design** (node 24:72075): the thin bar and separate
+legend are replaced by one row of 56px blocks, one per band, 4px apart, each filled with its
+band colour and showing the label (14px SemiBold) and range (12px) in the band's own ink
+(dark on light bands, white on deep ones). Block widths follow each band's range, so
+40/30/31 for the current bands; the row spans the full content column (as the scoring
+cards do), and stays a single row on phones.
+- Intro line: "Pillar and composite scores run from 0 to 100 and fall into three readiness
+  bands." (design text, with "composite" in lower case to match the rest of the site;
+  "Pillar scores run…" when an edition has no composite). Bands, colours, ranges and the
+  count all still come from the data. `app/(public)/methodology/page.tsx`
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Scoring card headings 17px SemiBold** (user request; were 15px), the site's sub-heading
+size, so they stay a step above the 15px card text. `app/(public)/methodology/page.tsx`
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Scoring cards and note use the body text size** (user request): the card descriptions,
+the note and the no-composite line are 15px, the same as the About the index text (were
+13px), line height 22.5 (1.5). The size is set on the text in `page.tsx`; `.score-note` in
+`app/globals.css` no longer sets a font size.
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Methodology polish** (user request): the "On this page" tabs are 14px (line height 21),
+Regular when not selected and SemiBold when selected (were 13px SemiBold throughout; the
+48px tab height is unchanged); the info icon in the scoring note is centred vertically on
+the note's text. `app/globals.css`
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**"How scores are calculated" fills the content column edge to edge** (user request): the
+step cards (now three equal ~301px cards at desktop width) and the note span the full 1000px
+column instead of the design's 936px. "0–100" is joined with word joiners so it never
+breaks at the dash. `app/globals.css`, `app/(public)/methodology/page.tsx`
+- Dev note: the dev server twice kept serving an old `globals.css` after edits; restarting
+  `npm run dev` fixed it both times.
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**"How scores are calculated" is now three steps and a note** (Figma 8:71) instead of the
+published paragraph: Indicator scores → Pillar scores → Composite score, then a grey note.
+- Wording agreed with the user (fixes 1, 2, 4, 5 from the review): "indicator" throughout
+  (no "KPI"), "on a 0–100 scale", and the note keeps both facts the design had dropped —
+  the weights are scaled up "in that pillar", "rather than counting the gap as zero".
+  Not added, by the user's choice: pillars being made of weighted indicators (said in About
+  the index) and per-route scoring (to be said in the Indicators section).
+- **The wording is now fixed in code** (`ScoreSteps` in `app/(public)/methodology/page.tsx`).
+  The published `meta.methodology.scoring` text (workbook `methodology_scoring`) is no
+  longer shown on the site. Numbers still come from the data: the indicator scale, its
+  anchored levels ("1 (Low), 3 (Moderate) and 5 (High)") and the 0–100 range.
+- Editions with no composite (`show_composite` false) drop the third card and show
+  "Composite scores are not published for this edition; countries are compared pillar by
+  pillar." (Not exercised: the current data publishes a composite.)
+- Layout: 280px cards (24px padding, 1px `--line` border), 32px teal icons, 15/13px text,
+  grey arrows centred in 48px gaps; note on `--bg-sunken` with a 20px info icon. Below 768px
+  the cards stack and the arrows point down. Styles: `.score-steps` etc. in `app/globals.css`.
+- New icons in `components/ui/icons.tsx` from the Figma page: FadersHorizontal, Stack,
+  GlobeGrid (Phosphor Globe), ChevronRight and Info (Light weight, as in the design).
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Methodology headings, as the user meant them** (corrects the two entries below): the
+**page title "Methodology"** now uses the home page's section headline style (24px Bold,
+32px from 640px, tight leading and tracking; was 44px SemiBold), and the **section
+headings** are smaller than it: 20px Bold, same tight style. Loading skeleton matched.
+`app/(public)/methodology/page.tsx`, `loading.tsx`
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Methodology section headings one step smaller**: still the home page's section style (Bold,
+tight leading and tracking) but 24px at every width instead of growing to 32px. Loading
+skeleton matched. `app/(public)/methodology/page.tsx`, `loading.tsx`
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Methodology section headings use the home page's section headline style**: 24px Bold,
+32px from 640px wide, tight leading and tracking (identical computed style to the home page's
+"Every country, every pillar" and score-distribution headings). Was 20px SemiBold, the
+Figma wireframe's Heading/Section. Loading skeleton bar resized to match.
+`app/(public)/methodology/page.tsx`, `loading.tsx`
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Methodology page follows the Figma layout** (Crisil, node 16:72019): page header, divider,
+then sticky "On this page" tabs (240px) beside the content column, 40px apart.
+- Eight sections, treated as final: About the index · How scores are calculated · Readiness
+  bands · Indicators & scoring anchors · Data sources · Assumptions & limitations · Updates &
+  reporting period · Disclaimer. Readiness bands and the indicator tables were sub-parts of
+  "How scores are calculated"; they are now sections of their own. Each section: heading
+  (20 SemiBold), 24px, content; 40px + divider + 40px between sections. Content is the same
+  published data as before.
+- `components/public/methodology/SectionNav.tsx` (new): the tabs are plain `#links`; with
+  JavaScript a click scrolls smoothly (instantly with reduced motion), focuses the section
+  heading and updates the URL hash, and the tab of the section being read is highlighted
+  while scrolling. A clicked tab stays highlighted until the reader scrolls again.
+- Active tab (design): `--tab-active-bg` #F5FBE5 fill (dark theme #1C2414) with a 4px
+  `--brand` bar on the left. Below 1024px wide the tabs become a sticky scrolling row with the
+  bar underneath. When an administrator's preview bar is showing, the tabs sit below it.
+- Section and tab lists come from one `SECTIONS` array in `page.tsx`. Pillar names in the
+  indicators section are now h3 (they were h4 under an h3).
+- `loading.tsx` skeleton follows the new layout. The donut no longer reassigns a variable
+  while rendering (lint rule `react-hooks/immutability`).
+- Known limit: at the very bottom of the page "Disclaimer" is highlighted even if
+  "Assumptions & limitations" is still at the top of the window, since the short last
+  sections can't all reach the top.
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Icons replaced with Phosphor icons from the Figma file** (Crisil → Icons page, Regular
+weight, stroke format). Still no icon dependency: the paths are inline in
+`components/ui/icons.tsx` on a 32px grid with a 2px stroke (was a 24px grid with a 1.8px
+stroke), and each icon names its Phosphor source in a comment. Component names and props are
+unchanged, so no call sites changed.
+- Mapping: Search → MagnifyingGlass, Close → X, Reset → ArrowCounterClockwise, ChevronDown/Left
+  → CaretDown/Left, Sort and SortArrows → ArrowsDownUp (SortArrows still fades the inactive
+  arrow), Expand/Collapse → ArrowsOutSimple/ArrowsInSimple, PanelRight → SidebarSimple
+  (mirrored so the panel is on the right), GlobeIcon → GlobeSimple, MapIcon → MapTrifold,
+  LayoutGrid → SquaresFour, UploadIcon → UploadSimple, History → ClockCounterClockwise, Menu →
+  List, More → DotsThree, Download → DownloadSimple, EyeOff → EyeSlash, Restore → ArrowUUpLeft,
+  Publish → ArrowLineUp, FileSheet → FileXls, Alert → Warning, CircleX → XCircle, LogOut →
+  SignOut. The arrows, Sun, Moon, Plus, Minus, Crosshair, Check and Eye use the Phosphor icons
+  of the same name.
+- The hero's two inline "scroll to explore" arrows (`HeroActions.tsx`, `ExploreWorkspace.tsx`)
+  now use `ArrowDown`. The small filled rank-movement triangles in `Rankings.tsx` are unchanged.
+- At the default 18px the line is a little thinner than before (about 1.1px against 1.35px).
+
+## 2026-11-26 · Claude Code session · uncommitted
+
+**Admin change summary now flags wording changes.** Before this, a wording-only upload
+reviewed as "No changes" (seen with Version 6 below).
+- `lib/cfe/diff.ts`: the summary also records which site-wide texts were reworded, named
+  by where they appear (Index name, Introduction, About the index, How scores are calculated,
+  Data sources, Assumptions and limitations, Disclaimer), plus how many pillars (name,
+  description, weight rationale) and indicators (name, group, description, scoring anchors)
+  were reworded. Whitespace-only edits don't count.
+- New `changeParts()` builds the summary phrases ("1 indicator reworded", "Reworded: How
+  scores are calculated"). The version page and the publish confirmation both use it, where
+  each had its own copy before. `app/(admin)/admin/(console)/versions/[id]/page.tsx`
+- `lib/admin/types.ts`: three optional `ChangeSummary` fields. Summaries saved before this
+  don't have them and read as before, so Version 6 still says "No changes". New uploads get
+  the full summary.
+- Tests: `tests/cfe-diff.test.mjs` (5). `npm test` passes all 25, and `tsc` and eslint are clean.
+- Still not flagged: weight, band or level changes (they show only through the score moves
+  they cause), and pillars or indicators added or removed.
+
+## 2026-11-26 · Claude Code session · published locally (data, not code)
+
+**Methodology, "How scores are calculated": new opening sentence** (from the note in the
+Figma file). The first sentence of the published scoring text now reads "Each pillar is made
+up of weighted indicators (KPIs) and each KPI is scored on a scale of 1 to 5 against defined
+anchors: 1 (Low), 3 (Moderate) and 5 (High)." It replaces "Each KPI is scored on a scale of
+1 to 5 …", and the rest of the paragraph is unchanged.
+- This text is published content (`meta.methodology.scoring`, the workbook's
+  `methodology_scoring`), not page code, so it went through upload → validate → publish.
+- Source text updated in git-ignored `.data/cfe/import-settings.json` and
+  `.data/cfe/framework.json`, so future templates and imports carry it.
+- **Local store only:** Version 6 (built from Version 5 with only this text changed; same
+  41 warnings) was published on this machine. **The live site
+  (crisil-proto.vercel.app, Neon) is unchanged** until the same text is uploaded and
+  published in the hosted admin.
+- Local admin password reset to a local-only one, saved in git-ignored
+  `.data/admin-password-local.txt` (old hash backed up in `.data/`). The hosted admin
+  password is unchanged.
+- Found along the way: the admin's change summary compared Version 6 with Version 5 as
+  "No changes". The diff doesn't cover methodology text, so a wording-only upload looks
+  empty in review.
+
+## 2026-11-26 · Claude chat · uncommitted
+
+Found as uncommitted work on top of `ced7b98` when this log was started (41 files,
++563 / −481). Made from the other Claude chat.
+
+**Colours**
+- Page and explorer backgrounds are white (were off-white `#f5f6f1` and sage `#f4f7f4`).
+- Band colour ramp deepened so bands read more clearly on white; the middle band now
+  meets 3:1 against white (WCAG 1.4.11). Old values kept in a comment. `lib/bands.ts`
+- New `--indicator` teal (`#009894` light, `#2fd0c9` dark) for selected/active markers:
+  segmented toggles, sorted column, selected ranking row, active pillar, selected option.
+  Replaces `--teal` in those places.
+- New shared `.seg-toggle` style for the globe/map and Ranked/A–Z toggles.
+- Search, dropdown and form-field outlines use the lighter `--field-border` stroke.
+- Dark mode: composite chips in the rankings use the full band colour so their text keeps
+  4.5:1.
+
+**Typography**
+- One type scale in `app/globals.css`: `--fs-caption` (12px), `--fs-small` (13),
+  `--fs-ui` (14), `--fs-body` (15), `--fs-lead` (17), `--fs-heading-s/m/l` (20/24/32),
+  `--fs-title` (32–44, fluid), `--fs-display` (36–52, fluid). Exposed as Tailwind
+  `text-caption` … `text-display`.
+- Most of the component edits (about 590 of 840 changed lines, public site and admin
+  console) swap fixed pixel sizes for these steps.
+- Section headings (`t-h2`) are 24px on phones and 32px from 640px. Eyebrows and labels
+  are semibold. Source titles and KPI names in tables are semibold.
+
+**Numbers and wording**
+- Scores (0–100) show as whole numbers across the public site (`fmtScore`). Ranks, bands
+  and comparisons still use the exact score; "vs. median" differences are worked out from
+  the whole numbers shown.
+- KPI scores (1–5) keep one decimal (new `fmtKpi`). The admin version pages also use one
+  decimal so small changes between versions stay visible.
+- New helpers in `lib/bands.ts`: `countWord` (counts up to nine written as words in running
+  text) and `dashRanges` (workbook ranges like "3-5%" shown as "3–5%").
+- Compact meta lines show the period as "Nov 2026"; sentences keep "November 2026".
+- Score distribution intro: "readiness levels" → "readiness bands".
+
+**Methodology page** (`app/(public)/methodology/page.tsx`)
+- "About the index" shows one description beside a donut of pillar weights and a weight
+  list. The separate "Assessment pillars" section is gone. Bracketed weights such as
+  "(30%)" are removed from the published description so the text and chart can't disagree.
+- "How scores are calculated" now holds the readiness-bands bar and the "Indicators and
+  scoring anchors" tables.
+- The donut uses a categorical palette described in the code as "GRA teal / lime family,
+  then charcoal and orange".

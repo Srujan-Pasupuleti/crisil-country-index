@@ -77,7 +77,7 @@ export function toPayload(f: Framework): Payload {
         references: refsFor(f, c.country_id, k.kpi_id),
       });
     }
-    return { country_id: c.country_id, name: c.name, iso_code: c.iso_code, slug: c.slug, display_order: c.display_order, summary: c.summary,
+    return { country_id: c.country_id, name: c.name, iso_code: c.iso_code, slug: c.slug, region: c.region ?? "", display_order: c.display_order, summary: c.summary,
       composite_score: r.composite == null ? null : round(r.composite) };
   });
 
@@ -87,7 +87,7 @@ export function toPayload(f: Framework): Payload {
       score_min: 0, score_max: 100, score_bands: f.meta.bands, show_composite: f.meta.show_composite, sample: f.meta.sample,
     },
     countries,
-    not_assessed: byOrder(f.countries).filter((c) => !assessed.includes(c)).map((c) => ({ country_id: c.country_id, name: c.name, iso_code: c.iso_code, slug: c.slug })),
+    not_assessed: byOrder(f.countries).filter((c) => !assessed.includes(c)).map((c) => ({ country_id: c.country_id, name: c.name, iso_code: c.iso_code, slug: c.slug, region: c.region ?? "" })),
     pillars: byOrder(f.pillars).map((p) => ({ pillar_id: p.pillar_id, name: p.name, description: p.description, display_order: p.display_order,
       weight: totalWeight > 0 ? p.weight / totalWeight : null })),
     scores,

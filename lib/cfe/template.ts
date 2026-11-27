@@ -43,6 +43,7 @@ export const TABS: TabDef[] = [
   { name: "countries", purpose: "Countries in the index. A country with no scores yet is listed but not shown on the site.", columns: [
     c("country_id", 20, "Short ID.", { required: true }), c("name", 24, "Name shown on the site.", { required: true }),
     c("iso_code", 10, "ISO 3166-1 alpha-3 code, e.g. IND.", { required: true }), c("slug", 20, "Web address part, e.g. india.", { required: true }),
+    c("region", 16, "Optional region shown beside the country, e.g. APAC."),
     c("display_order", 14, "Order where ties need one."), c("summary", 60, "Optional short summary.", { wrap: true }),
   ] },
   { name: "assessments", purpose: "The scores. One row per country and KPI — or per country, KPI and route for by-route KPIs. Leave score empty if the KPI can't be assessed (it is excluded, not counted as zero).", columns: [

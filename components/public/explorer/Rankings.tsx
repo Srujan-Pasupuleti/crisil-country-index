@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { allBands, bandFor, fmtScore, formatAsOfShort } from "@/lib/bands";
+import { allBands, bandFor, formatAsOf } from "@/lib/bands";
 import { compareRanks, ranksOn, type RankChange } from "@/lib/ranking";
 import { ChevronDown, Close, Search, SortArrows } from "@/components/ui/icons";
 import { Select } from "@/components/ui/Select";
@@ -148,18 +148,21 @@ export function Rankings() {
   const rankLabelInText = measure === COMPOSITE ? "composite" : measureLabel;
   const sortedCol = mode === "ranked" ? measure : null;
 
+  // the tables show scores as whole numbers (ranking and bands still use the exact score)
+  const whole = (n: number) => String(Math.round(n));
+
   const scoreCell = (c: SummaryCountry, key: string, label: string, composite = false) => {
     const v = scoreOf(c, key);
-    if (v == null) return <span className="text-[12.5px] text-muted">Not available</span>;
+    if (v == null) return <span className="text-caption text-muted">Not available</span>;
     const b = bandFor(v, meta.score_bands);
     // a softly tinted chip: the number is the content, the band only tints it (named in
     // the shared legend above, in the hover title and in the accessible name)
-    const chip = <ScoreChipCell value={fmtScore(v)} fill={b.fill} ink={b.ink} composite={composite} />;
-    const hint = `${label}: ${fmtScore(v)} · ${b.label} (${b.min}–${b.max})`;
-    if (key === COMPOSITE) return <span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, composite score ${fmtScore(v)}, ${b.label} band`} role="img">{chip}</span>;
+    const chip = <ScoreChipCell value={whole(v)} fill={b.fill} ink={b.ink} composite={composite} />;
+    const hint = `${label}: ${whole(v)} · ${b.label} (${b.min}–${b.max})`;
+    if (key === COMPOSITE) return <span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, composite score ${whole(v)}, ${b.label} band`} role="img">{chip}</span>;
     return (
       <button type="button" onClick={(e) => openScore(c.country_id, key, e.currentTarget)} title={`${hint}. Select for rationale and sources`}
-        aria-label={`${c.name}, ${label}: ${fmtScore(v)}, ${b.label} band. Open rationale and sources`}
+        aria-label={`${c.name}, ${label}: ${whole(v)}, ${b.label} band. Open rationale and sources`}
         data-active={activeScore?.countryId === c.country_id && activeScore.pillarId === key ? "" : undefined}
         className="score-cell flex px-1 py-0.5">{chip}</button>
     );
@@ -167,7 +170,7 @@ export function Rankings() {
 
   const countryCell = (c: SummaryCountry) => (
     <span className="flex items-center gap-1.5">
-      <Link href={`/country/${c.slug}`} onClick={remember} className="country-link tap text-[14.5px] font-medium leading-snug text-ink hover:text-link hover:underline hover:underline-offset-4">
+      <Link href={`/country/${c.slug}`} onClick={remember} className="country-link tap text-ui font-semibold leading-snug text-ink hover:text-link hover:underline hover:underline-offset-4">
         {c.name}<span aria-hidden className="country-arrow ml-1 text-muted">→</span>
       </Link>
     </span>
@@ -178,7 +181,7 @@ export function Rankings() {
     const r = ranks.get(c.country_id);
     return (
       <tr key={c.country_id} className={`rank-row group border-b border-line ${sel ? "is-selected" : ""}`}>
-        {mode === "ranked" && <td className="sticky-col left-0 w-12 py-1.5 pr-2 text-right text-[13px] text-muted num">{r ?? "–"}</td>}
+        {mode === "ranked" && <td className="sticky-col left-0 w-12 py-1.5 pr-2 text-right text-small text-muted num">{r ?? "–"}</td>}
         <th scope="row" className={`sticky-col ${mode === "ranked" ? "left-12" : "left-0"} min-w-[124px] max-w-[240px] py-1.5 pl-3 pr-3 text-left font-normal lg:min-w-[180px]`}>{countryCell(c)}</th>
         {mode === "ranked" && <>
           <td className="hist-col px-2 py-1.5"><PreviousRank change={changes.get(c.country_id)} /></td>
@@ -195,7 +198,7 @@ export function Rankings() {
 
   const groupRow = (L: string) => (
     <tr key={`g-${L}`} aria-hidden="false">
-      <th colSpan={columns.length + (mode === "ranked" ? 4 : 1)} scope="rowgroup" data-letter={L} className="az-head scroll-mt-32 border-b border-line pb-1.5 pt-5 pl-3 text-left text-[13px] font-semibold text-ink">{L}</th>
+      <th colSpan={columns.length + (mode === "ranked" ? 4 : 1)} scope="rowgroup" data-letter={L} className="az-head scroll-mt-32 border-b border-line pb-1.5 pt-5 pl-3 text-left text-small font-semibold text-ink">{L}</th>
     </tr>
   );
 
@@ -205,22 +208,22 @@ export function Rankings() {
   return (
     <section id="rankings" aria-labelledby="rankings-h" className="wrap scroll-mt-4">
       <p className="eyebrow">Country rankings</p>
-      <h2 id="rankings-h" tabIndex={-1} className="t-h2 mt-3 outline-none">Every country, <span className="grad-text">every pillar</span></h2>
-      <p className="mt-4 max-w-[64ch] text-muted">
+      <h2 id="rankings-h" tabIndex={-1} className="mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-ink outline-none">Every country, <span className="grad-text">every pillar</span></h2>
+      <p className="mt-4 max-w-[64ch] text-body text-muted">
         Explore how countries perform across key assessment pillars. Sort rankings, find countries, or select a score to understand the evidence behind it.
       </p>
-      <p className="mt-2 text-[13.5px] text-muted num">Scores range from {meta.score_min} to {meta.score_max} and are grouped into {WORDS[bands.length] ?? bands.length} readiness bands. Select a score to explore its rationale and sources.</p>
+      <p className="mt-2 text-small text-muted num">Scores range from {meta.score_min} to {meta.score_max} and are grouped into {WORDS[bands.length] ?? bands.length} readiness bands. Select a score to explore its rationale and sources.</p>
 
       {/* toolbar: browse mode · search · band · rank by · clear. Below lg a 20-column grid —
           toggle 40% + search 60%, then the two selects at 50% (their labels kept for screen
           readers only), then the count; under 360px search takes its own row. From lg the
           one-row desktop arrangement. */}
       <div className="rank-toolbar mt-7 grid grid-cols-[repeat(20,minmax(0,1fr))] items-center gap-2.5 lg:flex lg:flex-wrap lg:gap-x-3">
-        <div role="radiogroup" aria-label="Browse" className="col-span-8 flex h-11 border border-line bg-raised p-[3px] max-[359px]:col-span-20 lg:shrink-0">
+        <div role="radiogroup" aria-label="Browse" className="seg-toggle col-span-8 h-11 max-[359px]:col-span-20 lg:shrink-0">
           {(["ranked", "az"] as const).map((m) => (
             <label key={m} className="relative flex flex-1 cursor-pointer lg:flex-none">
               <input type="radio" name="rank-mode" value={m} checked={mode === m} onChange={() => setMode(m)} className="peer sr-only" />
-              <span className="flex w-full items-center justify-center whitespace-nowrap px-2.5 lg:px-3.5 text-[13px] font-medium text-muted transition-colors hover:text-ink peer-checked:bg-sunken peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-focus">
+              <span className="flex w-full items-center justify-center whitespace-nowrap px-2.5 lg:px-3.5 text-small font-semibold text-muted transition-colors hover:text-ink">
                 {m === "ranked" ? "Ranked" : "A–Z"}
               </span>
             </label>
@@ -228,7 +231,7 @@ export function Rankings() {
         </div>
         <label className="field col-span-12 flex h-11 min-w-0 items-center gap-2.5 bg-raised px-3 max-[359px]:col-span-20 lg:min-w-[200px] lg:max-w-[300px] lg:flex-1">
           <Search size={16} className="shrink-0 text-muted" /><span className="sr-only">Search countries</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search countries…" className="min-w-0 flex-1 bg-transparent text-[14px] text-ink placeholder:text-muted outline-none" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search countries…" className="min-w-0 flex-1 bg-transparent text-ui text-ink placeholder:text-muted outline-none" />
           {q && <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="grid size-6 place-items-center text-muted hover:text-ink"><Close size={14} /></button>}
         </label>
         <Select label="Band" value={singleBand != null ? String(singleBand) : filterBand ? "multi" : "all"} active={!!filterBand} minMenuWidth={260}
@@ -242,8 +245,8 @@ export function Rankings() {
           onChange={(v) => { setMeasure(v); setDir("desc"); setMode("ranked"); }}
           options={[...columns].reverse().map((c) => ({ value: c.key, label: c.label }))} />
         <div className="col-span-20 flex flex-wrap items-center gap-x-3 lg:contents">
-        {narrowed && <button type="button" onClick={clearAll} className="h-10 px-1 text-[13px] font-semibold text-link underline decoration-1 underline-offset-4">Clear filters</button>}
-        <p className="ml-auto text-[12.5px] text-muted num lg:text-[13px]" aria-live="polite">
+        {narrowed && <button type="button" onClick={clearAll} className="h-10 px-1 text-small font-semibold text-link underline decoration-1 underline-offset-4">Clear filters</button>}
+        <p className="ml-auto text-caption text-muted num lg:text-small" aria-live="polite">
           {rows.length} of {nCountries(countries.length)}{filterBand && <> · {singleBand != null ? bands[singleBand].label : "several bands"} on {rankLabelInText}</>}
         </p>
         </div>
@@ -252,7 +255,7 @@ export function Rankings() {
       {/* the one readiness key for every chip in the table */}
       {/* one line on phones (label for screen readers only, a touch smaller; scrolls rather
           than wraps if a dataset ever has more bands than fit); wraps freely from sm */}
-      <ul aria-label="Readiness bands" className="rank-legend mt-4 flex items-center gap-x-3 overflow-x-auto whitespace-nowrap text-[12px] max-[359px]:gap-x-2 max-[359px]:text-[11.5px] [scrollbar-width:none] sm:flex-wrap sm:gap-x-4 sm:gap-y-2 sm:overflow-visible sm:text-[12.5px]">
+      <ul aria-label="Readiness bands" className="rank-legend mt-4 flex items-center gap-x-3 overflow-x-auto whitespace-nowrap text-caption max-[359px]:gap-x-2 max-[359px]:text-caption [scrollbar-width:none] sm:flex-wrap sm:gap-x-4 sm:gap-y-2 sm:overflow-visible sm:text-caption">
         <li className="text-muted max-sm:sr-only">Readiness</li>
         {bands.map((b) => (
           <li key={b.label} className="flex shrink-0 items-center gap-1.5 max-[359px]:gap-1">
@@ -270,7 +273,7 @@ export function Rankings() {
             return (
               <button key={L} type="button" disabled={!has} onClick={() => jumpTo(L)} aria-current={activeLetter === L ? "true" : undefined}
                 aria-label={has ? `Jump to ${L}` : `${L}: no countries`}
-                className={`grid h-9 min-w-9 shrink-0 place-items-center text-[13px] font-medium transition-colors ${activeLetter === L ? "bg-[var(--seg-on-bg)] text-[var(--seg-on-ink)]" : has ? "text-ink-2 hover:bg-sunken hover:text-ink" : "cursor-default text-line-strong"}`}>{L}</button>
+                className={`grid h-9 min-w-9 shrink-0 place-items-center text-small font-semibold transition-colors ${activeLetter === L ? "seg-current" : has ? "text-ink-2 hover:bg-sunken hover:text-ink" : "cursor-default text-line-strong"}`}>{L}</button>
             );
           })}
         </nav>
@@ -278,9 +281,9 @@ export function Rankings() {
 
       {rows.length === 0 && (
         <div className="mt-8 border-y border-line py-10 text-center">
-          <p className="text-[15px] text-ink">No countries match{n && <> “{q.trim()}”</>}{filterBand && <> in this band</>}.</p>
-          <p className="mt-1 text-[13.5px] text-muted">Try another spelling or ISO code, or clear the filters.</p>
-          <button type="button" onClick={clearAll} className="mt-4 text-[13.5px] font-semibold text-link underline decoration-1 underline-offset-4">Reset filters</button>
+          <p className="text-body text-ink">No countries match{n && <> “{q.trim()}”</>}{filterBand && <> in this band</>}.</p>
+          <p className="mt-1 text-small text-muted">Try another spelling or ISO code, or clear the filters.</p>
+          <button type="button" onClick={clearAll} className="mt-4 text-small font-semibold text-link underline decoration-1 underline-offset-4">Reset filters</button>
         </div>
       )}
 
@@ -294,7 +297,7 @@ export function Rankings() {
             <thead className="z-10 xl:sticky xl:top-0">
               <tr className="border-b border-line-strong">
                 {mode === "ranked" && (
-                  <th scope="col" className="sticky-col left-0 w-12 pb-2 pr-1 text-right align-bottom text-[12.5px] font-medium leading-tight text-ink-2">
+                  <th scope="col" className="sticky-col left-0 w-12 pb-2 pr-1 text-right align-bottom text-caption font-semibold leading-tight text-ink-2">
                     {/* rank order is the measure's order: rank 1 first = highest score first */}
                     <button type="button" onClick={() => setDir((d) => (d === "desc" ? "asc" : "desc"))} title="Sort by rank"
                       className="rank-sort" aria-label={`Rank on ${rankLabel}, ${dir === "desc" ? "1 first" : "last first"}. Select to show ${dir === "desc" ? "the last rank" : "rank 1"} first`}>
@@ -302,14 +305,14 @@ export function Rankings() {
                     </button>
                   </th>
                 )}
-                <th scope="col" className={`sticky-col ${mode === "ranked" ? "left-12" : "left-0"} pb-2 pl-3 text-left align-bottom text-[12.5px] font-medium leading-tight text-ink-2`}>Country</th>
+                <th scope="col" className={`sticky-col ${mode === "ranked" ? "left-12" : "left-0"} pb-2 pl-3 text-left align-bottom text-caption font-semibold leading-tight text-ink-2`}>Country</th>
                 {mode === "ranked" && <>
-                  <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-[12.5px] font-medium leading-tight text-ink-2"><span className="th-label">Previous ranking</span></th>
-                  <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-[12.5px] font-medium leading-tight text-ink-2"><span className="th-label">Movement vs. previous</span></th>
+                  <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2"><span className="th-label">Previous ranking</span></th>
+                  <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2"><span className="th-label">Movement vs. previous</span></th>
                 </>}
                 {columns.map((col) => (
                   <th key={col.key} scope="col" aria-sort={ariaSort(col.key)} className={`px-1 pb-2 text-left align-bottom ${col.key === COMPOSITE ? "composite-col" : ""}`}>
-                    <button type="button" onClick={() => sortBy(col.key)} className={`sort-btn group/s inline-flex items-end gap-1 pl-1 text-left text-[12.5px] leading-tight ${sortedCol === col.key ? "is-sorted font-semibold text-ink" : "font-medium text-ink-2 hover:text-ink"}`}>
+                    <button type="button" onClick={() => sortBy(col.key)} className={`sort-btn group/s inline-flex items-end gap-1 pl-1 text-left text-caption leading-tight ${sortedCol === col.key ? "is-sorted font-semibold text-ink" : "font-semibold text-ink-2 hover:text-ink"}`}>
                       <span className="th-label">{col.label}</span>
                       <ChevronDown size={13} className={`mb-px shrink-0 transition-transform ${sortedCol === col.key ? "text-ink" : "text-transparent group-hover/s:text-muted"} ${sortedCol === col.key && dir === "asc" ? "rotate-180" : ""}`} />
                       <span className="sr-only">{sortedCol === col.key ? `, sorted ${dir === "desc" ? "highest first" : "lowest first"}. Select to reverse` : ". Select to rank by this"}</span>
@@ -326,7 +329,7 @@ export function Rankings() {
               })}
               {pinned && (
                 <Fragment>
-                  <tr aria-hidden><td colSpan={columns.length + (mode === "ranked" ? 4 : 1)} className="py-1 text-center text-xs text-muted">· · ·</td></tr>
+                  <tr aria-hidden><td colSpan={columns.length + (mode === "ranked" ? 4 : 1)} className="py-1 text-center text-caption text-muted">· · ·</td></tr>
                   {renderRow(pinned)}
                 </Fragment>
               )}
@@ -346,13 +349,13 @@ export function Rankings() {
             const newGroup = mode === "az" && (i === 0 || letterOf(all[i - 1].name) !== L);
             return (
               <Fragment key={c.country_id}>
-                {newGroup && <li data-letter={L} className="scroll-mt-28 border-b border-line pb-1 pt-4 text-[13px] font-semibold text-ink">{L}</li>}
+                {newGroup && <li data-letter={L} className="scroll-mt-28 border-b border-line pb-1 pt-4 text-small font-semibold text-ink">{L}</li>}
                 <li className={`border-b border-line ${c.country_id === selectedId ? "bg-sunken" : ""}`}>
                   <div className="flex items-center gap-2 py-2.5 pr-1">
-                    {mode === "ranked" && <span className="w-8 shrink-0 text-right text-[13px] text-muted num">{ranks.get(c.country_id) ?? "–"}</span>}
-                    <Link href={`/country/${c.slug}`} onClick={remember} className="tap min-w-0 flex-1 pl-1 text-[15px] font-medium leading-snug text-ink">{c.name}</Link>
+                    {mode === "ranked" && <span className="w-8 shrink-0 text-right text-small text-muted num">{ranks.get(c.country_id) ?? "–"}</span>}
+                    <Link href={`/country/${c.slug}`} onClick={remember} className="tap min-w-0 flex-1 pl-1 text-body font-semibold leading-snug text-ink">{c.name}</Link>
                     <span className="shrink-0" title={b ? `${b.label} (${b.min}–${b.max})` : undefined}>
-                      {v != null && b ? <><ScoreChipCell value={fmtScore(v)} fill={b.fill} ink={b.ink} composite={measure === COMPOSITE} /><span className="sr-only">, {b.label} band</span></> : <span className="text-[12px] text-muted">Not available</span>}
+                      {v != null && b ? <><ScoreChipCell value={whole(v)} fill={b.fill} ink={b.ink} composite={measure === COMPOSITE} /><span className="sr-only">, {b.label} band</span></> : <span className="text-caption text-muted">Not available</span>}
                     </span>
                     <button type="button" aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} ${c.name} pillar scores`} onClick={() => setExpanded(open ? null : c.country_id)} className="grid size-11 shrink-0 place-items-center text-muted">
                       <ChevronDown size={16} className={open ? "rotate-180" : ""} />
@@ -363,11 +366,11 @@ export function Rankings() {
                       {mode === "ranked" && (
                         <dl className="grid">
                           <div className="flex items-center justify-between gap-3 border-t border-line py-1.5">
-                            <dt className="text-[13.5px] text-ink-2">Previous ranking</dt>
-                            <dd className="w-28 shrink-0 text-[13.5px]"><PreviousRank change={changes.get(c.country_id)} /></dd>
+                            <dt className="text-small text-ink-2">Previous ranking</dt>
+                            <dd className="w-28 shrink-0 text-small"><PreviousRank change={changes.get(c.country_id)} /></dd>
                           </div>
                           <div className="flex items-center justify-between gap-3 border-t border-line py-1.5">
-                            <dt className="text-[13.5px] text-ink-2">Movement vs. previous</dt>
+                            <dt className="text-small text-ink-2">Movement vs. previous</dt>
                             <dd className="w-28 shrink-0"><Movement change={changes.get(c.country_id)} /></dd>
                           </div>
                         </dl>
@@ -375,12 +378,12 @@ export function Rankings() {
                       <ul className="grid">
                         {columns.map((col) => (
                           <li key={col.key} className="flex items-center justify-between gap-3 border-t border-line py-1.5">
-                            <span className="min-w-0 text-[13.5px] text-ink-2">{col.label}</span>
+                            <span className="min-w-0 text-small text-ink-2">{col.label}</span>
                             <span className="w-28 shrink-0">{scoreCell(c, col.key, col.label, col.key === COMPOSITE)}</span>
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-2 flex gap-4 text-[13px] font-semibold">
+                      <div className="mt-2 flex gap-4 text-small font-semibold">
                         <Link href={`/country/${c.slug}`} onClick={remember} className="tap text-link underline decoration-1 underline-offset-4">Country profile</Link>
                       </div>
                     </div>
@@ -393,10 +396,10 @@ export function Rankings() {
       )}
 
       {/* what the previous-period columns compare with, and who isn't in the table */}
-      <div className="mt-4 grid gap-1 text-[12.5px] leading-relaxed text-muted">
+      <div className="mt-4 grid gap-1 text-caption leading-relaxed text-muted">
         {mode === "ranked" && (
           <p>{previous
-            ? <>Previous ranking and movement compare {rankLabelInText} ranks with the {formatAsOfShort(previous.as_of)} assessment. Movement is shown only when the same countries were ranked in both.</>
+            ? <>Previous ranking and movement compare {rankLabelInText} ranks with the {formatAsOf(previous.as_of)} assessment. Movement is shown only when the same countries were ranked in both.</>
             : <>Previous ranking and movement will appear once an earlier assessment period has been published.</>}</p>
         )}
         {mode === "ranked" && unranked > 0 && <p>{nCountries(unranked)} without a {rankLabelInText} score {unranked === 1 ? "is" : "are"} not ranked.</p>}
@@ -405,7 +408,7 @@ export function Rankings() {
 
       {/* footer: how much is showing, and more */}
       {rows.length > 0 && (
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px]">
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-small">
           <p className="text-muted num">Showing {shown.length} of {rows.length} {rows.length === 1 ? "country" : "countries"}</p>
           {rows.length > limit && <>
             <button type="button" onClick={() => setLimit(limit + PAGE)} className="font-semibold text-link underline decoration-1 underline-offset-4">Show {Math.min(PAGE, rows.length - limit)} more</button>
@@ -431,15 +434,15 @@ function ScoreChipCell({ value, fill, ink, composite }: { value: string; fill: s
 
 /** The country's rank on the active measure in the previous period, or "—" with the reason. */
 function PreviousRank({ change }: { change?: RankChange }) {
-  if (!change || change.previous == null) return <span className="text-[13px] text-muted" title={change?.reason ?? "Previous ranking unavailable."}>—<span className="sr-only">{change?.reason ?? "Previous ranking unavailable."}</span></span>;
-  return <span className="text-[13px] text-ink-2 num" title={change.reason ?? undefined}>{change.previous}<span className="sr-only"> of {change.previousOf}</span></span>;
+  if (!change || change.previous == null) return <span className="text-small text-muted" title={change?.reason ?? "Previous ranking unavailable."}>—<span className="sr-only">{change?.reason ?? "Previous ranking unavailable."}</span></span>;
+  return <span className="text-small text-ink-2 num" title={change.reason ?? undefined}>{change.previous}<span className="sr-only"> of {change.previousOf}</span></span>;
 }
 
 /** Rank movement: previous − current. A tinted chip with a triangle and the number of places, with the direction in
  *  words for screen readers (never colour alone); "—" when there is no valid comparison. */
 function Movement({ change }: { change?: RankChange }) {
   const m = change?.movement;
-  if (m == null) return <span className="text-[13px] text-muted" title={change?.reason ?? "Previous ranking unavailable."}>—<span className="sr-only">{change?.reason ?? "Movement unavailable."}</span></span>;
+  if (m == null) return <span className="text-small text-muted" title={change?.reason ?? "Previous ranking unavailable."}>—<span className="sr-only">{change?.reason ?? "Movement unavailable."}</span></span>;
   if (m === 0) return <span className="rank-move is-same num" title="Unchanged since the previous assessment"><span aria-hidden>–</span>0<span className="sr-only"> places, unchanged</span></span>;
   const up = m > 0;
   return (

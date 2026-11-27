@@ -29,5 +29,5 @@ export function ActorLabel({ actor, compact = false, full = false }: { actor: Ac
   const email = actor.name && actor.email ? actor.email : null;
   return compact
     ? <span className="block truncate" title={actor.email ?? undefined}>{actorName(actor)}</span>
-    : <span className="block min-w-0"><span className="block truncate text-ink">{actorName(actor)}</span>{email && <span className={`block text-[12.5px] text-muted ${full ? "break-all" : "truncate"}`} title={full ? undefined : email}>{email}</span>}</span>;
+    : <span className="block min-w-0"><span className="block truncate text-ink">{actorName(actor)}</span>{email && <span className={`block text-caption text-muted ${full ? "break-all" : "truncate"}`} title={full ? undefined : email}>{email}</span>}</span>;
 }

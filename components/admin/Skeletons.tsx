@@ -11,7 +11,7 @@ export function VersionTableSkeleton({ rows = 5 }: { rows?: number }) {
   return (
     <div className="ver-wrap">
       <div className="ver-wide admin-card overflow-x-auto">
-        <table className="ver-table w-full text-[14px]" aria-hidden>
+        <table className="ver-table w-full text-ui" aria-hidden>
           <thead>
             <tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Uploaded by</th><th scope="col">Uploaded on</th><th scope="col">Validation</th><th scope="col" /></tr>
           </thead>
@@ -78,7 +78,7 @@ export function HistorySkeleton() {
 export function VersionSkeleton() {
   const block = (title: string, body: React.ReactNode) => (
     <section>
-      <h2 className="mb-3 text-[17px] font-semibold tracking-[-0.01em] text-ink">{title}</h2>
+      <h2 className="mb-3 text-lead font-semibold tracking-[-0.01em] text-ink">{title}</h2>
       {body}
     </section>
   );
@@ -95,7 +95,7 @@ export function VersionSkeleton() {
           {block("Activity", <div className="admin-card grid gap-4 px-5 py-4">{[0, 1, 2].map((i) => <div key={i}><Skel className="h-4 w-44" /><Skel className="mt-1.5 h-3 w-56" /></div>)}</div>)}
         </div>
         <aside className="admin-card p-5">
-          <h2 className="text-[15px] font-semibold text-ink">Details</h2>
+          <h2 className="text-body font-semibold text-ink">Details</h2>
           <div className="mt-3 grid gap-3">{["w-10", "w-28", "w-16", "w-48", "w-40", "w-36"].map((w, i) => <div key={i}><Skel className="h-3 w-24" /><Skel className={`mt-1.5 h-4 ${w}`} /></div>)}</div>
         </aside>
       </div>

@@ -19,7 +19,7 @@ export default function ConsoleLayout({ children }: LayoutProps<"/admin">) {
           <Suspense fallback={<span className="block w-9 md:hidden" />}><MobileNav /></Suspense>
           <Link href="/admin" aria-label="Country Index admin, overview" className="rounded-[4px] px-1.5 py-1"><AdminMark /></Link>
           <div className="ml-auto flex items-center gap-1 sm:gap-3">
-            <Link href="/" target="_blank" rel="noopener noreferrer" className="admin-link hidden items-center gap-1 px-2 text-[13.5px] sm:inline-flex">
+            <Link href="/" target="_blank" rel="noopener noreferrer" className="admin-link hidden items-center gap-1 px-2 text-small sm:inline-flex">
               Public site<ArrowUpRight size={14} /><span className="sr-only"> (opens in a new tab)</span>
             </Link>
             <Suspense fallback={<span className="block h-9 w-9" />}><Account /></Suspense>

@@ -72,11 +72,11 @@ export function ScoreDistribution() {
   return (
     <section id="distribution" aria-labelledby="dist-h" className="wrap pb-[clamp(1rem,3vh,2rem)]">
       <p className="eyebrow">Global performance</p>
-      <h2 id="dist-h" className="mt-3 text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.025em] text-ink">
+      <h2 id="dist-h" className="mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-ink">
         Where countries <span className="grad-text">stand</span>
       </h2>
-      <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-muted">
-        Understand how countries are distributed across readiness levels and how performance varies between assessment pillars.
+      <p className="mt-4 max-w-[62ch] text-body leading-relaxed text-muted">
+        Understand how countries are distributed across readiness bands and how performance varies between assessment pillars.
       </p>
 
       {/* assessment tabs: plain text, teal underline; only this strip scrolls on narrow screens */}
@@ -86,7 +86,7 @@ export function ScoreDistribution() {
           return (
             <button key={t.id} type="button" role="tab" id={`dist-tab-${i}`} aria-selected={on} aria-controls="dist-panel" tabIndex={on ? 0 : -1}
               onClick={() => setTab(t.id)} onKeyDown={(e) => onTabKey(e, i)}
-              className={`relative -mb-px shrink-0 whitespace-nowrap border-b-2 pb-2.5 pt-1 text-[14px] font-medium transition-colors focus-visible:-outline-offset-2 ${on ? "border-[var(--teal)] text-ink" : "border-transparent text-muted hover:text-ink"}`}>
+              className={`relative -mb-px shrink-0 whitespace-nowrap border-b-2 pb-2.5 pt-1 text-ui font-semibold transition-colors focus-visible:-outline-offset-2 ${on ? "border-[var(--indicator)] text-ink" : "border-transparent text-muted hover:text-ink"}`}>
               {t.name}
             </button>
           );
@@ -99,10 +99,10 @@ export function ScoreDistribution() {
             <div className="grid gap-y-3.5" onMouseLeave={() => setTip(null)}>
               {assessments.map((a) => (
                 <div key={a.id} className="grid grid-cols-1 items-center gap-x-5 gap-y-1.5 sm:grid-cols-[minmax(150px,210px)_minmax(0,1fr)]">
-                  <button type="button" onClick={() => setTab(a.id)} className="justify-self-start text-left text-[13.5px] font-medium text-ink hover:text-link hover:underline hover:underline-offset-4">{a.name}</button>
+                  <button type="button" onClick={() => setTab(a.id)} className="justify-self-start text-left text-small font-semibold text-ink hover:text-link hover:underline hover:underline-offset-4">{a.name}</button>
                   <DistBar a={a} height={26} focusBand={focusBand} pick={pick} tip={tip} setTip={setTip} onPick={choose} />
                   {/* only the exception is spelled out: a row with countries missing a score */}
-                  {a.dist.missing > 0 && <p className="text-[11.5px] text-muted num sm:col-start-2">{a.dist.missing} {plural(a.dist.missing)} without a score</p>}
+                  {a.dist.missing > 0 && <p className="text-caption text-muted num sm:col-start-2">{a.dist.missing} {plural(a.dist.missing)} without a score</p>}
                 </div>
               ))}
             </div>
@@ -118,25 +118,25 @@ export function ScoreDistribution() {
                       onMouseEnter={() => setHoverBand(b.index)} onMouseLeave={() => setHoverBand(null)}
                       onFocus={() => setHoverBand(b.index)} onBlur={() => setHoverBand(null)}
                       onClick={() => setLockBand(locked ? null : b.index)}
-                      className={`flex h-9 items-center gap-2 px-2.5 text-[13px] transition-colors ${locked ? "bg-sunken font-medium text-ink" : "text-ink-2 hover:bg-sunken/60"}`}>
+                      className={`flex h-9 items-center gap-2 px-2.5 text-small transition-colors ${locked ? "bg-sunken font-semibold text-ink" : "text-ink-2 hover:bg-sunken/60"}`}>
                       <span aria-hidden className="size-2.5 ring-1 ring-black/10" style={{ background: b.fill }} />
                       {b.label}<span className="text-muted num">{b.min}–{b.max}</span>
                     </button>
                   );
                 })}
               </div>
-              {lockBand != null && <button type="button" onClick={() => setLockBand(null)} className="ml-2 text-[13px] font-semibold text-link underline decoration-1 underline-offset-4">Show all bands</button>}
+              {lockBand != null && <button type="button" onClick={() => setLockBand(null)} className="ml-2 text-small font-semibold text-link underline decoration-1 underline-offset-4">Show all bands</button>}
             </div>
           </>
         ) : current && (
           <>
-            {current.dist.missing > 0 && <p className="mb-3 text-[12.5px] text-muted num">{current.dist.missing} {plural(current.dist.missing)} without a score on this assessment</p>}
+            {current.dist.missing > 0 && <p className="mb-3 text-caption text-muted num">{current.dist.missing} {plural(current.dist.missing)} without a score on this assessment</p>}
             {current.dist.total === 0 ? (
-              <p className="mt-4 border-y border-line py-6 text-[14px] text-muted">No country has a score on this assessment yet.</p>
+              <p className="mt-4 border-y border-line py-6 text-ui text-muted">No country has a score on this assessment yet.</p>
             ) : (
               <>
                 <div><DistBar a={current} height={48} labels focusBand={null} pick={pick} tip={tip} setTip={setTip} onPick={choose} /></div>
-                <div aria-hidden className="mt-2 flex justify-between text-[11.5px] text-muted"><span>← Lower readiness</span><span>Higher readiness →</span></div>
+                <div aria-hidden className="mt-2 flex justify-between text-caption text-muted"><span>← Lower readiness</span><span>Higher readiness →</span></div>
               </>
             )}
             {/* the breakdown: count first; these are the keyboard route to selecting a band */}
@@ -149,9 +149,9 @@ export function ScoreDistribution() {
                       aria-label={`${b.label}, ${b.min}–${b.max}: ${b.count} ${plural(b.count)}, ${b.pct}% of ${current.dist.total}`}
                       className={`dist-band flex w-full flex-col items-start gap-1 border-t-2 px-1 pb-3 pt-3 text-left transition-colors disabled:cursor-default ${on ? "bg-sunken" : "hover:bg-sunken/60 disabled:hover:bg-transparent"}`}
                       style={{ borderTopColor: b.fill }}>
-                      <span className="text-[24px] font-semibold leading-none tracking-tight text-ink num">{b.count}</span>
-                      <span className="text-[13px] font-medium text-ink">{b.label} <span className="font-normal text-muted num">{b.min}–{b.max}</span></span>
-                      <span className="text-[12px] text-muted num">{b.count ? `${b.pct}% of countries` : "No countries"}</span>
+                      <span className="text-heading-m font-semibold leading-none tracking-tight text-ink num">{b.count}</span>
+                      <span className="text-small font-semibold text-ink">{b.label} <span className="font-normal text-muted num">{b.min}–{b.max}</span></span>
+                      <span className="text-caption text-muted num">{b.count ? `${b.pct}% of countries` : "No countries"}</span>
                     </button>
                   </li>
                 );
@@ -164,9 +164,9 @@ export function ScoreDistribution() {
             Takes no space until a band is picked (the live region itself is always there). */}
         <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${picked && pickedBand ? "mt-5 min-h-11" : ""}`} aria-live="polite">
           {picked && pickedBand && <>
-            <p className="text-[14px] text-ink-2"><span className="font-semibold text-ink">{picked.name}</span> · {pickedBand.label} · {pickedBand.count} {plural(pickedBand.count)} ({pickedBand.pct}%)</p>
+            <p className="text-ui text-ink-2"><span className="font-semibold text-ink">{picked.name}</span> · {pickedBand.label} · {pickedBand.count} {plural(pickedBand.count)} ({pickedBand.pct}%)</p>
             <button type="button" onClick={viewCountries} className="btn">View countries<span className="box"><ArrowRight size={16} /></span></button>
-            <button type="button" onClick={clear} className="text-[13px] font-semibold text-link underline decoration-1 underline-offset-4">Clear selection</button>
+            <button type="button" onClick={clear} className="text-small font-semibold text-link underline decoration-1 underline-offset-4">Clear selection</button>
           </>}
         </div>
 
@@ -194,7 +194,7 @@ function DistBar({ a, height, labels = false, focusBand, pick, tip, setTip, onPi
   const segs = a.dist.bands.filter((b) => b.count > 0);
   const shown = tip?.aid === a.id ? a.dist.bands[tip.band] : null;
   const mid = (b: BandShare) => a.dist.bands.slice(0, b.index).reduce((t, x) => t + x.share, 0) + b.share / 2;
-  if (!a.dist.total) return <div className="flex items-center text-[12.5px] text-muted" style={{ height }}>No scores</div>;
+  if (!a.dist.total) return <div className="flex items-center text-caption text-muted" style={{ height }}>No scores</div>;
   return (
     <div className="relative min-w-0">
       <div className="flex w-full gap-px" style={{ height }}>
@@ -205,7 +205,7 @@ function DistBar({ a, height, labels = false, focusBand, pick, tip, setTip, onPi
             <button key={b.label} type="button" onClick={() => onPick(a.id, b.index)}
               onMouseEnter={() => setTip({ aid: a.id, band: b.index })} onFocus={() => setTip({ aid: a.id, band: b.index })} onBlur={() => setTip(null)}
               aria-pressed={on} aria-label={`${a.name}, ${b.label} ${b.min}–${b.max}: ${b.count} ${plural(b.count)}, ${b.pct}%`}
-              className="dist-seg relative flex min-w-[4px] items-center justify-center overflow-hidden text-[13px] font-semibold num focus-visible:z-10 focus-visible:-outline-offset-2"
+              className="dist-seg relative flex min-w-[4px] items-center justify-center overflow-hidden text-small font-semibold num focus-visible:z-10 focus-visible:-outline-offset-2"
               data-dim={dim ? "" : undefined} data-on={on ? "" : undefined}
               style={{ flexGrow: b.share, flexBasis: 0, background: b.fill, color: b.ink }}>
               {labels && b.share >= 0.07 && <span aria-hidden>{b.pct}%</span>}
@@ -216,9 +216,9 @@ function DistBar({ a, height, labels = false, focusBand, pick, tip, setTip, onPi
       {shown && (
         <div aria-hidden className="pointer-events-none absolute bottom-full z-20 mb-2 -translate-x-1/2 whitespace-nowrap border border-line bg-raised px-3 py-2 shadow-soft"
           style={{ left: `clamp(70px, ${mid(shown) * 100}%, calc(100% - 70px))` }}>
-          <p className="text-[12px] text-muted">{a.name}</p>
-          <p className="mt-0.5 text-[13px] font-semibold text-ink">{shown.label} <span className="font-normal text-muted num">· {shown.min}–{shown.max}</span></p>
-          <p className="mt-0.5 text-[12.5px] text-ink-2 num">{shown.count} {plural(shown.count)} · {shown.pct}%</p>
+          <p className="text-caption text-muted">{a.name}</p>
+          <p className="mt-0.5 text-small font-semibold text-ink">{shown.label} <span className="font-normal text-muted num">· {shown.min}–{shown.max}</span></p>
+          <p className="mt-0.5 text-caption text-ink-2 num">{shown.count} {plural(shown.count)} · {shown.pct}%</p>
         </div>
       )}
     </div>

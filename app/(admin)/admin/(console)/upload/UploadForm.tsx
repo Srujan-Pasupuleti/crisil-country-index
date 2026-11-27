@@ -49,8 +49,8 @@ export function UploadForm() {
     <form action={dispatch} onSubmit={submit} className="grid gap-4" aria-busy={busy || undefined}>
       <label className={`drop-zone ${busy ? "is-busy" : "is-live"} ${name ? "has-file" : ""}`}>
         <FileSheet size={28} />
-        <span className="mt-3 text-[15px] font-semibold text-ink">{name ?? "Choose the workbook to upload"}</span>
-        <span className="mt-1 text-[13.5px] text-muted">{busy ? "Working on this file…" : name ? "Choose another file to replace it" : ".xlsx from the Country Index template · up to 4 MB"}</span>
+        <span className="mt-3 text-body font-semibold text-ink">{name ?? "Choose the workbook to upload"}</span>
+        <span className="mt-1 text-small text-muted">{busy ? "Working on this file…" : name ? "Choose another file to replace it" : ".xlsx from the Country Index template · up to 4 MB"}</span>
         <input ref={input} type="file" name="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required className="sr-only" disabled={busy}
           onChange={(e) => { setName(e.currentTarget.files?.[0]?.name ?? null); setError(null); }} aria-describedby={message ? "upload-error" : undefined} />
       </label>
@@ -62,7 +62,7 @@ export function UploadForm() {
         <button type="submit" disabled={busy || !name} className="act-btn is-primary !h-10 disabled:cursor-not-allowed disabled:opacity-50">
           <UploadIcon size={16} />{busy ? "Working…" : "Upload and validate"}
         </button>
-        <span className="text-[13px] text-muted">Nothing changes on the public site until a version is published.</span>
+        <span className="text-small text-muted">Nothing changes on the public site until a version is published.</span>
       </div>
     </form>
   );

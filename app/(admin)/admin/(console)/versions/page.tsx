@@ -29,8 +29,8 @@ async function Content() {
     return (
       <div className="admin-card flex flex-col items-start gap-4 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
-          <p className="text-[15px] font-semibold text-ink">No data uploaded yet</p>
-          <p className="mt-0.5 text-[14px] text-muted">Upload the first monthly file to get started.</p>
+          <p className="text-body font-semibold text-ink">No data uploaded yet</p>
+          <p className="mt-0.5 text-ui text-muted">Upload the first monthly file to get started.</p>
         </div>
         <Link href="/admin/upload" className="act-btn is-primary">Upload workbook<ArrowRight size={15} /></Link>
       </div>

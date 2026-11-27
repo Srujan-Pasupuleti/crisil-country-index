@@ -14,7 +14,7 @@ export async function PreviewBar() {
     return (
       <div role="status" className="preview-bar">
         <div className="wrap flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
-          <p className="min-w-0 flex-1 text-[13.5px] leading-snug">
+          <p className="min-w-0 flex-1 text-small leading-snug">
             <span className="preview-tag">Preview</span>
             <strong className="font-semibold">{p.label}</strong>
             <span className="opacity-80"> — not published. Shared for review only; please don’t forward this link.</span>
@@ -31,11 +31,11 @@ export async function PreviewBar() {
   return (
     <div role="status" className="preview-bar">
       <div className="wrap flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
-        <p className="min-w-0 flex-1 text-[13.5px] leading-snug">
+        <p className="min-w-0 flex-1 text-small leading-snug">
           <span className="preview-tag">Preview</span>
           <strong className="font-semibold">{versionLabel(v)} · {fmtPeriod(v.as_of)}</strong>
           <span className="opacity-80"> — {v.status === "published" ? "this is the live version" : "not live"}. Only you can see this.</span>
-          {note && <span className="block text-[12.5px] opacity-75 sm:ml-1 sm:inline">{note}</span>}
+          {note && <span className="block text-caption opacity-75 sm:ml-1 sm:inline">{note}</span>}
         </p>
         <div className="flex items-center gap-2">
           <a href={`/admin/versions/${v.id}`} className="preview-btn">Back to admin</a>

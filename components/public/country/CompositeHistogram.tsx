@@ -32,7 +32,7 @@ export function CompositeHistogram({ values, score, median, bands, min, max, cou
         {/* markers above the bars */}
         <div aria-hidden className="relative h-9">
           <span className="absolute bottom-0 flex -translate-x-1/2 flex-col items-center" style={{ left: `${pct(score)}%` }}>
-            <span className="whitespace-nowrap rounded-[3px] bg-ink px-1.5 py-0.5 text-[11.5px] font-semibold text-bg num">{countryName} · {fmtScore(score)}</span>
+            <span className="whitespace-nowrap rounded-[3px] bg-ink px-1.5 py-0.5 text-caption font-semibold text-bg num">{countryName} · {fmtScore(score)}</span>
             <span className="h-2 w-px bg-ink" />
           </span>
         </div>
@@ -51,13 +51,13 @@ export function CompositeHistogram({ values, score, median, bands, min, max, cou
         <div aria-hidden className="mt-1.5 flex h-1.5 gap-px">
           {all.map((b) => <span key={b.label} style={{ flex: b.max - b.min + 1, background: b.fill }} />)}
         </div>
-        <div aria-hidden className="relative mt-1.5 h-4 text-[11px] text-muted num">
+        <div aria-hidden className="relative mt-1.5 h-4 text-caption text-muted num">
           <span className="absolute left-0">{min}</span>
           {median != null && <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${pct(median)}%` }}>Median {fmtScore(median)}</span>}
           <span className="absolute right-0">{max}</span>
         </div>
       </div>
-      <figcaption className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-muted">
+      <figcaption className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-caption text-muted">
         {all.map((b) => (
           <span key={b.label} className="inline-flex items-center gap-1.5">
             <span aria-hidden className="size-2.5 rounded-[2px] ring-1 ring-inset ring-black/10" style={{ background: b.fill }} />{b.label} <span className="num">{b.min}–{b.max}</span>

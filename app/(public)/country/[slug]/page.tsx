@@ -4,13 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryDetail, getPublishedSnapshot, showSampleNotice, summarise } from "@/lib/data";
 import { getSiteSnapshot } from "@/lib/preview";
-import { allBands, bandFor, fmtScore, formatAsOf } from "@/lib/bands";
+import { allBands, bandFor, fmtScore, formatAsOf, formatAsOfShort } from "@/lib/bands";
 import type { Reference } from "@/lib/types";
 import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 import { CountryShape } from "@/components/public/explorer/CountryShape";
 import { CountrySkeleton } from "@/components/public/country/CountrySkeleton";
 import { flagOf } from "@/lib/flag";
 import { PillarExplorer, type PillarRow } from "@/components/public/country/PillarExplorer";
+import { CountryStickyBar } from "@/components/public/country/CountryStickyBar";
 import { NotPublished } from "@/components/public/NotPublished";
 import { CompositeHistogram, HISTOGRAM_MIN_COUNTRIES } from "@/components/public/country/CompositeHistogram";
 import { nCountries } from "@/lib/plural";
@@ -23,6 +24,10 @@ import { nCountries } from "@/lib/plural";
 // must return at least one entry, so an unpublished index yields a placeholder slug
 // that renders the "not published" state.
 const UNPUBLISHED = "__unpublished";
+
+/** Below this many countries "Closest pillar profiles" would list nearly everyone. */
+const SIMILAR_MIN_COUNTRIES = 8;
+
 export async function generateStaticParams() {
   const p = await getPublishedSnapshot();
   const slugs = p ? [...p.countries, ...(p.not_assessed ?? [])].map((c) => ({ slug: c.slug })) : [];
@@ -91,8 +96,8 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
   const takeaway = (() => {
     const parts: string[] = [];
     if (showComposite && compositeMedian != null) {
-      const d = round1(country.composite_score! - compositeMedian);
-      parts.push(d === 0 ? `${country.name}'s composite score equals the index median` : `${country.name}'s composite score is ${fmtScore(Math.abs(d))} points ${d > 0 ? "above" : "below"} the index median`);
+      const d = Math.round(country.composite_score!) - Math.round(compositeMedian); // from the whole numbers shown
+      parts.push(d === 0 ? `${country.name}'s composite score equals the index median` : `${country.name}'s composite score is ${fmtScore(Math.abs(d))} ${Math.abs(d) === 1 ? "point" : "points"} ${d > 0 ? "above" : "below"} the index median`);
     }
     if (strongest && weakest) parts.push(`its highest pillar is ${strongest.name} (${fmtScore(me.scores[strongest.pillar_id])}) and its lowest ${weakest.name} (${fmtScore(me.scores[weakest.pillar_id])})`);
     if (!parts.length) return scored.length ? `${country.name} has published scores on ${scored.length} of ${pillars.length} pillars.` : null;
@@ -104,7 +109,9 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
   const at = countries.findIndex((c) => c.country_id === country.country_id);
   const prev = at > 0 ? countries[at - 1] : null;
   const next = at < countries.length - 1 ? countries[at + 1] : null;
-  const similar = countries
+  // closest pillar profiles only once there are enough countries for "closest" to mean
+  // something; with a handful it would just list everyone else. A display heuristic.
+  const similar = countries.length < SIMILAR_MIN_COUNTRIES ? [] : countries
     .filter((c) => c.country_id !== country.country_id)
     .map((c) => {
       const shared = scored.filter((p) => c.scores[p.pillar_id] != null);
@@ -121,24 +128,28 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
     return {
       id: p.pillar_id, name: p.name, description: p.description ?? "",
       score: sc?.score ?? null, median: medians[p.pillar_id] ?? null,
-      band: b ? { label: b.label, min: b.min, max: b.max, fill: b.fill } : null,
+      band: b ? { label: b.label, min: b.min, max: b.max, fill: b.fill, ink: b.ink } : null,
       rationale: sc?.rationale ?? "",
       references: (sc?.references ?? []).map((r: Reference) => ({ title: r.title, publisher: r.publisher, date: fmtDate(r.published_date), url: safeUrl(r.url) })),
       kpis: detail.kpis?.byPillar[p.pillar_id],
     };
   });
   const period = formatAsOf(meta.as_of);
+  const periodShort = formatAsOfShort(meta.as_of); // compact labels: "Nov 2026"; sentences keep "November 2026"
   const sample = showSampleNotice(meta);
   const flag = flagOf(country.iso_code);
 
   return (
     <article>
+      {/* the breadcrumb, name and meta line again, pinned once the header scrolls away */}
+      <CountryStickyBar name={country.name} flag={flag}
+        meta={[country.iso_code, ...(country.region ? [country.region] : []), `Reporting period ${periodShort}`, ...(sample ? ["Sample data — not a Crisil assessment"] : [])]} />
       {/* ── compact summary header: identity, the numbers, one line, actions; map card right ── */}
       <header className="country-hero">
         <div aria-hidden className="country-hero-grid" />
         <div className="wrap relative grid gap-8 py-8 md:grid-cols-[minmax(0,1fr)_220px] md:items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-12 lg:py-10">
           <div className="min-w-0">
-            <nav aria-label="Breadcrumb" className="text-[13px]">
+            <nav aria-label="Breadcrumb" className="text-small">
               <ol className="flex flex-wrap items-center gap-2 text-[rgb(232_239_236/0.6)]">
                 <li><Link href="/#map" className="tap transition-colors hover:text-white">Explore countries</Link></li>
                 <li aria-hidden>/</li>
@@ -147,36 +158,46 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
             </nav>
             <div className="mt-5 flex items-center gap-3.5">
               {flag && <span aria-hidden className="country-flag">{flag}</span>}
-              <h1 className="text-[clamp(2rem,4vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-white">{country.name}</h1>
+              <h1 id="country-title" className="text-title font-semibold leading-[1.05] tracking-[-0.03em] text-white">{country.name}</h1>
             </div>
-            <p className="mt-2 text-[13px] text-[rgb(232_239_236/0.6)] num">
-              <abbr title="ISO 3166-1 alpha-3 code" className="no-underline">{country.iso_code}</abbr><span aria-hidden> · </span>Reporting period {period}
+            <p className="mt-2 text-small text-[rgb(232_239_236/0.6)] num">
+              <abbr title="ISO 3166-1 alpha-3 code" className="no-underline">{country.iso_code}</abbr>{country.region && <><span aria-hidden> · </span>{country.region}</>}<span aria-hidden> · </span>Reporting period {periodShort}
               {sample && <><span aria-hidden> · </span>Sample data — not a Crisil assessment</>}
             </p>
 
             {showComposite && compositeBand ? (
-              <dl className="mt-6 flex flex-wrap items-end gap-x-9 gap-y-4">
-                <div>
-                  <dt className="text-[12.5px] text-[rgb(232_239_236/0.6)]">Composite score</dt>
-                  <dd className="mt-1 flex items-center gap-2.5">
-                    <span className="text-[40px] font-semibold leading-none tracking-[-0.03em] text-white num">{fmtScore(country.composite_score!)}</span>
-                    <span className="hero-chip" style={{ "--chip": compositeBand.fill } as React.CSSProperties}>{compositeBand.label}</span>
+              /* composite score, a bar to the band's colour, then rank and median on one line.
+                 The bar is decorative: the numeral and band label carry the score. */
+              <dl className="score-block mt-6">
+                <div className="score-block-main">
+                  <dt>Composite score</dt>
+                  <dd className="mt-0.5">
+                    <span className="flex items-end justify-between gap-4">
+                      <span className="flex items-baseline gap-0.5 whitespace-nowrap font-semibold num">
+                        <span className="text-title leading-[1.1] tracking-[-0.025em] text-white">{fmtScore(country.composite_score!)}</span>
+                        <span className="text-heading-s tracking-[-0.015em] text-[#8b9794]">/{meta.score_max}</span>
+                      </span>
+                      <span className="score-block-chip" style={{ "--chip": compositeBand.fill } as React.CSSProperties}>{compositeBand.label}</span>
+                    </span>
+                    <span aria-hidden className="score-block-bar" style={{ "--chip": compositeBand.fill } as React.CSSProperties}>
+                      <span style={{ width: `${Math.min(Math.max((country.composite_score! - meta.score_min) / (meta.score_max - meta.score_min), 0), 1) * 100}%` }} />
+                    </span>
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-[12.5px] text-[rgb(232_239_236/0.6)]">Global rank</dt>
-                  <dd className="mt-1 text-[22px] font-semibold text-white num"><Link href="/#rankings" className="tap transition-colors hover:text-[#9fe3d6]">#{me.rank}<span className="text-[14px] font-normal text-[rgb(232_239_236/0.6)]"> of {composites.length}</span></Link></dd>
+                <div className="score-block-stat">
+                  <dt>Global rank:</dt>
+                  <dd><Link href="/#rankings" className="tap transition-colors hover:text-[#9fe3d6]"><span className="font-semibold text-[#f1f4f2]">#{me.rank}</span> of {composites.length}</Link></dd>
                 </div>
                 {compositeMedian != null && (
-                  <div>
-                    <dt className="text-[12.5px] text-[rgb(232_239_236/0.6)]">Index median</dt>
-                    <dd className="mt-1 text-[22px] font-semibold text-white num">{fmtScore(compositeMedian)}</dd>
+                  <div className="score-block-stat">
+                    <dt>Index median:</dt>
+                    <dd className="font-semibold text-[#f1f4f2]">{fmtScore(compositeMedian)}</dd>
                   </div>
                 )}
               </dl>
-            ) : <p className="mt-6 text-[14.5px] text-[rgb(232_239_236/0.75)]">No composite score is published for {country.name}.</p>}
+            ) : <p className="mt-6 text-ui text-[rgb(232_239_236/0.75)]">No composite score is published for {country.name}.</p>}
 
-            {takeaway && <p className="mt-5 max-w-[64ch] text-[15px] leading-relaxed text-[rgb(232_239_236/0.8)]">{takeaway}</p>}
+            {takeaway && <p className="mt-5 max-w-[64ch] text-body leading-relaxed text-[rgb(232_239_236/0.8)]">{takeaway}</p>}
 
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href={`/?select=${encodeURIComponent(country.country_id)}#map`} className="hero-btn hero-btn-primary !h-11 !min-w-0">View on map<span className="box" aria-hidden><ArrowRight size={15} /></span></Link>
@@ -192,20 +213,19 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
       </header>
 
       <div className="wrap">
-        {/* ── against the index ── */}
-        {showComposite && compositeBand && (
+        {/* ── against the index ── only once there are enough countries for the distribution
+             to say something; below that the header's rank and median already say it all */}
+        {showComposite && compositeBand && composites.length >= HISTOGRAM_MIN_COUNTRIES && (
           <section aria-labelledby="bench-h" className="py-10">
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
               <div>
-                <h2 id="bench-h" className="text-[22px] font-semibold tracking-[-0.02em] text-ink">Against the index</h2>
-                <p className="mt-1 text-[14px] text-muted">Composite scores of every country in the index.</p>
+                <h2 id="bench-h" className="text-heading-s font-semibold tracking-[-0.02em] text-ink">Against the index</h2>
+                <p className="mt-1 text-ui text-muted">Composite scores of every country in the index.</p>
               </div>
-              <p className="text-[14px] text-ink-2 num">Higher than <strong className="font-semibold text-ink">{Math.round((below / composites.length) * 100)}%</strong> of {nCountries(composites.length)}</p>
+              <p className="text-ui text-ink-2 num">Higher than <strong className="font-semibold text-ink">{Math.round((below / composites.length) * 100)}%</strong> of {nCountries(composites.length)}</p>
             </div>
             <div className="mt-6">
-              {composites.length >= HISTOGRAM_MIN_COUNTRIES
-                ? <CompositeHistogram values={composites} score={country.composite_score!} median={compositeMedian} bands={meta.score_bands} min={meta.score_min} max={meta.score_max} countryName={country.name} />
-                : <p className="text-[14px] text-muted">Too few countries are published for a distribution; rank {me.rank} of {composites.length}.</p>}
+              <CompositeHistogram values={composites} score={country.composite_score!} median={compositeMedian} bands={meta.score_bands} min={meta.score_min} max={meta.score_max} countryName={country.name} />
             </div>
           </section>
         )}
@@ -214,18 +234,19 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
           kpiScale={detail.kpis ? { levels: detail.kpis.levels, max: detail.kpis.max } : undefined} />
 
         {/* ── continue exploring ── */}
-        <section id="explore" aria-labelledby="explore-more-h" className="scroll-mt-4 border-t border-line py-12">
-          <h2 id="explore-more-h" className="text-[24px] font-bold tracking-[-0.02em] text-ink">Continue exploring</h2>
-          <nav aria-label="Ranked neighbours" className="mt-6 grid gap-px border-y border-line sm:grid-cols-2">
+        {/* just the previous / next country in the ranking; the heading is for screen readers only */}
+        <section id="explore" aria-labelledby="explore-more-h" className="scroll-mt-4 pb-10">
+          <h2 id="explore-more-h" className="sr-only">Continue exploring</h2>
+          <nav aria-label="Ranked neighbours" className="grid gap-px border-y border-line sm:grid-cols-2">
             {prev ? (
               <Link href={`/country/${prev.slug}`} className="group flex items-center gap-3 py-4 pr-4 hover:bg-sunken/60">
                 <ArrowLeft size={16} className="shrink-0 text-muted transition-transform group-hover:-translate-x-0.5" />
-                <span><span className="block text-[12.5px] text-muted num">{meta.show_composite ? `Ranked above · #${prev.rank}` : "Previous"}</span><span className="block text-[15.5px] font-semibold text-ink">{prev.name}</span></span>
+                <span><span className="block text-caption text-muted num">{meta.show_composite ? `Ranked above · #${prev.rank} of ${composites.length}` : "Previous"}</span><span className="block text-body font-semibold text-ink">{prev.name}</span></span>
               </Link>
             ) : <span className="hidden sm:block" />}
             {next && (
               <Link href={`/country/${next.slug}`} className="group flex items-center justify-end gap-3 py-4 pl-4 text-right hover:bg-sunken/60">
-                <span><span className="block text-[12.5px] text-muted num">{meta.show_composite ? `Ranked below · #${next.rank}` : "Next"}</span><span className="block text-[15.5px] font-semibold text-ink">{next.name}</span></span>
+                <span><span className="block text-caption text-muted num">{meta.show_composite ? `Ranked below · #${next.rank} of ${composites.length}` : "Next"}</span><span className="block text-body font-semibold text-ink">{next.name}</span></span>
                 <ArrowRight size={16} className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
               </Link>
             )}
@@ -233,22 +254,20 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
 
           {similar.length > 0 && (
             <div className="mt-8">
-              <h3 className="text-[15px] font-semibold text-ink">Closest pillar profiles</h3>
-              <p className="mt-1 text-[13px] text-muted">Countries whose pillar scores differ least from {country.name}&apos;s on average.</p>
+              <h3 className="text-body font-semibold text-ink">Closest pillar profiles</h3>
+              <p className="mt-1 text-small text-muted">Countries whose pillar scores differ least from {country.name}&apos;s on average.</p>
               <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                 {similar.map(({ c }) => (
                   <li key={c.country_id}>
-                    <Link href={`/country/${c.slug}`} className="tap group inline-flex items-baseline gap-1.5 text-[14.5px] text-ink hover:text-link">
+                    <Link href={`/country/${c.slug}`} className="tap group inline-flex items-baseline gap-1.5 text-ui text-ink hover:text-link">
                       <span className="group-hover:underline group-hover:underline-offset-4">{c.name}</span>
-                      {meta.show_composite && c.composite_score != null && <span className="text-[12.5px] text-muted num">{fmtScore(c.composite_score)}</span>}
+                      {meta.show_composite && c.composite_score != null && <span className="text-caption text-muted num">{fmtScore(c.composite_score)}</span>}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
           )}
-
-          <Link href="/#rankings" className="tap mt-8 inline-flex items-center gap-1.5 text-[14px] font-semibold text-link underline decoration-1 underline-offset-4">Back to country rankings</Link>
         </section>
       </div>
     </article>

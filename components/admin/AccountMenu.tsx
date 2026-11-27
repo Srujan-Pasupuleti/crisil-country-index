@@ -27,13 +27,13 @@ export function AccountMenu({ name, email }: { name: string | null; email: strin
       <button ref={button} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={id}
         aria-label={`Account: ${name ? `${name}, ` : ""}${email}`} className="account-btn">
         <span aria-hidden className="account-avatar">{initial}</span>
-        <span className="hidden max-w-[160px] truncate text-[13.5px] font-semibold text-ink lg:block">{name || email}</span>
+        <span className="hidden max-w-[160px] truncate text-small font-semibold text-ink lg:block">{name || email}</span>
         <ChevronDown size={14} className={`text-muted transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
       </button>
       <div id={id} hidden={!open} className="account-panel">
         <div className="px-4 py-3">
-          {name && <p className="text-[14px] font-semibold text-ink">{name}</p>}
-          <p className="break-all text-[13px] text-muted">{email}</p>
+          {name && <p className="text-ui font-semibold text-ink">{name}</p>}
+          <p className="break-all text-small text-muted">{email}</p>
         </div>
         <form action={logout} className="border-t border-line p-1.5">
           <button type="submit" className="menu-item w-full"><LogOut size={16} />Sign out</button>

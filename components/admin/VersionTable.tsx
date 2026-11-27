@@ -18,7 +18,7 @@ export function VersionTable({ rows, caption }: { rows: Row[]; caption: string }
   return (
     <div className="ver-wrap">
       <div className="ver-wide admin-card overflow-x-auto">
-        <table className="ver-table w-full text-[14px]">
+        <table className="ver-table w-full text-ui">
           <caption className="sr-only">{caption}</caption>
           <thead>
             <tr>
@@ -31,8 +31,8 @@ export function VersionTable({ rows, caption }: { rows: Row[]; caption: string }
               <tr key={v.id} className={v.status === "published" ? "is-live" : ""}>
                 <th scope="row" className="max-w-[260px]">
                   <Link href={href(v)} className="ver-link">{versionLabel(v)}</Link>{v.demo && <span className="demo-tag ml-2">Demo</span>}
-                  <span className="block text-[13px] font-normal text-muted">{period}</span>
-                  <span className="block truncate text-[12.5px] font-normal text-muted" title={v.source_file.filename}>{v.source_file.filename}</span>
+                  <span className="block text-small font-normal text-muted">{period}</span>
+                  <span className="block truncate text-caption font-normal text-muted" title={v.source_file.filename}>{v.source_file.filename}</span>
                 </th>
                 <td><StatusLabel v={v} /></td>
                 <td className="max-w-[210px]"><ActorLabel actor={v.created_by} /></td>
@@ -55,16 +55,16 @@ export function VersionTable({ rows, caption }: { rows: Row[]; caption: string }
           <li key={v.id} className={`px-4 py-4 sm:px-5 ${v.status === "published" ? "is-live-row" : ""}`}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <Link href={href(v)} className="ver-link text-[15px]">{versionLabel(v)}</Link>{v.demo && <span className="demo-tag ml-2">Demo</span>}
-                <span className="block text-[13.5px] text-muted">{period}</span>
-                <span className="block truncate text-[12.5px] text-muted" title={v.source_file.filename}>{v.source_file.filename}</span>
+                <Link href={href(v)} className="ver-link text-body">{versionLabel(v)}</Link>{v.demo && <span className="demo-tag ml-2">Demo</span>}
+                <span className="block text-small text-muted">{period}</span>
+                <span className="block truncate text-caption text-muted" title={v.source_file.filename}>{v.source_file.filename}</span>
               </div>
               <div className="flex shrink-0 items-center gap-2"><StatusLabel v={v} /><RowMenu label={`${versionLabel(v)}, ${period}`} href={href(v)} actions={actions} /></div>
             </div>
-            <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-[13.5px] sm:grid-cols-3">
-              <div className="min-w-0"><dt className="text-[12px] text-muted">Uploaded by</dt><dd className="min-w-0"><ActorLabel actor={v.created_by} compact /></dd></div>
-              <div><dt className="text-[12px] text-muted">Uploaded on</dt><dd className="text-ink-2 num">{uploadedOn}</dd></div>
-              <div><dt className="text-[12px] text-muted">Validation</dt><dd><ValidationLabel v={v.validation} /></dd></div>
+            <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-small sm:grid-cols-3">
+              <div className="min-w-0"><dt className="text-caption text-muted">Uploaded by</dt><dd className="min-w-0"><ActorLabel actor={v.created_by} compact /></dd></div>
+              <div><dt className="text-caption text-muted">Uploaded on</dt><dd className="text-ink-2 num">{uploadedOn}</dd></div>
+              <div><dt className="text-caption text-muted">Validation</dt><dd><ValidationLabel v={v.validation} /></dd></div>
             </dl>
           </li>
         ))}

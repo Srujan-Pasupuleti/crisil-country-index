@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { allBands, bandFor } from "@/lib/bands";
-import { Close, GlobeIcon, MapIcon, PanelRight } from "@/components/ui/icons";
+import { ArrowDown, Close, GlobeIcon, MapIcon, PanelRight } from "@/components/ui/icons";
 import { CountryCombobox } from "../CountryCombobox";
 import { enterExplorer } from "../hero/enter-explorer";
 import { CountryPanel } from "./CountryPanel";
@@ -216,12 +216,12 @@ export function ExploreWorkspace() {
     <section id="map" aria-labelledby="explore-h" className="explore" data-view={view}>
       <a ref={scrollHint} href="#map" onClick={(e) => { e.preventDefault(); enterExplorer(); }}
         className="hero-scroll absolute left-0 top-0 z-[3] hidden lg:inline-flex" style={{ visibility: "hidden" }}>
-        <svg aria-hidden width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v15M6 13l6 6 6-6" /></svg><span className="sr-only">Scroll to explore the world</span>
+        <ArrowDown size={30} /><span className="sr-only">Scroll to explore the world</span>
       </a>
       <div className="wrap relative pt-8 lg:pt-6">
       <div id="explore-head" className="explore-reveal relative z-[2]">
         <p className="eyebrow">Explore the index</p>
-        <h2 id="explore-h" tabIndex={-1} className="mt-3 text-[26px] font-bold leading-tight tracking-tight text-ink outline-none sm:text-[30px]">
+        <h2 id="explore-h" tabIndex={-1} className="mt-3 text-heading-m font-bold leading-tight tracking-tight text-ink outline-none sm:text-heading-l">
           {nCountries(countries.length)}, <span className="grad-text">one map</span>
         </h2>
       </div>
@@ -247,7 +247,7 @@ export function ExploreWorkspace() {
           {expanded && (
             <div className="order-3 ml-auto flex shrink-0 items-center gap-1 lg:order-4">
               <button type="button" onClick={() => setPanelOpen((o) => !o)} aria-expanded={panelOpen} aria-controls="explorer-panel"
-                className="inline-flex h-12 items-center gap-2 px-3 text-[13px] font-medium text-ink-2 hover:bg-sunken hover:text-ink">
+                className="inline-flex h-12 items-center gap-2 px-3 text-small font-semibold text-ink-2 hover:bg-sunken hover:text-ink">
                 <PanelRight size={16} /><span className="hidden sm:inline">{panelOpen ? "Hide details" : "Show details"}</span>
               </button>
               <button ref={closeBtn} type="button" onClick={() => setExpanded(false)} aria-label="Close expanded map"
@@ -287,30 +287,30 @@ export function ExploreWorkspace() {
                             aria-label={`${b.label}, ${b.min}–${b.max}: ${counts[i]} ${counts[i] === 1 ? "country" : "countries"}`}
                             className={`group flex min-w-[64px] flex-col items-start gap-1 px-1.5 pb-1 pt-1 text-left transition-[opacity,background-color] hover:bg-sunken ${pressed ? "bg-sunken" : ""} ${on ? "" : "opacity-40"}`}>
                             <span aria-hidden className="block h-2 w-full" style={{ background: b.fill, boxShadow: "inset 0 0 0 .5px rgb(0 0 0 / .12)" }} />
-                            <span className={`text-[12px] leading-none ${pressed ? "font-semibold text-ink" : "text-ink-2"}`}>{b.label}</span>
-                            <span className="text-[11px] leading-none text-muted num">{b.min}–{b.max}</span>
+                            <span className={`text-caption leading-none ${pressed ? "font-semibold text-ink" : "text-ink-2"}`}>{b.label}</span>
+                            <span className="text-caption leading-none text-muted num">{b.min}–{b.max}</span>
                           </button>
                         );
                       })}
                       <span className="ml-3 flex flex-col items-start gap-1 px-1.5 pt-1 text-muted">
                         <span aria-hidden className="unassessed-swatch block h-2 w-12" />
-                        <span className="text-[12px] leading-none">Not assessed</span>
+                        <span className="text-caption leading-none">Not assessed</span>
                       </span>
                       {missing > 0 && (
                         <span className="flex flex-col items-start gap-1 px-1.5 pt-1 text-muted">
                           <span aria-hidden className="block h-2 w-10 bg-[var(--globe-land)] ring-1 ring-inset ring-[var(--globe-coast)]" />
-                          <span className="text-[12px] leading-none">No score</span><span className="text-[11px] leading-none num">{missing}</span>
+                          <span className="text-caption leading-none">No score</span><span className="text-caption leading-none num">{missing}</span>
                         </span>
                       )}
                     </div>
-                    <div aria-hidden className="mt-1 flex justify-between px-1.5 text-[10.5px] text-muted"><span>Lower</span><span>Higher readiness →</span></div>
-                    {bandFilter && <button type="button" onClick={clearBands} className="mt-1 px-1.5 text-[12px] font-semibold text-link underline underline-offset-4">Show all bands</button>}
+                    <div aria-hidden className="mt-1 flex justify-between px-1.5 text-caption text-muted"><span>Lower</span><span>Higher readiness →</span></div>
+                    {bandFilter && <button type="button" onClick={clearBands} className="mt-1 px-1.5 text-caption font-semibold text-link underline underline-offset-4">Show all bands</button>}
                   </fieldset>
                 )}
               </div>
             </div>
             {!expanded && (
-              <a href="#rankings" className="explore-reveal tap mt-3 inline-block text-[12.5px] font-semibold text-link underline decoration-1 underline-offset-4">Browse all countries as a list</a>
+              <a href="#rankings" className="explore-reveal tap mt-3 inline-block text-caption font-semibold text-link underline decoration-1 underline-offset-4">Browse all countries as a list</a>
             )}
           </div>
 

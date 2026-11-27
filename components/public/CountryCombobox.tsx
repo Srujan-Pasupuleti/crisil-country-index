@@ -47,7 +47,7 @@ export function CountryCombobox({
           id={`${id}-in`} role="combobox" aria-expanded={showList} aria-controls={`${id}-list`} aria-autocomplete="list"
           aria-activedescendant={showList && results[active] ? `${id}-o${active}` : undefined}
           autoFocus={autoFocus} autoComplete="off" spellCheck={false} placeholder={placeholder} value={q}
-          className="min-w-0 flex-1 self-stretch bg-transparent text-[15px] text-ink placeholder:text-muted focus:outline-none"
+          className="min-w-0 flex-1 self-stretch bg-transparent text-body text-ink placeholder:text-muted focus:outline-none"
           onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
@@ -58,33 +58,33 @@ export function CountryCombobox({
             else if (e.key === "Escape" && q) { e.stopPropagation(); setQ(""); }
           }}
         />
-        {showCount && <span className="hidden text-xs text-muted sm:inline num">{nCountries(countries.length)}</span>}
+        {showCount && <span className="hidden text-caption text-muted sm:inline num">{nCountries(countries.length)}</span>}
       </div>
       {showList && (
         <ul id={`${id}-list`} role="listbox" aria-label="Countries" className="absolute inset-x-0 top-full z-30 mt-1 max-h-80 overflow-auto border border-line bg-raised py-1 shadow-lift">
-          {results.length === 0 && pending.length === 0 && <li className="px-4 py-3 text-sm text-muted">No country matches “{q}”. Try another spelling or the ISO code.</li>}
+          {results.length === 0 && pending.length === 0 && <li className="px-4 py-3 text-ui text-muted">No country matches “{q}”. Try another spelling or the ISO code.</li>}
           {results.map((c, i) => {
             const b = c.composite_score != null ? bandFor(c.composite_score, bands) : null;
             return (
               <li key={c.country_id} id={`${id}-o${i}`} role="option" aria-selected={i === active}
                 onMouseDown={(e) => { e.preventDefault(); pick(c); }} onMouseEnter={() => setActive(i)}
                 className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 ${i === active ? "bg-sunken" : ""}`}>
-                <span className="w-9 text-[11px] font-semibold tracking-wider text-muted">{c.iso_code}</span>
-                <span className="flex-1 truncate font-medium text-ink">{c.name}</span>
+                <span className="w-9 text-caption font-semibold tracking-wider text-muted">{c.iso_code}</span>
+                <span className="flex-1 truncate font-semibold text-ink">{c.name}</span>
                 {b && c.composite_score != null && (
-                  <span className="chip text-[13px]" style={{ "--chip-fill": b.fill, "--chip-ink": b.ink } as React.CSSProperties}>
+                  <span className="chip text-small" style={{ "--chip-fill": b.fill, "--chip-ink": b.ink } as React.CSSProperties}>
                     <span className="n">{fmtScore(c.composite_score)}</span><span className="l">{b.label}</span>
                   </span>
                 )}
-                <span className="w-10 text-right text-xs text-muted num">#{c.rank}</span>
+                <span className="w-10 text-right text-caption text-muted num">#{c.rank}</span>
               </li>
             );
           })}
           {pending.map((c) => (
             <li key={c.country_id} role="option" aria-selected={false} aria-disabled="true" className="flex cursor-default items-center gap-3 px-4 py-2.5">
-              <span className="w-9 text-[11px] font-semibold tracking-wider text-muted">{c.iso_code}</span>
-              <span className="flex-1 truncate font-medium text-ink-2">{c.name}</span>
-              <span className="text-[12px] text-muted">Assessment not yet available</span>
+              <span className="w-9 text-caption font-semibold tracking-wider text-muted">{c.iso_code}</span>
+              <span className="flex-1 truncate font-semibold text-ink-2">{c.name}</span>
+              <span className="text-caption text-muted">Assessment not yet available</span>
             </li>
           ))}
         </ul>

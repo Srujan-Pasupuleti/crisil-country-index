@@ -41,7 +41,7 @@ export type FKpi = {
 
 export type FRoute = { route_id: string; name: string; display_order: number };
 
-export type FCountry = { country_id: string; name: string; iso_code: string; slug: string; display_order: number; summary: string };
+export type FCountry = { country_id: string; name: string; iso_code: string; slug: string; region: string; display_order: number; summary: string };
 
 /** One judgement: a country's score on a KPI (or on one route of a by-route KPI).
  *  score null = not assessed (e.g. data not publicly available) — excluded from the

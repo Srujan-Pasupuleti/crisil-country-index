@@ -5,6 +5,18 @@ code. Full spec lives in `docs/CONTEXT.md`, `docs/FLOW.md`, `docs/DATA_MODEL.md`
 `docs/TECH_SPEC.md`, `docs/BUILD_PLAN.md`. This file is the condensed,
 load-bearing subset that must never be silently violated.
 
+## Change log (from 2026-11-26, at the user's request)
+
+- **Every change goes in `docs/CHANGELOG.md`**, newest first: date, where it was made
+  (Claude Code session / Claude chat / by hand), what changed and why, main files. The user
+  works from more than one Claude chat on this folder, so log your own changes as you make
+  them.
+- **Before starting work, run `scripts/changes.sh`.** It lists edits since the log was
+  last brought up to date, whoever made them. Log any that aren't there, then run
+  `scripts/changes.sh mark`. Run `mark` again after logging your own changes.
+- The log is committed with the code, and the repo is public: describe code and wording
+  only, never client data.
+
 ## State of the build (last session ended 2026-08-12)
 
 - **BUILD_PLAN Phases 0–6 are complete and verified**: data layer, template +

@@ -6,11 +6,11 @@ import { ArrowRight } from "@/components/ui/icons";
 export function PageHead({ title, description, action, back }: { title: ReactNode; description?: ReactNode; action?: ReactNode; back?: { href: string; label: string } }) {
   return (
     <div className="mb-7">
-      {back && <Link href={back.href} className="admin-link mb-3 inline-block text-[13.5px]">← {back.label}</Link>}
+      {back && <Link href={back.href} className="admin-link mb-3 inline-block text-small">← {back.label}</Link>}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-[clamp(1.6rem,2.6vw,2rem)] font-semibold leading-tight tracking-[-0.025em] text-ink">{title}</h1>
-          {description && <p className="mt-1.5 max-w-[68ch] text-[15px] text-muted">{description}</p>}
+          <h1 className="text-heading-l font-semibold leading-tight tracking-[-0.025em] text-ink">{title}</h1>
+          {description && <p className="mt-1.5 max-w-[68ch] text-body text-muted">{description}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>
@@ -26,7 +26,7 @@ export function UploadButton() {
 export function SectionHead({ id, title, children }: { id: string; title: string; children?: ReactNode }) {
   return (
     <div className="mb-3 flex items-end justify-between gap-4">
-      <h2 id={id} className="text-[17px] font-semibold tracking-[-0.01em] text-ink">{title}</h2>
+      <h2 id={id} className="text-lead font-semibold tracking-[-0.01em] text-ink">{title}</h2>
       {children}
     </div>
   );

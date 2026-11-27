@@ -20,6 +20,7 @@ export type Country = {
   name: string;
   iso_code: string; // ISO 3166-1 alpha-3
   slug: string;
+  region?: string; // e.g. "APAC"; optional — older data has none
   display_order: number;
   composite_score: number | null;
   summary: string;
@@ -65,7 +66,7 @@ export type FrameworkDetail = { scale: { min: number; max: number }; levels: Kpi
 /** A country in the configured assessment scope (on the workbook's countries tab) that has no
  *  validated scores yet. Listed so the site can say its assessment isn't available — it is
  *  never ranked, coloured or given a profile, and nothing is inferred for it. */
-export type ScopeCountry = { country_id: string; name: string; iso_code: string; slug: string };
+export type ScopeCountry = { country_id: string; name: string; iso_code: string; slug: string; region?: string };
 
 /** The previous comparable assessment period, for rank movement (lib/ranking.ts). Not stored
  *  in a version: attached when the published data is read (lib/admin/history.ts). Scores

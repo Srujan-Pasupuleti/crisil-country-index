@@ -44,7 +44,7 @@ export function RowMenu({ label, href, actions }: { label: string; href: string;
           ) : (
             <button key={key} type="button" aria-disabled={!state.enabled || undefined} className="menu-item">
               <Icon size={16} />
-              <span className="min-w-0 text-left">{text}{!state.enabled && state.reason && <span className="block text-[12px] font-normal leading-snug text-muted">{state.reason}</span>}</span>
+              <span className="min-w-0 text-left">{text}{!state.enabled && state.reason && <span className="block text-caption font-normal leading-snug text-muted">{state.reason}</span>}</span>
             </button>
           ))}
         </div>

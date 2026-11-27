@@ -55,7 +55,7 @@ export function VersionHistory({ rows, zone }: { rows: Row[]; zone: string }) {
         <label className="field flex h-11 min-w-[240px] flex-[1_1_320px] items-center gap-2.5 bg-raised px-3">
           <Search size={16} className="shrink-0 text-muted" /><span className="sr-only">Search versions</span>
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search versions, files or administrators"
-            className="min-w-0 flex-1 bg-transparent text-[14px] text-ink placeholder:text-muted outline-none [&::-webkit-search-cancel-button]:hidden" />
+            className="min-w-0 flex-1 bg-transparent text-ui text-ink placeholder:text-muted outline-none [&::-webkit-search-cancel-button]:hidden" />
           {q && <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="grid size-7 place-items-center rounded-[4px] text-muted hover:bg-sunken hover:text-ink"><Close size={14} /></button>}
         </label>
         <Select label="Period" value={period} onChange={setPeriod} active={period !== "all"} minMenuWidth={200} className="w-full sm:w-auto [&>span]:w-12 sm:[&>span]:w-auto [&>button]:sm:w-[176px] [&>button]:sm:flex-none"
@@ -66,7 +66,7 @@ export function VersionHistory({ rows, zone }: { rows: Row[]; zone: string }) {
           options={[{ value: "newest", label: "Newest first" }, { value: "oldest", label: "Oldest first" }]} />
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-muted">
+      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-muted">
         <p role="status" aria-live="polite" className="num">Showing {shown.length} of {rows.length} version{rows.length === 1 ? "" : "s"}<span aria-hidden> · </span>uploaded times in {zone}</p>
         {filtered && <button type="button" onClick={clear} className="admin-link font-semibold">Clear filters</button>}
       </div>
@@ -76,8 +76,8 @@ export function VersionHistory({ rows, zone }: { rows: Row[]; zone: string }) {
         : (
           <div className="admin-card flex flex-col items-start gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div>
-              <p className="text-[15px] font-semibold text-ink">No matching versions found.</p>
-              <p className="mt-0.5 text-[14px] text-muted">Try another search or adjust your filters.</p>
+              <p className="text-body font-semibold text-ink">No matching versions found.</p>
+              <p className="mt-0.5 text-ui text-muted">Try another search or adjust your filters.</p>
             </div>
             <button type="button" onClick={clear} className="act-btn">Clear filters</button>
           </div>

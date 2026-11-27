@@ -8,15 +8,17 @@ import type { ScoreBand } from "./types";
  * Ramp: one calm five-step sequence, the same in both themes — mist sage → soft green →
  * sage green → muted teal → deep teal. Lightness strictly decreases so order reads without
  * hue; nothing is a saturated lime or a bright blue. Each step names the text colour that
- * passes WCAG AA on it (Advanced/white 4.6:1, Leading/white 7.0:1). The maps keep Limited
+ * passes WCAG AA on it (dark ink on the three light steps ≥5:1; white on the two deep steps ≥5.8:1). The maps keep Limited
  * apart from the sea and from unassessed land by hue, coastlines and a hatch, not by
  * changing the band. Not red-to-green, per TECH_SPEC §10. */
+// 2026-11-26: every step deepened (previously #DCE8D6 #B5D4A0 #86B988 #378176 #17645E) so the
+// bands read more clearly on white; the middle band now meets 3:1 against white (WCAG 1.4.11).
 const RAMP = [
-  { fill: "#DCE8D6", ink: "#1F211C" },
-  { fill: "#B5D4A0", ink: "#1F211C" },
-  { fill: "#86B988", ink: "#1F211C" },
-  { fill: "#378176", ink: "#FFFFFF" },
-  { fill: "#17645E", ink: "#FFFFFF" },
+  { fill: "#C6DBBC", ink: "#1F211C" },
+  { fill: "#9CC487", ink: "#1F211C" },
+  { fill: "#699F6C", ink: "#1F211C" },
+  { fill: "#2C7066", ink: "#FFFFFF" },
+  { fill: "#145B55", ink: "#FFFFFF" },
 ] as const;
 
 export type Band = ScoreBand & { index: number; fill: string; ink: string };
@@ -38,7 +40,11 @@ export function allBands(bands: ScoreBand[]): Band[] {
   return bands.map((b, i) => ({ ...b, index: i, ...bandColour(i, bands.length) }));
 }
 
-export const fmtScore = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+/** Scores (0–100) are shown as whole numbers everywhere on the public site; ranks, bands and
+ *  comparisons still use the exact score. */
+export const fmtScore = (n: number) => String(Math.round(n));
+/** KPI scores (the 1–5 scale, often a route average such as 4.2) keep one decimal. */
+export const fmtKpi = (n: number) => { const r = Math.round(n * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
 
 export function formatAsOf(asOf: string) {
   const [y, m] = asOf.split("-").map(Number);
@@ -50,3 +56,11 @@ export function formatAsOfShort(asOf: string) {
   const [y, m] = asOf.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, 1)).toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 }
+
+/** Counts in running text are written as words up to nine ("three readiness bands");
+ *  labels and stats keep digits ("4 pillars"). */
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+export const countWord = (n: number) => (Number.isInteger(n) && n >= 0 && n < WORDS.length ? WORDS[n] : String(n));
+
+/** Number ranges typed with a hyphen in workbook text ("3-5%") are shown with an en dash ("3–5%"). */
+export const dashRanges = (t: string) => (t ? t.replace(/(\d)\s?-\s?(\d)/g, "$1–$2") : t);

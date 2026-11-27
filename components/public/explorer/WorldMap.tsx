@@ -316,9 +316,9 @@ export function WorldMap({ ref, items, bands, activeBands, selectedId, onSelect,
       {hover && (
         <div className="pointer-events-none absolute z-10 border border-line bg-raised/95 px-3 py-2 shadow-soft backdrop-blur-sm"
           style={{ left: hover.x, top: hover.y, transform: `translate(${hover.flip ? "calc(-100% - 14px)" : "14px"}, -50%)` }}>
-          <p className="whitespace-nowrap text-[13px] font-semibold text-ink">{hover.item.name}</p>
+          <p className="whitespace-nowrap text-small font-semibold text-ink">{hover.item.name}</p>
           {!neutral && (
-            <p className="mt-0.5 whitespace-nowrap text-xs text-muted">
+            <p className="mt-0.5 whitespace-nowrap text-caption text-muted">
               {hover.item.value != null
                 ? (() => { const b = bandFor(hover.item.value, bands); return <><span className="font-semibold text-ink num">{fmtScore(hover.item.value)}</span> · {b.label}</>; })()
                 : "No score"}

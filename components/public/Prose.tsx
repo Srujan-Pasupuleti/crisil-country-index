@@ -6,11 +6,11 @@ import { ArrowUpRight } from "@/components/ui/icons";
  *  elements. Text is never injected as HTML, and only http(s) links are linked, so
  *  the sanitise-on-ingest guarantee holds. `skipLeadingHeading` drops a heading that
  *  opens the text when the page already titles that section. */
-export function Prose({ text, skipLeadingHeading = false, className = "" }: { text: string; skipLeadingHeading?: boolean; className?: string }) {
+export function Prose({ text, skipLeadingHeading = false, className = "", fullWidth = false }: { text: string; skipLeadingHeading?: boolean; className?: string; fullWidth?: boolean }) {
   const blocks = text.replace(/\r\n?/g, "\n").split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   if (skipLeadingHeading && blocks.length && /^#{1,6}\s/.test(blocks[0])) blocks.shift();
   return (
-    <div className={`prose-doc ${className}`}>
+    <div className={`prose-doc ${className}`} style={fullWidth ? { maxWidth: "none" } : undefined}>
       {blocks.map((b, i) => {
         const h = b.match(/^(#{1,6})\s+(.*)$/);
         if (h && !b.includes("\n")) {

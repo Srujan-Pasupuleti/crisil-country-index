@@ -28,6 +28,10 @@ export type ChangeSummary = {
   countries_added: number;
   countries_removed: number;
   largest_moves: ScoreMove[];
+  // Wording changes (added 2026-11-26; records made before then don't have these):
+  texts_reworded?: string[];     // site-wide texts whose wording changed, by where they appear
+  pillars_reworded?: number;     // pillars whose name, description or weight rationale changed
+  indicators_reworded?: number;  // KPIs whose name, group, description or scoring anchors changed
 };
 
 export type VersionRecord = {

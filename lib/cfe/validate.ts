@@ -25,7 +25,7 @@ const schemas = {
   pillars: z.object({ pillar_id: id, name: required, weight: num, display_order: optNum, description: text, weight_rationale: text }),
   kpis: z.object({ kpi_id: id, pillar_id: id, name: required, weight: num, by_route: yesNo, group: text, display_order: optNum, description: text, anchor_high: text, anchor_moderate: text, anchor_low: text }),
   routes: z.object({ route_id: id, name: required, display_order: optNum }),
-  countries: z.object({ country_id: id, name: required, iso_code: z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/, "Use the 3-letter ISO code, e.g. IND"), slug: z.string().trim().regex(SLUG, "Lowercase letters, numbers and hyphens"), display_order: optNum, summary: text }),
+  countries: z.object({ country_id: id, name: required, iso_code: z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/, "Use the 3-letter ISO code, e.g. IND"), slug: z.string().trim().regex(SLUG, "Lowercase letters, numbers and hyphens"), region: z.string().trim(), display_order: optNum, summary: text }),
   assessments: z.object({ country_id: id, kpi_id: id, route_id: z.string().trim(), score: optNum, finding: text, rationale: text }),
   sources: z.object({ country_id: id, kpi_id: id, title: required, publisher: text, url: z.string().trim(), published_date: z.string().trim() }),
 };

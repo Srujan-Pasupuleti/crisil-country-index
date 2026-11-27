@@ -36,11 +36,11 @@ export function Hero({ summary, sample = true }: { summary: IndexSummary; sample
         <div aria-hidden className="hero-grid pointer-events-none absolute inset-0 -z-10" />
         <div id="hero-intro" className="wrap relative z-10 pt-[clamp(36px,5.5vh,64px)] text-center">
           <p className="hero-eyebrow">Global country index</p>
-          {sample && <p className="mx-auto mt-3 w-fit border border-white/15 px-2.5 py-1 text-[12px] font-medium text-[var(--h-ink)]">Sample data — not a Crisil assessment</p>}
+          {sample && <p className="mx-auto mt-3 w-fit border border-white/15 px-2.5 py-1 text-caption font-semibold text-[var(--h-ink)]">Sample data — not a Crisil assessment</p>}
           <h1 id="hero-h" className="hero-title mx-auto mt-3 max-w-[1100px]">
             Understanding global readiness for <span className="hero-accent">{base}</span>.
           </h1>
-          <p className="mx-auto mt-4 max-w-[640px] text-[16px] leading-[1.65] text-[var(--h-muted)] sm:text-[17px]">
+          <p className="mx-auto mt-4 max-w-[640px] text-lead leading-[1.65] text-[var(--h-muted)] sm:text-lead">
             Explore country-level readiness across key assessment pillars, supported by transparent scoring, methodology and evidence.
           </p>
           <div className="hero-ctas mt-8 flex flex-wrap items-center justify-center gap-3">

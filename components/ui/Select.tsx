@@ -101,19 +101,19 @@ export function Select({ label, value, options, onChange, className = "", minMen
       <ul ref={list} id={`${id}-list`} role="listbox" aria-labelledby={`${id}-label`}
         className={`sel-menu fixed z-[71] overflow-auto py-1 ${pos?.sheet ? "is-sheet inset-x-0 bottom-0 max-h-[70dvh] pb-4" : "max-h-[360px]"}`}
         style={pos && !pos.sheet ? { top: pos.top, left: pos.left, width: pos.width, transform: pos.up ? "translateY(-100%)" : undefined } : pos ? undefined : { visibility: "hidden" }}>
-        {pos?.sheet && <li aria-hidden className="px-4 pb-2 pt-3 text-[12.5px] font-medium text-muted">{label}</li>}
+        {pos?.sheet && <li aria-hidden className="px-4 pb-2 pt-3 text-caption font-semibold text-muted">{label}</li>}
         {options.map((o, i) => {
           const sel = o.value === value;
           return (
             <li key={o.value} id={`${id}-o${i}`} data-i={i} role="option" aria-selected={sel} aria-disabled={o.disabled || undefined}
               onPointerEnter={() => !o.disabled && setHi(i)} onPointerDown={(e) => e.preventDefault()} onClick={() => choose(i)}
               className={`sel-option flex items-center gap-2.5 px-3 ${pos?.sheet ? "min-h-12" : "min-h-10"} ${i === hi ? "is-hi" : ""} ${o.disabled ? "opacity-45" : "cursor-pointer"}`}>
-              <span aria-hidden className="grid w-4 shrink-0 place-items-center text-[var(--teal)]">{sel && <Check size={15} />}</span>
+              <span aria-hidden className="grid w-4 shrink-0 place-items-center text-[var(--indicator)]">{sel && <Check size={15} />}</span>
               {o.swatch && <span aria-hidden className="h-3 w-3 shrink-0 rounded-[2px] ring-1 ring-inset ring-black/10" style={{ background: o.swatch }} />}
-              <span className={`min-w-0 flex-1 truncate text-[14px] ${sel ? "font-semibold text-ink" : "text-ink-2"}`}>
+              <span className={`min-w-0 flex-1 truncate text-ui ${sel ? "font-semibold text-ink" : "text-ink-2"}`}>
                 {o.label}{o.hint && <span className="ml-1.5 font-normal text-muted num">{o.hint}</span>}
               </span>
-              {o.meta && <span className="shrink-0 text-[12.5px] text-muted num">{o.meta}</span>}
+              {o.meta && <span className="shrink-0 text-caption text-muted num">{o.meta}</span>}
             </li>
           );
         })}
@@ -123,11 +123,11 @@ export function Select({ label, value, options, onChange, className = "", minMen
 
   return (
     <div className={`flex items-center gap-2 ${className}`}>
-      <span id={`${id}-label`} className="shrink-0 text-[13px] text-muted">{label}</span>
+      <span id={`${id}-label`} className="shrink-0 text-small text-muted">{label}</span>
       <button ref={trigger} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`}
         aria-labelledby={`${id}-label ${id}-value`} aria-activedescendant={open ? `${id}-o${hi}` : undefined}
         onClick={() => (open ? close() : openMenu())} onKeyDown={onKey}
-        className={`sel-trigger field flex h-11 min-w-0 flex-1 items-center gap-2 bg-raised pl-3 pr-2.5 text-left text-[14px] ${open ? "is-open" : ""} ${active ? "is-active" : ""}`}>
+        className={`sel-trigger field flex h-11 min-w-0 flex-1 items-center gap-2 bg-raised pl-3 pr-2.5 text-left text-ui ${open ? "is-open" : ""} ${active ? "is-active" : ""}`}>
         {current?.swatch && <span aria-hidden className="h-3 w-3 shrink-0 rounded-[2px] ring-1 ring-inset ring-black/10" style={{ background: current.swatch }} />}
         <span id={`${id}-value`} className="min-w-0 flex-1 truncate text-ink">{current?.label ?? "Select"}</span>
         <ChevronDown size={15} className={`shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} />
