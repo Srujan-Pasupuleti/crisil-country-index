@@ -10,6 +10,17 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Country page: the scoring scale moves into a side sheet** (user request; not yet
+deployed): under each indicator, a "Scoring scale" button replaces the five inline cards and
+opens a side sheet (the score drawer's modal dialog: Escape or a click outside closes it,
+focus returns to the button) with the indicator's name and the five cards one below the
+other, 5 High, 4, 3 Moderate, 2, 1 Low ("—" where the workbook has no anchor). The route
+counts, "This score" and the "scored between…" notes are removed: the sheet describes the
+scale only. Shown where the scale was (country page, not the compact phone view or the
+score drawer). The five-across container layout is gone.
+Files: `components/public/country/ScoringScaleSheet.tsx` (new), `KpiBreakdown.tsx`,
+`app/globals.css` (`.kpi-scale`, `.scale-cta`).
+
 **Hero comparison Version 5: the whole home page in the GRA style** (user request: "not
 just the hero"; comparison site only, not yet deployed). On the page with the Version 5
 hero only (CSS scoped with `:root:has(.hero[data-look="gra"])`, so nothing else changes):

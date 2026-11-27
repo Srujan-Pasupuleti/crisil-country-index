@@ -1,6 +1,7 @@
-import { dashRanges, fmtKpi } from "@/lib/bands";
+import { fmtKpi } from "@/lib/bands";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { RouteTable } from "./RouteTable";
+import { ScoringScaleSheet, type ScaleStep } from "./ScoringScaleSheet";
 import { WeightPie, PILLAR_COLOURS, pieStarts } from "@/components/ui/WeightPie";
 import type { KpiDef, KpiLevel, KpiScore } from "@/lib/types";
 
@@ -75,7 +76,7 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, colour =
             ) : null}
 
             {!compact && s != null && (def.anchors.high || def.anchors.low) && (
-              <ScoringScale def={def} score={score} levels={levels} min={min ?? Math.min(...levels.map((l) => l.score))} max={max} />
+              <ScoringScaleSheet name={def.name} steps={scaleSteps(def, levels, min ?? Math.min(...levels.map((l) => l.score)), max)} />
             )}
 
             {score && score.references.length > 0 && (
@@ -111,51 +112,16 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, colour =
   );
 }
 
-/** An indicator's scoring anchors as one step per score on the scale, high to low (5 High, 4,
- *  3 Moderate, 2, 1 Low; user request 2026-11-27, as on the methodology page), each with its
- *  score chip, its level name where it has one, and what it means. The workbook defines
- *  anchors only for the named levels, so the scores between them show "—" until it does.
- *  The step a single judgement sits on is labelled "This score" (not highlighted); a by-route
- *  indicator instead marks each step with how many routes scored it. A score that is no step
- *  (not a whole number) is said in words under the steps. Text only, never colour. */
-function ScoringScale({ def, score, levels, min, max }: { def: KpiView["def"]; score: KpiScore | null; levels: KpiLevel[]; min: number; max: number }) {
+/** An indicator's scoring anchors, one step per score on the scale, high to low (5 High, 4,
+ *  3 Moderate, 2, 1 Low), shown in a side sheet behind a "Scoring scale" button
+ *  (ScoringScaleSheet; user request 2026-11-27, replacing the inline cards with their route
+ *  counts and "This score"). The workbook defines anchors only for the named levels, so the
+ *  scores between them carry no text ("—" in the sheet) until it does. */
+function scaleSteps(def: KpiView["def"], levels: KpiLevel[], min: number, max: number): ScaleStep[] {
   const lv = [...levels].sort((a, b) => b.score - a.score);
   // the anchors are named high / moderate / low: map them onto the top, middle and bottom level
   const anchorFor = (i: number) => (i === 0 ? def.anchors.high : i === lv.length - 1 ? def.anchors.low : lv.length === 3 ? def.anchors.moderate : "");
   // every whole score on the scale (just the named levels on a long scale)
   const scores = max - min <= 6 ? Array.from({ length: max - min + 1 }, (_, i) => max - i) : lv.map((l) => l.score);
-  const steps = scores.map((n) => { const i = lv.findIndex((l) => l.score === n); return { score: n, label: i >= 0 ? lv[i].label : "", text: i >= 0 ? anchorFor(i) : "" }; });
-  const routeScores = def.by_route ? (score?.routes ?? []).map((r) => r.score).filter((x): x is number => x != null) : [];
-  const single = def.by_route ? null : score?.score ?? null;
-  const countAt = (n: number) => routeScores.filter((x) => x === n).length;
-  const offLevel = def.by_route ? routeScores.filter((x) => !steps.some((st) => st.score === x)).length : 0;
-  const between = single != null && !steps.some((st) => st.score === single)
-    ? (() => { const above = steps.filter((st) => st.score > single).at(-1); const below = steps.find((st) => st.score < single); return above && below ? `${below.label || below.score} and ${above.label || above.score}` : null; })()
-    : null;
-  return (
-    <div className="kpi-scale-wrap mt-3">
-      <p className="text-caption font-semibold text-muted">Scoring scale</p>
-      <ul className="kpi-scale" style={{ "--steps": steps.length } as React.CSSProperties}>
-        {steps.map((st) => {
-          // label only a single judgement's step; routes spread over levels, so they get counts
-          const on = !def.by_route && single === st.score;
-          const n = countAt(st.score);
-          return (
-            <li key={st.score}>
-              <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-ink">
-                  <span className={`lvl lvl-${st.score}`}>{st.score}</span>{st.label}{!st.label && <span className="sr-only">: between the named levels</span>}
-                </span>
-                {on && <span className="whitespace-nowrap text-caption font-semibold text-ink">This score</span>}
-                {def.by_route && n > 0 && <span className="text-caption font-semibold text-ink num">{n} route{n === 1 ? "" : "s"}</span>}
-              </span>
-              <span className="mt-4 block text-caption leading-relaxed text-ink-2 first-letter:uppercase">{dashRanges(st.text) || "—"}</span>
-            </li>
-          );
-        })}
-      </ul>
-      {between && <p className="mt-1.5 text-caption text-muted num">Scored {fmtKpi(single!)}: between {between}.</p>}
-      {offLevel > 0 && <p className="mt-1.5 text-caption text-muted num">{offLevel} route{offLevel === 1 ? "" : "s"} scored between the steps.</p>}
-    </div>
-  );
+  return scores.map((n) => { const i = lv.findIndex((l) => l.score === n); return { score: n, label: i >= 0 ? lv[i].label : "", text: i >= 0 ? anchorFor(i) : "" }; });
 }

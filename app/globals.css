@@ -1082,15 +1082,11 @@ body:has(.preview-bar) { --preview-h: 64px; }
 /* an indicator's finding and rationale: a white card fading from halfway to a 6% tint of its
  * pillar's colour (--tint, set inline), like the methodology's indicator cards */
 .kpi-finding { padding: 16px 20px; border: 1px solid var(--line); background: linear-gradient(to bottom, var(--bg) 50%, color-mix(in srgb, var(--tint, var(--teal)) 6%, var(--bg))); }
-/* an indicator's scoring scale (KpiBreakdown › ScoringScale): one step per score (--steps,
- * five on a 1–5 scale) side by side once its column is 640px wide (a container query: the
- * panel is narrower than the screen), else stacked */
-.kpi-scale-wrap { container-type: inline-size; }
-.kpi-scale { display: grid; gap: 8px; margin-top: 6px; }
-@container (min-width: 640px) { .kpi-scale { grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr)); } }
-.kpi-scale > li { padding: 24px; border: 1px solid var(--line); background: var(--bg); } /* as the methodology cards (Figma 25:72146) */
-/* five across: a little less padding, so each step keeps room for its text */
-@container (min-width: 640px) { .kpi-scale > li { padding: 16px; } }
+/* an indicator's scoring scale (ScoringScaleSheet): one card per score, one below the other,
+ * in the side sheet behind the "Scoring scale" button */
+.kpi-scale { display: grid; gap: 8px; }
+.kpi-scale > li { padding: 20px 24px; border: 1px solid var(--line); background: var(--bg); } /* as the methodology cards (Figma 25:72146) */
+.scale-cta:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* country page: the pinned bar (CountryStickyBar) and the pillar list under it */
 .country-sticky { position: fixed; top: var(--preview-h, 0px); left: 0; right: 0; z-index: 40; color: #f1f4f2;
   background: #101819; border-bottom: 1px solid rgb(255 255 255 / .08); visibility: hidden; opacity: 0; transform: translateY(-8px);
