@@ -10,6 +10,12 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Contact strip: dummy emails** (user request; not yet deployed): contact.gra@example.com and
+contact.crisil@example.com in place of "To be confirmed". example.com is reserved for
+examples, so no mail reaches a real inbox; swap in the real addresses in `CONTACTS` when
+they arrive.
+Files: `components/public/ContactStrip.tsx`, `CLAUDE.md`.
+
 **Home page: partner contact details** (user request, option 1 of the placements suggested;
 all five versions, both sites; not yet deployed): a "Contact" strip after the "How the
 scores are built" card, one card each for the Global Renewables Alliance and Crisil: logo,

@@ -4,13 +4,15 @@ import { ArrowUpRight } from "@/components/ui/icons";
 /** Contact details for the index's two partners, at the end of the home page, after the
  *  closing card (user request 2026-11-27: option 1 of the placements suggested; all five
  *  hero versions). One card each, with its logo, name, email and website.
- *  The details live here. Emails still to come: `email: null` shows "To be confirmed".
+ *  The details live here. The emails are dummies (user request, same day) on example.com, the
+ *  domain reserved for examples, so no mail reaches a real inbox: replace them with the real
+ *  addresses. `email: null` would show "To be confirmed".
  *  On the hero comparison build, email links stay usable (HomeOnlyLinks exempts mailto:),
  *  website links are turned off like every other link that leaves the home page. */
 type Contact = { id: "gra" | "crisil"; name: string; email: string | null; site: { href: string; label: string } };
 const CONTACTS: Contact[] = [
-  { id: "gra", name: "Global Renewables Alliance", email: null, site: { href: "https://globalrenewablesalliance.org/", label: "globalrenewablesalliance.org" } },
-  { id: "crisil", name: "Crisil", email: null, site: { href: "https://www.crisil.com/", label: "crisil.com" } },
+  { id: "gra", name: "Global Renewables Alliance", email: "contact.gra@example.com", site: { href: "https://globalrenewablesalliance.org/", label: "globalrenewablesalliance.org" } },
+  { id: "crisil", name: "Crisil", email: "contact.crisil@example.com", site: { href: "https://www.crisil.com/", label: "crisil.com" } },
 ];
 
 export function ContactStrip() {
