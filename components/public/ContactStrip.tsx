@@ -3,7 +3,8 @@ import { ArrowUpRight } from "@/components/ui/icons";
 
 /** Contact details for the index's two partners, at the end of the home page, after the
  *  closing card (user request 2026-11-27: option 1 of the placements suggested; all five
- *  hero versions). One card each, with its logo, name, email and website.
+ *  hero versions). One box holding the "Contact Us" heading and both partners side by side
+ *  (stacked on phones), each with its logo, name, email and website.
  *  The details live here. The emails are dummies (user request, same day) on example.com, the
  *  domain reserved for examples, so no mail reaches a real inbox: replace them with the real
  *  addresses. `email: null` would show "To be confirmed".
@@ -18,10 +19,11 @@ const CONTACTS: Contact[] = [
 export function ContactStrip() {
   return (
     <section aria-labelledby="contact-h" className="wrap pb-[clamp(2rem,4vw,3rem)]">
-      <h2 id="contact-h" className="text-heading-s font-bold leading-tight tracking-tight text-ink">Contact</h2>
-      <ul className="mt-5 grid gap-4 md:grid-cols-2">
+      <div className="contact-box">
+      <h2 id="contact-h" className="text-heading-s font-bold leading-tight tracking-tight text-ink">Contact Us</h2>
+      <ul className="contact-list mt-6 grid md:grid-cols-2">
         {CONTACTS.map((c) => (
-          <li key={c.id} className="contact-card">
+          <li key={c.id} className="contact-item">
             {/* the logo is decorative here: the name follows as text */}
             <div className="contact-logo">
               {c.id === "gra"
@@ -50,6 +52,7 @@ export function ContactStrip() {
           </li>
         ))}
       </ul>
+      </div>
     </section>
   );
 }

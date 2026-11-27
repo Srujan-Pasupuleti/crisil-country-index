@@ -169,7 +169,7 @@ export default async function MethodologyPage() {
             const pct = (w: number) => (asShare ? `${Math.round(w * 1000) / 10}%` : String(w));
             return (
               <div className="flex flex-col gap-8">
-                <ScaleStrip steps={stripSteps(fw.scale.min, fw.scale.max, fw.levels)} className="max-w-[460px]" />
+                <ScaleStrip steps={stripSteps(fw.scale.min, fw.scale.max, fw.levels)} inline />
                 {fw.kpis.some((k) => k.by_route) && (
                   <p className="score-note !mt-0">
                     <Info size={20} className="shrink-0 text-muted" />

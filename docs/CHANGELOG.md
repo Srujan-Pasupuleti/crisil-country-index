@@ -10,6 +10,16 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Scale note shorter, strip beside it; "Contact Us" in one box** (user request; both sites;
+not yet deployed): the scale strip's line now ends "…and 1 (Low)." (the clause about 4 and 2
+removed; the strip shows them). On the methodology page the line sits on the left and the
+strip on the right, on one row (stacked on narrow screens; `ScaleStrip inline`); the
+scoring-scale sheet keeps them stacked. The contact section is renamed "Contact Us" and its
+heading and both partners now sit in one box, side by side with a hairline between them
+(stacked on phones); Version 5 rounds the box.
+Files: `components/public/ScaleStrip.tsx`, `app/(public)/methodology/page.tsx`,
+`components/public/ContactStrip.tsx`, `app/globals.css`.
+
 **Batch redeployed to both preview sites** (user request): both now at e04adf3: the partner
 logos in every hero (sample notice under the buttons), the contact section with the dummy
 emails, and the 5-to-1 scale strip with three-level tables and sheets; each checked on the
