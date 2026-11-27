@@ -10,6 +10,11 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Batch deployed to both preview sites** (user request): crisil-country-index-sigma and
+crisil-hero-compare now run `batch/2026-11-27` at 4c91ec0: the "Corporate Sourcing Index"
+headlines, the Indicators & scoring anchors redesign and the multi-select country search
+(each checked on the live sites). The original production site is unchanged (nothing pushed).
+
 **Country rankings: the search is now a multi-select** (user request, both sites; not yet
 deployed): typing lists the matching countries (name or ISO code) with checkboxes; checking
 one or more narrows the table (and the phone list) to them, ranks still over all countries.
