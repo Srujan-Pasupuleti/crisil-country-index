@@ -9,6 +9,7 @@ import { Prose } from "@/components/public/Prose";
 import { NotPublished } from "@/components/public/NotPublished";
 import { SectionNav } from "@/components/public/methodology/SectionNav";
 import { StickyPageHead } from "@/components/public/methodology/StickyPageHead";
+import { ScaleStrip, stripSteps } from "@/components/public/ScaleStrip";
 import { Bank, Caret, ChevronRight, Database, Leaf, FadersHorizontal, FileCheck, Files, GlobeGrid, Info, Scales, Search, Stack } from "@/components/ui/icons";
 
 /* The page's sections, in order (Figma: Crisil, node 16:72019). The left-hand tabs and the
@@ -144,12 +145,13 @@ export default async function MethodologyPage() {
         </Section>
 
         <Section id="kpis">
-          {/* Figma 142:78165 (2026-11-27): the "per route" note, then one collapsible card per
-           * pillar (name with its indicator count, its share of the composite as a highlighted
-           * bar), a header row with every score on the indicator scale (5 (High) … 1 (Low)), and
-           * each indicator as its own collapsible row: its share of the pillar with a small pie,
-           * then what each score means. Pillars and indicators start open. The workbook defines
-           * anchors only for the labelled levels (5/3/1), so the scores between them show "—".
+          {/* Figma 142:78165 (2026-11-27): the indicator scale at a glance (ScaleStrip: 1 2 3 4 5,
+           * the named levels labelled), the "per route" note, then one collapsible card per pillar
+           * (name with its indicator count, its share of the composite as a highlighted bar), a
+           * header row with the anchored levels (5 (High), 3 (Moderate), 1 (Low)), and each
+           * indicator as its own collapsible row: its share of the pillar with a small pie, then
+           * what each anchored level means. The scores between (4, 2) have no column (user
+           * request, same day): the strip says they exist. Pillars and indicators start open.
            * Everything comes from the framework data. */}
           {!p.framework ? <Missing what="indicator definitions" /> : (() => {
             const fw = p.framework;
@@ -158,11 +160,8 @@ export default async function MethodologyPage() {
             const anchored = lv.length === 3 ? lv
               : [{ score: fw.scale.max, label: "" }, { score: Math.round((fw.scale.max + fw.scale.min) / 2), label: "" }, { score: fw.scale.min, label: "" }];
             const KEYS = ["high", "moderate", "low"] as const;
-            // one column per score on the scale, highest first (just the anchored levels on a long scale)
-            const scores = fw.scale.max - fw.scale.min <= 6
-              ? Array.from({ length: fw.scale.max - fw.scale.min + 1 }, (_, i) => fw.scale.max - i)
-              : anchored.map((l) => l.score);
-            const cols = scores.map((score) => {
+            // one column per anchored level, highest first
+            const cols = anchored.map((l) => l.score).map((score) => {
               const i = anchored.findIndex((l) => l.score === score);
               return { score, head: i >= 0 && anchored[i].label ? `${score} (${anchored[i].label})` : String(score), key: i >= 0 ? KEYS[i] : null };
             });
@@ -170,6 +169,7 @@ export default async function MethodologyPage() {
             const pct = (w: number) => (asShare ? `${Math.round(w * 1000) / 10}%` : String(w));
             return (
               <div className="flex flex-col gap-8">
+                <ScaleStrip steps={stripSteps(fw.scale.min, fw.scale.max, fw.levels)} className="max-w-[460px]" />
                 {fw.kpis.some((k) => k.by_route) && (
                   <p className="score-note !mt-0">
                     <Info size={20} className="shrink-0 text-muted" />
@@ -312,10 +312,11 @@ function ScoreSteps({ p }: { p: NonNullable<Awaited<ReturnType<typeof getSiteSna
   const { meta } = p;
   const scale = p.framework?.scale;
   const levels = [...(p.framework?.levels ?? [])].sort((a, b) => a.score - b.score);
-  const anchors = levels.length ? `: ${joinList(levels.map((l) => `${l.score} (${l.label})`))}` : "";
+  // the descriptions cover the named levels; the scale runs through every whole score
+  const anchors = levels.length ? `, with descriptions for ${joinList(levels.map((l) => `${l.score} (${l.label})`))}` : "";
   const steps = [
     { Icon: FadersHorizontal, title: "Indicator scores",
-      text: scale ? `Each indicator is scored on a scale of ${scale.min} to ${scale.max} against defined anchors${anchors}.` : "Each indicator is scored against defined anchors." },
+      text: scale ? `Each indicator is scored in whole numbers from ${scale.min} to ${scale.max}${anchors}; the scores between them fall between those descriptions.` : "Each indicator is scored against defined anchors." },
     { Icon: Stack, title: "Pillar scores", text: `A pillar score is the weighted average of its indicator scores, expressed on a scale of ${meta.score_max}.` },
     ...(meta.show_composite ? [{ Icon: GlobeGrid, title: "Composite score", text: `The composite score is the weighted average of the pillar scores, expressed on a scale of ${meta.score_max}.` }] : []),
   ];

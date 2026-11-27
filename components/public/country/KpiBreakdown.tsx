@@ -2,6 +2,7 @@ import { fmtKpi } from "@/lib/bands";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { RouteTable } from "./RouteTable";
 import { ScoringScaleSheet, type ScaleStep } from "./ScoringScaleSheet";
+import { stripSteps } from "@/components/public/ScaleStrip";
 import { WeightPie, PILLAR_COLOURS, pieStarts } from "@/components/ui/WeightPie";
 import type { KpiDef, KpiLevel, KpiScore } from "@/lib/types";
 
@@ -78,7 +79,7 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = 
             ) : null}
 
             {scale && s != null && (def.anchors.high || def.anchors.low) && (
-              <ScoringScaleSheet name={def.name} steps={scaleSteps(def, levels, min ?? Math.min(...levels.map((l) => l.score)), max)} />
+              <ScoringScaleSheet name={def.name} steps={scaleSteps(def, levels)} strip={stripSteps(min ?? Math.min(...levels.map((l) => l.score)), max, levels)} />
             )}
 
             {score && score.references.length > 0 && (
@@ -114,16 +115,13 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = 
   );
 }
 
-/** An indicator's scoring anchors, one step per score on the scale, high to low (5 High, 4,
- *  3 Moderate, 2, 1 Low), shown in a side sheet behind a "Scoring scale" button
- *  (ScoringScaleSheet; user request 2026-11-27, replacing the inline cards with their route
- *  counts and "This score"). The workbook defines anchors only for the named levels, so the
- *  scores between them carry no text ("—" in the sheet) until it does. */
-function scaleSteps(def: KpiView["def"], levels: KpiLevel[], min: number, max: number): ScaleStep[] {
+/** An indicator's scoring anchors, one per named level, high to low (5 High, 3 Moderate,
+ *  1 Low), shown in a side sheet behind a "Scoring scale" button (ScoringScaleSheet; user
+ *  request 2026-11-27). The scores between them (4, 2) get no card: the sheet's scale strip
+ *  shows that they exist (user request, same day). */
+function scaleSteps(def: KpiView["def"], levels: KpiLevel[]): ScaleStep[] {
   const lv = [...levels].sort((a, b) => b.score - a.score);
   // the anchors are named high / moderate / low: map them onto the top, middle and bottom level
   const anchorFor = (i: number) => (i === 0 ? def.anchors.high : i === lv.length - 1 ? def.anchors.low : lv.length === 3 ? def.anchors.moderate : "");
-  // every whole score on the scale (just the named levels on a long scale)
-  const scores = max - min <= 6 ? Array.from({ length: max - min + 1 }, (_, i) => max - i) : lv.map((l) => l.score);
-  return scores.map((n) => { const i = lv.findIndex((l) => l.score === n); return { score: n, label: i >= 0 ? lv[i].label : "", text: i >= 0 ? anchorFor(i) : "" }; });
+  return lv.map((l, i) => ({ score: l.score, label: l.label, text: anchorFor(i) }));
 }

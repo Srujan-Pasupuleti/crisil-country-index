@@ -10,6 +10,20 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
+**Scoring scale: 4 and 2 out of the tables, the whole 1–5 scale shown instead** (user
+request; both sites; not yet deployed): the methodology's indicator tables and the country
+page's scoring-scale sheet go back to the anchored levels only (5 High, 3 Moderate, 1 Low;
+reverses the 4/2 columns and cards added earlier today). So it stays clear that the scale is
+1–2–3–4–5, a new scale strip (`ScaleStrip`) shows every whole score as chips on a line,
+5 → 1 like the columns and cards below it, Low / Moderate / High under 1, 3 and 5, and a line:
+"Scored in whole numbers from 1 to 5. Descriptions are given for 5 (High), 3 (Moderate) and
+1 (Low); a 4 or 2 lies between the descriptions either side." It sits once above the
+methodology's tables and at the top of every sheet. The methodology's "Indicator scores" step
+now says "scored in whole numbers from 1 to 5, with descriptions for 1 (Low), 3 (Moderate)
+and 5 (High)" instead of "against defined anchors: 1, 3 and 5". All wording from the data.
+Files: `components/public/ScaleStrip.tsx` (new), `app/(public)/methodology/page.tsx`,
+`country/KpiBreakdown.tsx`, `country/ScoringScaleSheet.tsx`, `app/globals.css`.
+
 **Contact strip: dummy emails** (user request; not yet deployed): contact.gra@example.com and
 contact.crisil@example.com in place of "To be confirmed". example.com is reserved for
 examples, so no mail reaches a real inbox; swap in the real addresses in `CONTACTS` when

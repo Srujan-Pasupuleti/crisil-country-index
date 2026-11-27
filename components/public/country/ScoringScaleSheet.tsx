@@ -2,16 +2,17 @@
 import { useId, useRef } from "react";
 import { dashRanges } from "@/lib/bands";
 import { Close, FadersHorizontal } from "@/components/ui/icons";
+import { ScaleStrip, type StripStep } from "@/components/public/ScaleStrip";
 
 export type ScaleStep = { score: number; label: string; text: string };
 
 /** An indicator's scoring scale behind a "Scoring scale" button (user request 2026-11-27):
- *  a side sheet with one card per score, one below the other (5 High, 4, 3 Moderate, 2,
- *  1 Low), each with its score chip, its level name where it has one, and what it means ("—"
- *  where the workbook defines no anchor). A reference to the scale only: it says nothing
- *  about this country's score or routes. The same modal <dialog> as the score drawer: focus
+ *  a side sheet with the whole scale at a glance (ScaleStrip: 1 2 3 4 5, so the scores between
+ *  the named levels are clearly part of it), then one card per named level, one below the
+ *  other (5 High, 3 Moderate, 1 Low), each with its score chip, name and what it means. A
+ *  reference to the scale only: it says nothing about this country's score or routes. The same modal <dialog> as the score drawer: focus
  *  stays inside, Escape or a click outside closes it, and focus returns to the button. */
-export function ScoringScaleSheet({ name, steps }: { name: string; steps: ScaleStep[] }) {
+export function ScoringScaleSheet({ name, steps, strip }: { name: string; steps: ScaleStep[]; strip: StripStep[] }) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -32,6 +33,7 @@ export function ScoringScaleSheet({ name, steps }: { name: string; steps: ScaleS
               <p className="text-small text-muted">{name}</p>
               <h2 id={`${id}-t`} className="mt-1 text-heading-m font-bold leading-tight tracking-[-0.02em] text-ink">Scoring scale</h2>
               <p className="mt-2 text-small leading-relaxed text-muted">What each score means for this indicator.</p>
+              <ScaleStrip steps={strip} className="mt-4" />
             </div>
             <button type="button" onClick={close} className="grid size-10 shrink-0 place-items-center text-muted transition-colors hover:bg-sunken hover:text-ink" aria-label="Close scoring scale"><Close /></button>
           </div>

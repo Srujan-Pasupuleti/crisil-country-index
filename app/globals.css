@@ -1117,6 +1117,13 @@ body:has(.preview-bar) { --preview-h: 64px; }
  * in the side sheet behind the "Scoring scale" button */
 .kpi-scale { display: grid; gap: 8px; }
 .kpi-scale > li { padding: 20px 24px; border: 1px solid var(--line); background: var(--bg); } /* as the methodology cards (Figma 25:72146) */
+/* the indicator scale at a glance (ScaleStrip.tsx): one chip per whole score, low to high,
+ * evenly spaced on a thin line, the named levels labelled under their chip */
+.scale-strip-steps { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); }
+.scale-strip-steps > li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.scale-strip-steps > li + li::before { content: ""; position: absolute; top: 11px; right: 50%; width: 100%; height: 1px; background: var(--line-strong); }
+.scale-strip-steps .lvl { position: relative; z-index: 1; }
+.scale-strip-label { min-height: 18px; font-size: var(--fs-caption); font-weight: 600; line-height: 18px; color: var(--ink-2); }
 .scale-cta:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* country page: the pinned bar (CountryStickyBar) and the pillar list under it */
 .country-sticky { position: fixed; top: var(--preview-h, 0px); left: 0; right: 0; z-index: 40; color: #f1f4f2;
