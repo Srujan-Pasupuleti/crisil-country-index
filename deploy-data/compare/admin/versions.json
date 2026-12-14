@@ -1,0 +1,76 @@
+[
+  {
+    "id": "78e00d99-37c3-4b00-ba1b-9b09683b2ab8",
+    "version": 4,
+    "as_of": "2026-05",
+    "status": "archived",
+    "source_file": {
+      "filename": "workbook.xlsx",
+      "size_bytes": 0,
+      "uploaded_at": "2026-11-26T05:37:24.710Z"
+    },
+    "created_at": "2026-11-26T05:37:24.710Z",
+    "created_by": {
+      "kind": "admin",
+      "id": "admin",
+      "name": "Administrator",
+      "email": ""
+    },
+    "approved_at": null,
+    "approved_by": null,
+    "published_at": "2026-11-26T05:37:38.238Z",
+    "published_by": {
+      "kind": "admin",
+      "id": "admin",
+      "name": "Administrator",
+      "email": ""
+    },
+    "validation": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "changes": null,
+    "counts": {
+      "countries": 3,
+      "pillars": 4
+    }
+  },
+  {
+    "id": "7345c118-6754-4f90-ba19-ec5ea9691a47",
+    "version": 8,
+    "as_of": "2026-11",
+    "status": "published",
+    "source_file": {
+      "filename": "workbook.xlsx",
+      "size_bytes": 0,
+      "uploaded_at": "2026-11-26T22:53:38.784Z"
+    },
+    "created_at": "2026-11-26T22:53:38.784Z",
+    "created_by": {
+      "kind": "admin",
+      "id": "admin",
+      "name": "Administrator",
+      "email": ""
+    },
+    "approved_at": null,
+    "approved_by": null,
+    "published_at": "2026-11-26T22:53:49.174Z",
+    "published_by": {
+      "kind": "admin",
+      "id": "admin",
+      "name": "Administrator",
+      "email": ""
+    },
+    "validation": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "changes": null,
+    "counts": {
+      "countries": 3,
+      "pillars": 4
+    }
+  }
+]

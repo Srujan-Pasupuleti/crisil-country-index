@@ -49,7 +49,8 @@ d = sys.argv[1]
 p = os.path.join(d, "next.config.ts"); s = open(p).read()
 a = "  cacheComponents: true,\n"
 assert a in s, "next.config.ts changed shape: update deploy-preview.sh"
-s = s.replace(a, a + '  // deploy copy only: ship the published dataset (.data/admin) with the server functions\n  outputFileTracingIncludes: { "/**": [".data/admin/**"] },\n', 1)
+if "outputFileTracingIncludes" not in s:
+  s = s.replace(a, a + '  // deploy copy only: ship the published dataset (.data/admin) with the server functions\n  outputFileTracingIncludes: { "/**": [".data/admin/**"] },\n', 1)
 open(p, "w").write(s)
 g = os.path.join(d, ".gitignore"); open(g, "w").write(open(g).read().replace("/.data/\n", ""))
 EOF

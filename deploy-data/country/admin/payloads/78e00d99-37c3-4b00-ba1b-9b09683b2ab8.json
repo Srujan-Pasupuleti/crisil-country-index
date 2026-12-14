@@ -1,0 +1,1867 @@
+{
+ "meta": {
+  "index_name": "24/7 Carbon-Free Electricity Readiness Index",
+  "as_of": "2026-05",
+  "intro": "Assesses how ready each market is for corporate procurement of 24/7 carbon-free electricity, across four weighted pillars: Policy and regulatory landscape (30%), Corporate RE market (25%), Data availability and transparency (15%), 24/7 CFE readiness (30%).",
+  "disclaimer": "Placeholder data for prototype review: every May 2026 score is a placeholder, not a Crisil assessment.",
+  "methodology": {
+   "framework": "The index is built on four pillars — Policy and regulatory landscape (30%), Corporate RE market (25%), Data availability and transparency (15%), 24/7 CFE readiness (30%). Each pillar is made up of KPIs with their own weights. Several KPIs are assessed separately for each corporate procurement route (Rooftop solar, Open access, Green power trading, RECs, VPPA, Green tariffs) and averaged across them.",
+   "scoring": "Each KPI is scored on a scale of 1 to 5 against defined anchors: 1 (Low), 3 (Moderate) and 5 (High). A pillar score is the weighted average of its KPI scores, expressed out of 100. The composite score is the weighted average of the pillar scores. KPIs that could not be assessed are excluded and the remaining KPI weights in the pillar are scaled up, rather than scoring the gap as zero.",
+   "sources": "Each score cites the official regulations, government and regulator portals, and public registries (such as RE100 and the SBTi target dashboard) it is based on.",
+   "assumptions": "Only policies that have been formally announced and are currently in practice are considered. Where comparable data are not publicly available, countries do not automatically receive lower scores; the assessment relies on available credible data or suitable proxies, and data transparency is assessed separately in its own pillar."
+  },
+  "score_min": 0,
+  "score_max": 100,
+  "score_bands": [
+   {
+    "min": 0,
+    "max": 39,
+    "label": "Low"
+   },
+   {
+    "min": 40,
+    "max": 69,
+    "label": "Moderate"
+   },
+   {
+    "min": 70,
+    "max": 100,
+    "label": "High"
+   }
+  ],
+  "show_composite": true,
+  "sample": true
+ },
+ "countries": [
+  {
+   "country_id": "india",
+   "name": "India",
+   "iso_code": "IND",
+   "slug": "india",
+   "display_order": 1,
+   "summary": "",
+   "composite_score": 59.3
+  },
+  {
+   "country_id": "indonesia",
+   "name": "Indonesia",
+   "iso_code": "IDN",
+   "slug": "indonesia",
+   "display_order": 2,
+   "summary": "",
+   "composite_score": 67.3
+  },
+  {
+   "country_id": "philippines",
+   "name": "Philippines",
+   "iso_code": "PHL",
+   "slug": "philippines",
+   "display_order": 3,
+   "summary": "",
+   "composite_score": 61.1
+  }
+ ],
+ "not_assessed": [],
+ "pillars": [
+  {
+   "pillar_id": "policy_and_regulatory_landscape",
+   "name": "Policy and regulatory landscape",
+   "description": "",
+   "display_order": 1,
+   "weight": 0.3
+  },
+  {
+   "pillar_id": "corporate_re_market",
+   "name": "Corporate RE market",
+   "description": "",
+   "display_order": 2,
+   "weight": 0.25
+  },
+  {
+   "pillar_id": "data_availability_and_transparency",
+   "name": "Data availability and transparency",
+   "description": "",
+   "display_order": 3,
+   "weight": 0.15
+  },
+  {
+   "pillar_id": "24_7_cfe_readiness",
+   "name": "24/7 CFE readiness",
+   "description": "",
+   "display_order": 4,
+   "weight": 0.3
+  }
+ ],
+ "scores": [
+  {
+   "country_id": "india",
+   "pillar_id": "policy_and_regulatory_landscape",
+   "score": 58,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "india",
+   "pillar_id": "corporate_re_market",
+   "score": 68,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "india",
+   "pillar_id": "data_availability_and_transparency",
+   "score": 60,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "india",
+   "pillar_id": "24_7_cfe_readiness",
+   "score": 53,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "indonesia",
+   "pillar_id": "policy_and_regulatory_landscape",
+   "score": 69.3,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "indonesia",
+   "pillar_id": "corporate_re_market",
+   "score": 76,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "indonesia",
+   "pillar_id": "data_availability_and_transparency",
+   "score": 48,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "indonesia",
+   "pillar_id": "24_7_cfe_readiness",
+   "score": 67.7,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "philippines",
+   "pillar_id": "policy_and_regulatory_landscape",
+   "score": 66,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "philippines",
+   "pillar_id": "corporate_re_market",
+   "score": 50,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "philippines",
+   "pillar_id": "data_availability_and_transparency",
+   "score": 72,
+   "rationale": "",
+   "references": []
+  },
+  {
+   "country_id": "philippines",
+   "pillar_id": "24_7_cfe_readiness",
+   "score": 60,
+   "rationale": "",
+   "references": []
+  }
+ ],
+ "framework": {
+  "scale": {
+   "min": 1,
+   "max": 5
+  },
+  "levels": [
+   {
+    "score": 5,
+    "label": "High"
+   },
+   {
+    "score": 3,
+    "label": "Moderate"
+   },
+   {
+    "score": 1,
+    "label": "Low"
+   }
+  ],
+  "kpis": [
+   {
+    "kpi_id": "availability_and_viability_of_procurement_routes",
+    "pillar_id": "policy_and_regulatory_landscape",
+    "name": "Availability and viability of procurement routes",
+    "group": null,
+    "description": "Availability of commercially viable routes including rooftop solar, open access, green power trading, green tariffs, VPPAs and RECs for corporate buyers.\nThe commercial viability of these routes will be assessed based on key factors including consumer eligibility, banking provisions, available incentives and applicable charges.",
+    "weight": 0.4,
+    "anchors": {
+     "high": "broad suite of commercially viable routes",
+     "moderate": "several routes with limitations",
+     "low": "very limited options"
+    },
+    "by_route": true,
+    "display_order": 1
+   },
+   {
+    "kpi_id": "regulatory_framework_maturity",
+    "pillar_id": "policy_and_regulatory_landscape",
+    "name": "Regulatory framework maturity",
+    "group": null,
+    "description": "Assess the maturity of the regulatory framework for each procurement route based on the presence of dedicated regulations, the extent to which the framework has been operationalised and tested in practice and the incorporation of regulatory improvements that positively enable corporate RE procurement.",
+    "weight": 0.35,
+    "anchors": {
+     "high": "dedicated and comprehensive regulations are in place with established implementation experience",
+     "moderate": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+     "low": "No dedicated regulatory framework"
+    },
+    "by_route": true,
+    "display_order": 2
+   },
+   {
+    "kpi_id": "approval_and_permitting_ease",
+    "pillar_id": "policy_and_regulatory_landscape",
+    "name": "Approval & permitting ease",
+    "group": null,
+    "description": "Ease of approvals and digitalization",
+    "weight": 0.15,
+    "anchors": {
+     "high": "streamlined/ time-bound",
+     "moderate": "manageable complexity",
+     "low": "highly complex/ uncertain"
+    },
+    "by_route": true,
+    "display_order": 3
+   },
+   {
+    "kpi_id": "regulatory_fragmentation_and_coordination_complexity",
+    "pillar_id": "policy_and_regulatory_landscape",
+    "name": "Regulatory fragmentation and coordination complexity",
+    "group": null,
+    "description": "Extent of central-state regulatory overlap and number of authorities involved in implementation of a procurement route",
+    "weight": 0.1,
+    "anchors": {
+     "high": "Centrally regulated with minimum stakeholders involved",
+     "moderate": "Multiple authorities at state and central level",
+     "low": "overlapping jurisdictions and significant coordination challenges"
+    },
+    "by_route": true,
+    "display_order": 4
+   },
+   {
+    "kpi_id": "share_of_re_in_total_c_and_i_consumption",
+    "pillar_id": "corporate_re_market",
+    "name": "Share of RE in total C&I consumption",
+    "group": "Market size",
+    "description": "Measures the extent of renewable energy penetration among C&I consumers indicating the maturity of corporate renewable energy procurement in the market",
+    "weight": 0.3,
+    "anchors": {
+     "high": ">5%",
+     "moderate": "3-5%",
+     "low": "<3%"
+    },
+    "by_route": false,
+    "display_order": 5
+   },
+   {
+    "kpi_id": "availability_and_viability_of_dispatchable_re_technologies",
+    "pillar_id": "corporate_re_market",
+    "name": "Availability and viability of dispatchable RE technologies",
+    "group": "Market size",
+    "description": "Availability and commercial viability of firm power including RE plus storage, geothermal and other firm renewable energy solutions supporting round-the-clock supply.",
+    "weight": 0.4,
+    "anchors": {
+     "high": "multiple commercially deployed solutions",
+     "moderate": "emerging deployment",
+     "low": "limited availability"
+    },
+    "by_route": false,
+    "display_order": 6
+   },
+   {
+    "kpi_id": "re100_participation",
+    "pillar_id": "corporate_re_market",
+    "name": "RE100 participation",
+    "group": "Targets and compacts",
+    "description": "Ambition of RE targets set by headquartered companies considering the percentage of RE procurement, interim milestones and target year for achieving 100% RE procurement.",
+    "weight": 0.15,
+    "anchors": {
+     "high": "minimum 5 companies having 100% RE target by 2030",
+     "moderate": "minimum 5 companies having 100% RE target between 2031 and 2040",
+     "low": "minimum 5 companies having 100% RE target after 2040"
+    },
+    "by_route": false,
+    "display_order": 7
+   },
+   {
+    "kpi_id": "sbti_participation",
+    "pillar_id": "corporate_re_market",
+    "name": "SBTi Participation",
+    "group": "Targets and compacts",
+    "description": "Ambition of net-zero targets set by headquartered companies considering near-term and long-term emissions reduction milestones and the target year for achieving net zero.",
+    "weight": 0.15,
+    "anchors": {
+     "high": "minimum 5 companies with net-zero commitment by 2040 or earlier",
+     "moderate": "minimum 5 companies with net-zero commitment between 2041 and 2050",
+     "low": "minimum 5 companies with net-zero target beyond 2050"
+    },
+    "by_route": false,
+    "display_order": 8
+   },
+   {
+    "kpi_id": "availability_of_renewable_and_power_market_data_portals",
+    "pillar_id": "data_availability_and_transparency",
+    "name": "Availability of renewable and power market data portals",
+    "group": null,
+    "description": "Number of key data categories covered by official central-level portals considering the comprehensiveness, public accessibility and frequency of data updates.\nData categories include RE installed capacity and generation, total power consumption, green power trading and market prices and REC trading.",
+    "weight": 0.3,
+    "anchors": {
+     "high": "All data categories covered through publicly accessible portals with regular updates",
+     "moderate": "3 data categories covered with partial data availability or gaps in coverage",
+     "low": "<3 data categories covered with limited data availability and infrequent updates"
+    },
+    "by_route": false,
+    "display_order": 9
+   },
+   {
+    "kpi_id": "temporal_granularity_of_emission_data",
+    "pillar_id": "data_availability_and_transparency",
+    "name": "Temporal granularity of emission data",
+    "group": null,
+    "description": "Availability of credible, publicly accessible grid emissions factors at hourly, monthly or annual intervals",
+    "weight": 0.35,
+    "anchors": {
+     "high": "Publicly available hourly data",
+     "moderate": "monthly data",
+     "low": "annual data"
+    },
+    "by_route": false,
+    "display_order": 10
+   },
+   {
+    "kpi_id": "geographical_granularity_of_emissions_data",
+    "pillar_id": "data_availability_and_transparency",
+    "name": "Geographical granularity of emissions data",
+    "group": null,
+    "description": "Availability of credible, publicly accessible grid emissions factors at national or region level",
+    "weight": 0.35,
+    "anchors": {
+     "high": "national and regional data",
+     "moderate": "either national or regional data",
+     "low": "no reliable data"
+    },
+    "by_route": false,
+    "display_order": 11
+   },
+   {
+    "kpi_id": "geographical_matching",
+    "pillar_id": "24_7_cfe_readiness",
+    "name": "Geographical matching",
+    "group": null,
+    "description": "Ability to source CFE from the same grid/ market in the country and demonstrate geographic matching.",
+    "weight": 0.25,
+    "anchors": {
+     "high": "strong local/grid matching",
+     "moderate": "broader grid matching",
+     "low": "weak/attribute-only"
+    },
+    "by_route": true,
+    "display_order": 12
+   },
+   {
+    "kpi_id": "temporal_matching",
+    "pillar_id": "24_7_cfe_readiness",
+    "name": "Temporal matching",
+    "group": null,
+    "description": "Ability to match CFE generation with consumption at annual/monthly/daily/hourly granularity.",
+    "weight": 0.4,
+    "anchors": {
+     "high": "hourly matching feasible",
+     "moderate": "monthly/limited granularity",
+     "low": "annual-only"
+    },
+    "by_route": true,
+    "display_order": 13
+   },
+   {
+    "kpi_id": "additionality",
+    "pillar_id": "24_7_cfe_readiness",
+    "name": "Additionality",
+    "group": null,
+    "description": "Ability to drive new renewable generation/ storage capacity.",
+    "weight": 0.15,
+    "anchors": {
+     "high": "strong new-build impact",
+     "moderate": "depends on structure",
+     "low": "weak/no additionality"
+    },
+    "by_route": true,
+    "display_order": 14
+   },
+   {
+    "kpi_id": "measurability_and_verification",
+    "pillar_id": "24_7_cfe_readiness",
+    "name": "Measurability and verification",
+    "group": null,
+    "description": "Ability to measure and verify the generation and consumption using relevant technologies (smart meter) or market instruments (timestamping)",
+    "weight": 0.2,
+    "anchors": {
+     "high": "granular auditable verification",
+     "moderate": "partial",
+     "low": "weak"
+    },
+    "by_route": true,
+    "display_order": 15
+   }
+  ],
+  "kpi_scores": [
+   {
+    "country_id": "india",
+    "kpi_id": "availability_and_viability_of_procurement_routes",
+    "score": 3,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "several routes with limitations",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 1,
+      "finding": "very limited options",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 5,
+      "finding": "broad suite of commercially viable routes",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 5,
+      "finding": "broad suite of commercially viable routes",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "several routes with limitations",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 1,
+      "finding": "very limited options",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "regulatory_framework_maturity",
+    "score": 3,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 1,
+      "finding": "No dedicated regulatory framework",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "dedicated and comprehensive regulations are in place with established implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "approval_and_permitting_ease",
+    "score": 2.33,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "manageable complexity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 1,
+      "finding": "highly complex/ uncertain",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "manageable complexity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 1,
+      "finding": "highly complex/ uncertain",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "manageable complexity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 3,
+      "finding": "manageable complexity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "regulatory_fragmentation_and_coordination_complexity",
+    "score": 3,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "Multiple authorities at state and central level",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "Multiple authorities at state and central level",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 1,
+      "finding": "overlapping jurisdictions and significant coordination challenges",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 5,
+      "finding": "Centrally regulated with minimum stakeholders involved",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 1,
+      "finding": "overlapping jurisdictions and significant coordination challenges",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "Centrally regulated with minimum stakeholders involved",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "share_of_re_in_total_c_and_i_consumption",
+    "score": 5,
+    "finding": ">5%",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "availability_and_viability_of_dispatchable_re_technologies",
+    "score": 1,
+    "finding": "limited availability",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "re100_participation",
+    "score": 5,
+    "finding": "minimum 5 companies having 100% RE target by 2030",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "sbti_participation",
+    "score": 5,
+    "finding": "minimum 5 companies with net-zero commitment by 2040 or earlier",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "availability_of_renewable_and_power_market_data_portals",
+    "score": 3,
+    "finding": "3 data categories covered with partial data availability or gaps in coverage",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "temporal_granularity_of_emission_data",
+    "score": 3,
+    "finding": "monthly data",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "geographical_granularity_of_emissions_data",
+    "score": 3,
+    "finding": "either national or regional data",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "geographical_matching",
+    "score": 2,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "broader grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 1,
+      "finding": "weak/attribute-only",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "broader grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 1,
+      "finding": "weak/attribute-only",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "broader grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 1,
+      "finding": "weak/attribute-only",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "temporal_matching",
+    "score": 3.33,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "hourly matching feasible",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "additionality",
+    "score": 2.33,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 1,
+      "finding": "weak/no additionality",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "depends on structure",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 1,
+      "finding": "weak/no additionality",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 3,
+      "finding": "depends on structure",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 1,
+      "finding": "weak/no additionality",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "strong new-build impact",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "india",
+    "kpi_id": "measurability_and_verification",
+    "score": 2.33,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "partial",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 5,
+      "finding": "granular auditable verification",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 1,
+      "finding": "weak",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 1,
+      "finding": "weak",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "partial",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 1,
+      "finding": "weak",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "availability_and_viability_of_procurement_routes",
+    "score": 3,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "several routes with limitations",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 5,
+      "finding": "broad suite of commercially viable routes",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 1,
+      "finding": "very limited options",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 5,
+      "finding": "broad suite of commercially viable routes",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "several routes with limitations",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 1,
+      "finding": "very limited options",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "regulatory_framework_maturity",
+    "score": 3.33,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 5,
+      "finding": "dedicated and comprehensive regulations are in place with established implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 1,
+      "finding": "No dedicated regulatory framework",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "dedicated and comprehensive regulations are in place with established implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "approval_and_permitting_ease",
+    "score": 4.67,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 5,
+      "finding": "streamlined/ time-bound",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "manageable complexity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 5,
+      "finding": "streamlined/ time-bound",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 5,
+      "finding": "streamlined/ time-bound",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "streamlined/ time-bound",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "streamlined/ time-bound",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "regulatory_fragmentation_and_coordination_complexity",
+    "score": 4,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "Multiple authorities at state and central level",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "Multiple authorities at state and central level",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 5,
+      "finding": "Centrally regulated with minimum stakeholders involved",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 5,
+      "finding": "Centrally regulated with minimum stakeholders involved",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "Multiple authorities at state and central level",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "Centrally regulated with minimum stakeholders involved",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "share_of_re_in_total_c_and_i_consumption",
+    "score": 3,
+    "finding": "3-5%",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "availability_and_viability_of_dispatchable_re_technologies",
+    "score": 5,
+    "finding": "multiple commercially deployed solutions",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "re100_participation",
+    "score": 3,
+    "finding": "minimum 5 companies having 100% RE target between 2031 and 2040",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "sbti_participation",
+    "score": 3,
+    "finding": "minimum 5 companies with net-zero commitment between 2041 and 2050",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "availability_of_renewable_and_power_market_data_portals",
+    "score": 1,
+    "finding": "<3 data categories covered with limited data availability and infrequent updates",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "temporal_granularity_of_emission_data",
+    "score": 3,
+    "finding": "monthly data",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "geographical_granularity_of_emissions_data",
+    "score": 3,
+    "finding": "either national or regional data",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "geographical_matching",
+    "score": 2.67,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "broader grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 5,
+      "finding": "strong local/grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 1,
+      "finding": "weak/attribute-only",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 1,
+      "finding": "weak/attribute-only",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "broader grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 3,
+      "finding": "broader grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "temporal_matching",
+    "score": 4,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 5,
+      "finding": "hourly matching feasible",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "hourly matching feasible",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "hourly matching feasible",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "additionality",
+    "score": 3,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 5,
+      "finding": "strong new-build impact",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "depends on structure",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 1,
+      "finding": "weak/no additionality",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 3,
+      "finding": "depends on structure",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 1,
+      "finding": "weak/no additionality",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "strong new-build impact",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "indonesia",
+    "kpi_id": "measurability_and_verification",
+    "score": 3.33,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 5,
+      "finding": "granular auditable verification",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 1,
+      "finding": "weak",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "partial",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 3,
+      "finding": "partial",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "granular auditable verification",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 3,
+      "finding": "partial",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "availability_and_viability_of_procurement_routes",
+    "score": 3,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "several routes with limitations",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 5,
+      "finding": "broad suite of commercially viable routes",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 1,
+      "finding": "very limited options",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 1,
+      "finding": "very limited options",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 3,
+      "finding": "several routes with limitations",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "broad suite of commercially viable routes",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "regulatory_framework_maturity",
+    "score": 3.33,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 1,
+      "finding": "No dedicated regulatory framework",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 5,
+      "finding": "dedicated and comprehensive regulations are in place with established implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "dedicated and comprehensive regulations are in place with established implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 3,
+      "finding": "Regulatory provisions are in place but have gaps in coverage with limited implementation experience",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "approval_and_permitting_ease",
+    "score": 4,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "manageable complexity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 5,
+      "finding": "streamlined/ time-bound",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "manageable complexity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 3,
+      "finding": "manageable complexity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "streamlined/ time-bound",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 5,
+      "finding": "streamlined/ time-bound",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "regulatory_fragmentation_and_coordination_complexity",
+    "score": 3.33,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "Multiple authorities at state and central level",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 1,
+      "finding": "overlapping jurisdictions and significant coordination challenges",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "Multiple authorities at state and central level",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 5,
+      "finding": "Centrally regulated with minimum stakeholders involved",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "Centrally regulated with minimum stakeholders involved",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 3,
+      "finding": "Multiple authorities at state and central level",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "share_of_re_in_total_c_and_i_consumption",
+    "score": 3,
+    "finding": "3-5%",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "availability_and_viability_of_dispatchable_re_technologies",
+    "score": 1,
+    "finding": "limited availability",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "re100_participation",
+    "score": 5,
+    "finding": "minimum 5 companies having 100% RE target by 2030",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "sbti_participation",
+    "score": 3,
+    "finding": "minimum 5 companies with net-zero commitment between 2041 and 2050",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "availability_of_renewable_and_power_market_data_portals",
+    "score": 5,
+    "finding": "All data categories covered through publicly accessible portals with regular updates",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "temporal_granularity_of_emission_data",
+    "score": 5,
+    "finding": "Publicly available hourly data",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "geographical_granularity_of_emissions_data",
+    "score": 1,
+    "finding": "no reliable data",
+    "rationale": "Placeholder score for prototype review only — not a Crisil assessment.",
+    "routes": null,
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "geographical_matching",
+    "score": 4,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "broader grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "broader grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 5,
+      "finding": "strong local/grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 5,
+      "finding": "strong local/grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "strong local/grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 3,
+      "finding": "broader grid matching",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "temporal_matching",
+    "score": 3,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 1,
+      "finding": "annual-only",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 5,
+      "finding": "hourly matching feasible",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 3,
+      "finding": "monthly/limited granularity",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "hourly matching feasible",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 1,
+      "finding": "annual-only",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "additionality",
+    "score": 2.67,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "depends on structure",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 3,
+      "finding": "depends on structure",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 3,
+      "finding": "depends on structure",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 1,
+      "finding": "weak/no additionality",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "strong new-build impact",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 1,
+      "finding": "weak/no additionality",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   },
+   {
+    "country_id": "philippines",
+    "kpi_id": "measurability_and_verification",
+    "score": 2,
+    "finding": "",
+    "rationale": "",
+    "routes": [
+     {
+      "route_id": "rooftop_solar",
+      "name": "Rooftop solar",
+      "score": 3,
+      "finding": "partial",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "open_access",
+      "name": "Open access",
+      "score": 1,
+      "finding": "weak",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_power_trading",
+      "name": "Green power trading",
+      "score": 1,
+      "finding": "weak",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "recs",
+      "name": "RECs",
+      "score": 1,
+      "finding": "weak",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "vppa",
+      "name": "VPPA",
+      "score": 5,
+      "finding": "granular auditable verification",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     },
+     {
+      "route_id": "green_tariffs",
+      "name": "Green tariffs",
+      "score": 1,
+      "finding": "weak",
+      "rationale": "Placeholder score for prototype review only — not a Crisil assessment."
+     }
+    ],
+    "references": []
+   }
+  ]
+ }
+}
