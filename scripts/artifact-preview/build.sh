@@ -14,10 +14,10 @@
 # makes every path relative, keeps Next's JS (pages stay interactive) and maps in-site links.
 set -euo pipefail
 OUT="${1:?output folder}"
-ROOT="$(pwd)"; WORK="$(mktemp -d)/snap"
+ROOT="$(pwd)"; WORK="$(mktemp -d -p "$(dirname "$ROOT")")/snap"
 mkdir -p "$WORK"
 tar --exclude=./node_modules --exclude=./.next --exclude=./.git -cf - . | (cd "$WORK" && tar -xf -)
-ln -s "$ROOT/node_modules" "$WORK/node_modules"
+cp -al "$ROOT/node_modules" "$WORK/node_modules" 2>/dev/null || cp -R "$ROOT/node_modules" "$WORK/node_modules"
 mkdir -p "$WORK/.data" && rm -rf "$WORK/.data/admin" && cp -R deploy-data/country/admin "$WORK/.data/admin"
 ( cd "$(mktemp -d)" && npm pack @fontsource-variable/open-sans --silent >/dev/null && tar -xzf *.tgz \
   && mkdir -p "$WORK/app/fonts" && cp package/files/open-sans-latin-wght-normal.woff2 "$WORK/app/fonts/" )
