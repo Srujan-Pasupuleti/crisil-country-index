@@ -17,6 +17,7 @@ import { Bank, Caret, ChevronRight, Database, Leaf, FadersHorizontal, FileCheck,
 /* The page's sections, in order (Figma: Crisil, node 16:72019). The left-hand tabs and the
  * sections below are both built from this list, so they can't drift apart. */
 const SECTIONS = [
+  { id: "corporate-sourcing", label: "Corporate Sourcing" },
   { id: "about", label: "About the index" },
   { id: "scoring", label: "How scores are calculated" },
   { id: "bands", label: "Readiness bands" },
@@ -83,6 +84,14 @@ export default async function MethodologyPage() {
       <div className="method-layout pt-10">
         <SectionNav items={[...SECTIONS]} />
         <div className="min-w-0">
+        {/* What corporate sourcing is, before the index itself (user request 2026-12-14).
+         * PLACEHOLDER text: replace with the client's wording. */}
+        <Section id="corporate-sourcing">
+          <p className="max-w-[72ch] text-lead leading-[1.75] text-ink-2">
+            Corporate sourcing is how businesses buy renewable and carbon-free electricity for their operations, through routes such as power purchase agreements, green tariffs and certificates. Placeholder text: the final description of corporate sourcing will be added here.
+          </p>
+        </Section>
+
         <Section id="about">
           {/* One description only: the framework text when published, else the intro. The pillars
            * and their weights are shown once, in the donut + list below. */}

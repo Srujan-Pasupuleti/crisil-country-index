@@ -8,6 +8,18 @@ To catch edits nobody has logged yet: `scripts/changes.sh` lists files changed s
 log was last brought up to date (`scripts/changes.sh diff` for the full diff). After
 logging them, run `scripts/changes.sh mark`.
 
+## 2026-12-14 · Claude chat session
+
+- **Code moved to GitHub `Srujan-Pasupuleti/crisil-country-index`** (private), with both Vercel
+  projects (crisil-country-index, crisil-hero-compare) connected to it: every push to `main`
+  deploys both. Published datasets for the two sites in `deploy-data/<site>/admin`;
+  `scripts/vercel-prepare.mjs` (npm `prebuild`, Vercel only) copies the site's dataset to
+  `.data/admin` and stops the build on example logos, workbooks, PDFs or `.env` files.
+  `next.config.ts` ships `.data/admin` with the server functions.
+- **Methodology: new "Corporate Sourcing" section** above "About the index", first in the
+  section list. Placeholder text for now, to be replaced with the client's wording.
+  `app/(public)/methodology/page.tsx`, `loading.tsx`.
+
 ## 2026-12-11 · Claude chat session · uncommitted
 
 Client text changes:

@@ -2,7 +2,7 @@ import { Loading, Skel, SkelText } from "@/components/ui/Skeleton";
 
 /* While the methodology renders on demand (only in preview — normally it is static): the
  * page's layout of section tabs, headings and paragraphs, nothing more. */
-const TABS = ["About the index", "How scores are calculated", "Readiness bands", "Indicators & scoring anchors", "Data sources", "Assumptions & limitations", "Disclaimer"];
+const TABS = ["Corporate Sourcing", "About the index", "How scores are calculated", "Readiness bands", "Indicators & scoring anchors", "Data sources", "Assumptions & limitations", "Disclaimer"];
 
 export default function MethodologyLoading() {
   return (
