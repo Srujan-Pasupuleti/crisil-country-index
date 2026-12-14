@@ -10,6 +10,14 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-14 · Claude chat session
 
+- **Version 5 is the home page** (the client liked the hero comparison's Version 5, the GRA
+  look): `/` and `/v1` now render `Hero look="gra"`, so the GRA line texture, semibold hero
+  title with the lime rule, rounded lime buttons and the rest of the Version 5 home-page styling
+  apply. The comparison build (`HERO_COMPARE=1`) keeps its Original at `/`. Version 5 now keeps
+  today's colour decisions (charcoal/grey text, white on navy, exact readiness colours,
+  charcoal on lime). Its shapes (rounded buttons, fields, menus, score chips) apply on every
+  page, and section headings (`.gra-h`) are semibold. `app/(public)/page.tsx`,
+  `app/(public)/v1/page.tsx`, `app/globals.css`. On the `preview` branch.
 - **Code moved to GitHub `Srujan-Pasupuleti/crisil-country-index`** (private), with both Vercel
   projects (crisil-country-index, crisil-hero-compare) connected to it: every push to `main`
   deploys both. Published datasets for the two sites in `deploy-data/<site>/admin`;
