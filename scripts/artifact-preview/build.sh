@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Build the static preview of the site that is published as a Claude artifact
+# ("Corporate Sourcing Index (preview)", https://claude.ai/artifact/Extw6C3JvrR97Xh9RQ3NcA).
+# Run from the repo root, on the `preview` branch, after `npm install`:
+#   scripts/artifact-preview/build.sh /tmp/site
+# Then publish every file under /tmp/site (except the _buildManifest/_ssgManifest/
+# _clientMiddlewareManifest files: names starting with "_" are refused) to that artifact.
+#
+# It builds a throwaway copy, changed only so it can run inside an artifact:
+#  - Open Sans from a local file (the build can't reach Google Fonts in Claude's sandbox);
+#  - next/image unoptimized (no image server in an artifact);
+#  - the score drawer fetches data/country-<slug>.json beside the page.
+# export.py then flattens the pages to index.html, methodology.html, v1.html, country-<slug>.html,
+# makes every path relative, keeps Next's JS (pages stay interactive) and maps in-site links.
+set -euo pipefail
+OUT="${1:?output folder}"
+ROOT="$(pwd)"; WORK="$(mktemp -d)/snap"
+mkdir -p "$WORK"
+tar --exclude=./node_modules --exclude=./.next --exclude=./.git -cf - . | (cd "$WORK" && tar -xf -)
+ln -s "$ROOT/node_modules" "$WORK/node_modules"
+mkdir -p "$WORK/.data" && rm -rf "$WORK/.data/admin" && cp -R deploy-data/country/admin "$WORK/.data/admin"
+( cd "$(mktemp -d)" && npm pack @fontsource-variable/open-sans --silent >/dev/null && tar -xzf *.tgz \
+  && mkdir -p "$WORK/app/fonts" && cp package/files/open-sans-latin-wght-normal.woff2 "$WORK/app/fonts/" )
+python3 - "$WORK" <<'PY'
+import sys, os
+w = sys.argv[1]
+def sub(p, a, b):
+    p = os.path.join(w, p); s = open(p).read(); assert a in s, (p, a); open(p, "w").write(s.replace(a, b, 1))
+sub("app/layout.tsx", 'import { Open_Sans } from "next/font/google";', 'import localFont from "next/font/local";')
+sub("app/layout.tsx", 'const openSans = Open_Sans({ variable: "--font-open-sans", subsets: ["latin"], display: "swap" });',
+    'const openSans = localFont({ src: "./fonts/open-sans-latin-wght-normal.woff2", variable: "--font-open-sans", weight: "300 800", display: "swap" });')
+sub("next.config.ts", "  cacheComponents: true,\n", "  cacheComponents: true,\n  images: { unoptimized: true },\n")
+sub("components/public/explorer/ScoreDrawer.tsx", "fetch(`/data/country/${slug}`)", "fetch(`data/country-${slug}.json`)")
+PY
+( cd "$WORK" && npx next build >/dev/null )
+python3 "$ROOT/scripts/artifact-preview/export.py" "$WORK" "$OUT"
+find "$OUT" -name '_*' -delete
+echo "preview built in $OUT"
