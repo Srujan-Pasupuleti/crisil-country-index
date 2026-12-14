@@ -18,7 +18,8 @@ logging them, run `scripts/changes.sh mark`.
   `next.config.ts` ships `.data/admin` with the server functions.
 - **Methodology: new "Corporate Sourcing" section** above "About the index", first in the
   section list. Placeholder text for now, to be replaced with the client's wording. Text runs
-  the full width of the content column (no 72ch limit).
+  the full width of the content column (no 72ch limit), in the same body size as the
+  "About the index" text.
   `app/(public)/methodology/page.tsx`, `loading.tsx`.
 
 ## 2026-12-11 · Claude chat session · uncommitted
