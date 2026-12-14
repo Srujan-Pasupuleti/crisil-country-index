@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import { Geist_Mono, Jost } from "next/font/google";
 import "./globals.css";
 import { NAV_SCRIPT } from "@/components/admin/navState";
 
-const openSans = Open_Sans({ variable: "--font-open-sans", subsets: ["latin"], display: "swap" });
+// Design refresh 2026-12-14: Jost, the open stand-in for GRA's brand face Futura PT (GRA
+// guideline: Futura PT Demi/Medium headings, Book subheadings, Light body), and Geist Mono for
+// small data labels. Jost keeps the old variable name so every font-family rule follows it.
+const jost = Jost({ variable: "--font-open-sans", subsets: ["latin"], display: "swap" });
+const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
 
 const showSampleBanner = process.env.SHOW_SAMPLE_DATA_BANNER !== "false";
 
@@ -20,7 +24,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!==
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={openSans.variable} suppressHydrationWarning>
+    <html lang="en" className={`${jost.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* admin sidebar collapsed state (harmless on public pages: only sets an attribute) */}

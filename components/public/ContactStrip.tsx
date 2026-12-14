@@ -20,6 +20,7 @@ export function ContactStrip() {
   return (
     <section aria-labelledby="contact-h" className="wrap pb-[clamp(2rem,4vw,3rem)]">
       <div className="contact-box">
+      <p className="eyebrow mb-3"><span className="eyebrow-n">05</span>Get in touch</p>
       <h2 id="contact-h" className="gra-h text-heading-s font-bold leading-tight tracking-tight">Contact Us</h2>
       <ul className="contact-list mt-6 grid md:grid-cols-2">
         {CONTACTS.map((c) => (

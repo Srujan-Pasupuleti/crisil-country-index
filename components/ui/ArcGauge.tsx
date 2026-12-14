@@ -8,7 +8,7 @@ import type { ScoreBand } from "@/lib/types";
  *  level under it. The ticks light up one after another when the score changes (globals.css
  *  .arc-gauge; off under reduced motion). Hovering a tick names its level. The numeral and
  *  label are real text, so the score never depends on colour. */
-export function ArcGauge({ value, bands, min = 0, max = 100, ticks = 41, label, display }: {
+export function ArcGauge({ value, bands, min = 0, max = 100, ticks = 61, label, display }: {
   value: number | null; bands: ScoreBand[]; min?: number; max?: number; ticks?: number; label?: string;
   display?: ReactNode; // the numeral, e.g. a count-up; defaults to the score
 }) {
@@ -25,7 +25,7 @@ export function ArcGauge({ value, bands, min = 0, max = 100, ticks = 41, label, 
           const t = i / (ticks - 1), a = Math.PI * (1 - t), v = min + t * (max - min);
           const b = bandFor(v, bands);
           const lit = value != null && i <= on;
-          const inner = lit ? r1 - 6 : r1, outer = i % 5 === 0 ? r2 + 4 : r2;
+          const inner = lit ? r1 - 4 : r1 + 2, outer = i % 10 === 0 ? r2 + 5 : r2;
           return (
             <line key={i} x1={r2d(cx + inner * Math.cos(a))} y1={r2d(cy - inner * Math.sin(a))} x2={r2d(cx + outer * Math.cos(a))} y2={r2d(cy - outer * Math.sin(a))}
               className={lit ? "on" : ""} style={{ "--c": b.fill, "--i": i } as CSSProperties}>

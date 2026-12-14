@@ -11,6 +11,7 @@ export function PartnersSection() {
   return (
     <section aria-labelledby="partners-h" className="wrap pb-[clamp(2rem,4vw,3rem)]">
       <div className="partners-box">
+        <p className="eyebrow mb-3"><span className="eyebrow-n">04</span>Who is behind it</p>
         <h2 id="partners-h" className="gra-h text-heading-s font-bold leading-tight tracking-tight">Partners</h2>
         <p className="mt-6 text-body leading-relaxed text-ink-2">
           The {HERO_TOPIC} is a {OWNER.name} tracker. {PRODUCER.name} compiles the data and produces the index.

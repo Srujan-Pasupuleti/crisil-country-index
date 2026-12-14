@@ -1,4 +1,5 @@
 import { showSampleNotice, summarise } from "@/lib/data";
+import { HomeDock } from "@/components/public/HomeDock";
 import { getSiteSnapshot } from "@/lib/preview";
 import { heroCompare, type HeroVariant } from "@/lib/hero-compare";
 import { ExplorerProvider } from "@/components/public/explorer/ExplorerContext";
@@ -42,6 +43,7 @@ export async function HomePage({ hero = "original", explorer = "list" }: { hero?
       <ClosingSection home />
       <PartnersSection />
       <ContactStrip />
+      {!heroCompare() && <HomeDock />}
 
     </ExplorerProvider>
   );
