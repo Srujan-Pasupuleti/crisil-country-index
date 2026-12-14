@@ -16,7 +16,7 @@ export function ClosingSection({ home = false }: { home?: boolean }) {
   if (!home && (path === "/" || path === "/v1" || path.startsWith("/hero/"))) return null;
   return (
     // design refresh 2026-12-14: a full-width dark band (no inset card), content in the page column
-    <div className="closing-outer">
+    <div className="closing-outer" data-home={home ? "" : undefined}>
       <section aria-labelledby="method-h" className="closing">
         <div aria-hidden className="closing-grid" />
         <div aria-hidden className="closing-glow" />

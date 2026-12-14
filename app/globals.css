@@ -1648,3 +1648,8 @@ main { overflow-x: clip; }
 #rankings .rank-table tbody tr { transition: background-color .15s; }
 #rankings .rank-table tbody tr:hover { background-color: #f9f9f9; }
 :root[data-theme="dark"] #rankings .rank-table tbody tr:hover { background-color: rgb(255 255 255 / .04); }
+
+/* 2026-12-14: one closing band per page. The home page renders its own (before the partners);
+   the layout's copy hides whenever it is present, whatever the page's address (the artifact
+   preview serves the home page as index.html, where the path check does not match). */
+body:has(.closing-outer[data-home]) .closing-outer:not([data-home]) { display: none; }

@@ -19,6 +19,8 @@ logging them, run `scripts/changes.sh mark`.
   Methodology the update dates in the top line (kept in About) and the scale note under the
   indicator anchors (How scores are calculated says it). Previous-ranking fields, columns and
   notes now appear only once an earlier assessment period exists (they all said "Not ranked").
+  The layout's closing band now hides by CSS whenever the home page's own one is there (it showed
+  twice in the artifact preview).
 - **Explorer and rankings as elevated cards, with load animations** (user feedback after the
   design refresh: "more modern and interactive", grey background, subtle elevated cards like the
   reference dashboards). The explorer is a bento grid on a grey band: the country list, a navy
