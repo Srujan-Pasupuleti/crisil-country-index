@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: stays light** (branch `ideation-2`; user saw the home page turn dark after going
+  back from a country page). The pre-paint script in `app/layout.tsx` now also watches
+  `data-theme` and puts it back to light if anything sets it to dark later (a saved preference,
+  the host page). Ideation 2 has no dark design.
 - **Ideation 2, hero copy and style** (branch `ideation-2`; user: shorter text, same meaning,
   closer to their reference). Headline now "Benchmark country readiness with the Corporate
   Sourcing Index" (two-tone: key words navy, connecting words grey, index name blue, weight 600);
