@@ -16,7 +16,10 @@ export const metadata: Metadata = {
 
 // Runs before first paint so the saved theme never flashes. Falls back to the
 // visitor's system setting. Storage can throw (private mode) — default to light.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()`;
+// Ideation 2 (branch ideation-2): light only, so the theme is always light. When motion is
+// allowed, html.i2-motion lets the hero's intro start hidden (globals.css "Ideation 2"); if the
+// hero's script never runs, the class is dropped again after 4 s so nothing stays hidden.
+const themeScript = `(function(){var d=document.documentElement;d.dataset.theme='light';try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('i2-motion');setTimeout(function(){if(!window.__i2hero)d.classList.remove('i2-motion')},4000)}}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -10,6 +10,16 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-14 · Claude chat session
 
+- **Ideation 2** (branch `ideation-2`, not on `preview`/`main`; user: "same UX and information, a
+  more modern, interactive UI with GSAP and three.js, like bequant.com in light theme with our
+  palette"). New dependencies `gsap`, `three` (+ `@types/three`), asked for by the user. New
+  `components/i2/`: `HeroI2` (same hero content, light Bequant-style layout, words rise in),
+  `DotGlobe` (three.js dotted-land globe from the site's world geometry; assessed countries in
+  GRA blue with lime rings and energy arcs; drag, pointer tilt, scroll recede; no names or
+  scores), `Streaks` (three.js light streaks on the closing band), `I2Motion` (GSAP
+  ScrollTrigger reveals, magnetic CTAs, scroll-progress line). Light only (theme switch hidden).
+  CSS block "Ideation 2" in globals.css: numbered section headings, mono labels, square
+  hairline cards with corner ticks. Reduced motion: all still, nothing hidden.
 - **Repetition removed** (user: "remove whatever is unnecessary and repeating"), on `preview`:
   hero "Data as of" figure (the line above gives the dates); explorer eyebrow and the list's
   "Country rankings" label (the heading says it); "Current rank" in the country card (the label

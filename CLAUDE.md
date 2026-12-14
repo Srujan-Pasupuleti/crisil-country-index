@@ -19,6 +19,14 @@ load-bearing subset that must never be silently violated.
 - `scripts/deploy-preview.sh` is no longer needed; Vercel builds from GitHub
   (`deploy-data/`, `scripts/vercel-prepare.mjs`).
 
+## Ideation 2 (branch `ideation-2`, from 2026-12-14)
+
+- A separate design exploration: same content and flows, a light Bequant-style UI with GSAP and
+  three.js (`components/i2/`, CSS "Ideation 2" in globals.css). Work on it stays on `ideation-2`;
+  never merge it into `preview` or `main` unless the user picks it.
+- Its own Claude artifact: "Corporate Sourcing Index (Ideation 2)" (slug in docs/CHANGELOG.md
+  once published); build with `scripts/artifact-preview/build.sh <out>` on this branch.
+
 ## Change log (from 2026-11-26, at the user's request)
 
 - **Every change goes in `docs/CHANGELOG.md`**, newest first: date, where it was made

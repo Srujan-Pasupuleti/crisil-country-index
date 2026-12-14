@@ -13,6 +13,7 @@ import { HomeOnlyLinks } from "@/components/public/hero/compare/HomeOnlyLinks";
 import { ClosingSection } from "@/components/public/ClosingSection";
 import { ContactStrip } from "@/components/public/ContactStrip";
 import { PartnersSection } from "@/components/public/PartnersSection";
+import { HeroI2 } from "@/components/i2/HeroI2";
 
 /** The home page: a hero, then the explorer, rankings and distribution. `hero` picks the
  *  hero; only "original" is used on the real site — the others exist for the hero
@@ -27,7 +28,9 @@ export async function HomePage({ hero = "original", explorer = "list" }: { hero?
   return (
     <ExplorerProvider summary={summary}>
       {heroCompare() && <><HeroSwitcher current={hero} /><HomeOnlyLinks /></>}
-      {hero === "original" || hero === "gra" ? <Hero summary={summary} sample={sample} look={hero === "gra" ? "gra" : undefined} globe={explorer === "map"} />
+      {/* Ideation 2: its own hero in place of the live one (same content) */}
+      {hero === "gra" ? <HeroI2 summary={summary} sample={sample} />
+        : hero === "original" ? <Hero summary={summary} sample={sample} globe={explorer === "map"} />
         : hero === "measure" ? <HeroMeasure summary={summary} sample={sample} />
         : <HeroEdition summary={summary} sample={sample} dark={hero === "edition-dark"} />}
 

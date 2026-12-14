@@ -1653,3 +1653,166 @@ main { overflow-x: clip; }
    the layout's copy hides whenever it is present, whatever the page's address (the artifact
    preview serves the home page as index.html, where the path check does not match). */
 body:has(.closing-outer[data-home]) .closing-outer:not([data-home]) { display: none; }
+
+/* ══ Ideation 2 (branch ideation-2, 2026-12-14) ════════════════════════════════════════════
+ * Same content and flows as the preview; a light, Bequant-inspired UI in the GRA palette:
+ * very large light-weight headlines with tight tracking, small monospace uppercase labels,
+ * numbered sections ("01 /"), thin-bordered square cards with corner ticks, a three.js dotted
+ * globe in the hero (components/i2/DotGlobe.tsx) and light streaks on the closing band
+ * (Streaks.tsx), and GSAP motion (HeroI2Motion.tsx, I2Motion.tsx). Scoped to .i2 (the public
+ * layout). Reduced motion: everything still, nothing hidden. */
+.i2 {
+  --i2-ink: #030749; --i2-ink-2: #353535; --i2-muted: #54595f; --i2-blue: #0069b3; --i2-sky: #00bcf3; --i2-lime: #95c11f;
+  --i2-bg: #f9f9f9; --i2-line: rgb(3 7 73 / .12); --i2-line-strong: rgb(3 7 73 / .28);
+  --i2-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --ink: #030749;
+  background: var(--i2-bg);
+}
+.i2-mono { font-family: var(--i2-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.6; }
+
+/* scroll progress */
+.i2-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--i2-blue), var(--i2-sky) 70%, var(--i2-lime)); pointer-events: none; }
+
+/* page arrival: one opacity fade for what is on screen at load (GSAP takes the rest) */
+@keyframes i2-in { from { opacity: 0; } }
+html.i2-motion .i2 main { animation: i2-in .8s ease-out; }
+
+/* ── hero ── */
+.i2-hero { position: relative; isolation: isolate; overflow: clip; min-height: 100svh; display: flex; flex-direction: column; background: var(--i2-bg); }
+.i2-hero-grid { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: linear-gradient(var(--i2-line) 1px, transparent 1px), linear-gradient(90deg, var(--i2-line) 1px, transparent 1px);
+  background-size: 96px 96px; opacity: .45;
+  -webkit-mask-image: radial-gradient(80% 70% at 30% 40%, #000 20%, transparent 75%); mask-image: radial-gradient(80% 70% at 30% 40%, #000 20%, transparent 75%); }
+.i2-hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 1px; background: var(--i2-line); }
+.i2-globe { position: absolute; z-index: -1; touch-action: pan-y; }
+.i2-globe canvas { display: block; cursor: grab; }
+.i2-globe[data-drag] canvas { cursor: grabbing; }
+/* phones and tablets: the upper half of the globe rises under the figures; lg: a large globe on the right */
+.i2-hero-globe { width: min(124vw, 760px); aspect-ratio: 1; left: 50%; bottom: max(-52vw, -320px); transform: translateX(-50%); }
+@media (min-width: 1024px) { .i2-hero-globe { width: min(60vw, 980px); left: auto; right: max(-12vw, -180px); top: 47%; bottom: auto; transform: translateY(-50%); } }
+.i2-hero-inner { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(28px, 5vh, 56px);
+  padding-top: clamp(24px, 5vh, 56px); padding-bottom: calc(min(72vw, 440px) + 24px); }
+@media (min-width: 1024px) { .i2-hero-inner { padding-bottom: clamp(72px, 10vh, 104px); } }
+.i2-hero-copy { max-width: 960px; }
+@media (min-width: 1024px) { .i2-hero-copy { max-width: min(56vw, 900px); } }
+.i2-hero-foot { display: grid; gap: clamp(28px, 5vh, 44px); align-items: end; }
+@media (min-width: 1024px) { .i2-hero-foot { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 48px; } .i2-hero-stats { justify-self: end; width: min(100%, 440px); } }
+.i2 .i2-logos { justify-content: flex-start; }
+.i2-hero-title { margin-top: clamp(20px, 4vh, 40px); font-size: clamp(2.3rem, 4.7vw, 4.5rem); font-weight: 300; line-height: 1.02; letter-spacing: -0.045em; color: var(--i2-ink); text-wrap: balance; }
+.i2-hero-topic { font-weight: 500; color: var(--i2-blue); }
+.i2-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.i2-wi { display: inline-block; will-change: transform; }
+.i2-hero-lead { max-width: 560px; font-size: 1.0625rem; line-height: 1.7; color: var(--i2-muted); }
+.i2-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 4vh, 36px); }
+.i2-hero-updated { margin-top: 22px; color: var(--i2-muted); display: flex; align-items: baseline; gap: 10px; max-width: 640px; }
+.i2-live { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #18ad2b; translate: 0 -1px; }
+.i2-live::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #18ad2b; animation: i2-ping 2.2s ease-out infinite; }
+@keyframes i2-ping { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+.i2-hero-sample { margin-top: 6px; font-size: var(--fs-caption); color: var(--i2-muted); }
+.i2-hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; gap: 12px; }
+/* figures as small glass cards, so they read over the globe */
+.i2-stat { display: flex; flex-direction: column-reverse; padding: 14px 16px 16px; border: 1px solid var(--i2-line); border-top-color: var(--i2-line-strong); border-radius: 4px;
+  background: rgb(255 255 255 / .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.i2-stat-label { margin-top: 6px; color: var(--i2-muted); }
+.i2-stat-link { display: inline-flex; align-items: flex-start; gap: 10px; color: var(--i2-ink); border-radius: 4px; }
+.i2-stat-index { color: var(--i2-blue); margin-top: .9em; }
+.i2-stat-value { font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 300; line-height: .95; letter-spacing: -0.05em; }
+.i2-stat-link:hover .i2-stat-value { color: var(--i2-blue); }
+.i2-scroll { position: absolute; left: max(var(--gutter, 20px), calc((100vw - var(--wrap-max, 1280px)) / 2 + var(--gutter, 20px))); bottom: 24px;
+  display: inline-flex; align-items: center; gap: 12px; color: var(--i2-muted); }
+.i2-scroll-line { position: relative; width: 56px; height: 1px; background: var(--i2-line-strong); overflow: hidden; }
+.i2-scroll-line::after { content: ""; position: absolute; inset: 0; background: var(--i2-blue); transform-origin: 0 50%; animation: i2-line 2.4s cubic-bezier(.7, 0, .3, 1) infinite; }
+@keyframes i2-line { 0% { transform: scaleX(0); transform-origin: 0 50%; } 50% { transform: scaleX(1); transform-origin: 0 50%; } 50.1% { transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
+.i2-scroll:hover { color: var(--i2-ink); }
+/* the intro starts hidden only while html.i2-motion is set (see app/layout.tsx) */
+html.i2-motion:not(.i2-hero-done) .i2-hero [data-i2-intro] { visibility: hidden; }
+html.i2-motion:not(.i2-hero-done) .i2-hero [data-i2-word] { transform: translateY(110%); }
+
+/* ── buttons: square-ish, mono labels; navy primary, outlined secondary ── */
+.i2 .hero-btn { height: 52px; min-width: 0; border-radius: 4px; gap: 18px; font-family: var(--i2-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.i2 .hero-btn-primary { padding: 0 6px 0 22px; background: var(--i2-ink); color: #fff; }
+.i2 .hero-btn-primary .box { width: 40px; height: 40px; border-radius: 3px; background: var(--i2-lime); color: var(--i2-ink); }
+.i2 .hero-btn-primary:hover { background: var(--i2-blue); }
+.i2 .hero-btn-primary:hover .box { background: #a6d12f; }
+.i2 .hero-btn-ghost { padding: 0 22px; color: var(--i2-ink); border: 1px solid var(--i2-line-strong); background: rgb(255 255 255 / .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.i2 .hero-btn-ghost:hover { border-color: var(--i2-ink); background: var(--i2-ink); color: #fff; }
+@media (max-width: 639px) { .i2 .hero-ctas .hero-btn { flex: 1 1 100%; max-width: none; height: 52px; } .i2 .hero-ctas .hero-btn-primary { justify-content: space-between; padding: 0 6px 0 20px; } .i2 .hero-ctas .hero-btn-primary .box { width: 40px; height: 40px; display: grid; background: var(--i2-lime); } }
+@media (max-width: 1023px) { .i2-scroll { display: none; } }
+
+/* ── section headings: numbered, light, very large ── */
+.i2 main { counter-reset: i2sec; }
+.i2 main h2.gra-h { font-size: clamp(2.1rem, 3.9vw, 3.6rem); font-weight: 300 !important; line-height: 1.04; letter-spacing: -0.04em !important; } /* !important: the GRA look sets these by id */
+.i2 main h2.gra-h::before { counter-increment: i2sec; content: counter(i2sec, decimal-leading-zero) " /"; content: counter(i2sec, decimal-leading-zero) " /" / "";
+  display: block; margin-bottom: 18px; font-family: var(--i2-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--i2-blue); }
+.i2 :is(.gra-h, .gra-rule, #explore-h, #rankings-h, #dist-h, #method-h, #contact-h)::after { content: none !important; } /* the number label replaces the lime rule */
+.i2 main h1.gra-h { font-size: clamp(2.6rem, 5.4vw, 4.8rem); font-weight: 300; letter-spacing: -0.045em; line-height: 1; color: var(--i2-ink); }
+.i2 .eyebrow, .i2 .cl-label, .i2 .cl-meta, .i2 .partner-role, .i2 .rank-table thead th, .i2 .rank-table thead .th-label {
+  font-family: var(--i2-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.i2 .cl-lead, .i2 #rankings .wrap > p { color: var(--i2-muted); }
+
+/* ── bands become one calm ground with hairlines between sections ── */
+.i2 #map::before, .i2 #rankings::before { background: var(--i2-bg); }
+.i2 #map { border-bottom: 1px solid var(--i2-line); }
+html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
+
+/* ── cards: white, square, hairline border, corner ticks; lift on hover ── */
+.i2 .cl-card, .i2 #rankings .rank-scroll {
+  border-radius: 4px; border: 1px solid var(--i2-line); box-shadow: none;
+  --tick: var(--i2-ink);
+  background:
+    linear-gradient(var(--tick), var(--tick)) top left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) top right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top right / 1px 10px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) bottom left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom left / 1px 10px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) bottom right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom right / 1px 10px no-repeat,
+    #ffffff;
+}
+.i2 .cl-card { transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s, box-shadow .35s; }
+.i2 .cl-card:hover { transform: translateY(-4px); border-color: var(--i2-line-strong); box-shadow: 0 24px 48px -32px rgb(3 7 73 / .35); }
+/* GSAP owns the explorer's entrance here, not the CSS keyframes */
+.i2 .cl[data-view="armed"] .cl-card, .i2 .cl[data-view="in"] .cl-card { opacity: 1; animation: none; }
+.i2 .cl[data-view="armed"] .cl-card { transform: none; }
+.i2 .cl-list .cl-opt { border-radius: 3px; }
+.i2 .cl-list .cl-opt[aria-pressed="true"] { background: #f2f2f2; box-shadow: inset 2px 0 0 var(--i2-blue); }
+.i2 .cl-list .cl-rank { font-family: var(--i2-mono); font-size: 12px; font-weight: 500; }
+.i2 .cl-tile-name { font-weight: 600; color: var(--i2-ink); }
+.i2 .cl-tile-score { font-size: 52px; font-weight: 300; letter-spacing: -0.05em; color: var(--i2-ink); }
+.i2 .cl-tile-score span { font-family: var(--i2-mono); font-size: 11px; font-weight: 500; }
+.i2 .cl-bar-level { border-radius: 3px; font-family: var(--i2-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+/* the navy feature card keeps its colour; square, with a moving sheen */
+.i2 .cl-feature { --tick: rgb(255 255 255 / .55); border-color: transparent;
+  background:
+    linear-gradient(var(--tick), var(--tick)) top left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) bottom right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom right / 1px 10px no-repeat,
+    radial-gradient(60% 120% at 90% 0%, rgb(0 188 243 / .3), transparent 60%), radial-gradient(50% 90% at 0% 100%, rgb(149 193 31 / .18), transparent 60%), #030749; }
+.i2 .cl-feature::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .07) 50%, transparent 65%) 0 0 / 250% 100%; animation: i2-sheen 7s ease-in-out infinite; }
+@keyframes i2-sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.i2 .cl-feature .cl-name { font-size: clamp(2.25rem, 3.6vw, 3.25rem); font-weight: 300; letter-spacing: -0.04em; }
+.i2 .cl-cta { border-radius: 4px; height: 44px; font-family: var(--i2-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ── rankings ── */
+.i2 #rankings .rank-scroll { padding: 8px 20px 12px; }
+.i2 #rankings .rank-table tbody tr:hover { background-color: #f2f2f2; }
+.i2 .rank-legend { font-family: var(--i2-mono); font-size: 11px; letter-spacing: .04em; }
+
+/* ── closing band: navy with three.js streaks, a huge light headline ── */
+.i2 .closing { position: relative; overflow: hidden; }
+.i2 .closing .closing-grid { opacity: .5; }
+.i2-streaks { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.i2-streaks canvas { display: block; }
+.i2 .closing .wrap { z-index: 1; }
+.i2 .closing h2 { font-size: clamp(2.4rem, 5.6vw, 5.2rem); font-weight: 300; letter-spacing: -0.045em; line-height: 1; }
+.i2 .closing .hero-btn-primary { background: #ffffff; color: var(--i2-ink); }
+.i2 .closing .hero-btn-primary:hover { background: var(--i2-lime); }
+
+/* ── partners and contact: open sections on a hairline, headings in line with the rest ── */
+.i2 .partners-box, .i2 .contact-box { border-top-color: var(--i2-line); }
+.i2 .section-pad:has(#rankings) { padding-bottom: clamp(3rem, 7vh, 5rem); }
+.i2 .partner-tile { border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .i2-live::after, .i2-scroll-line::after, .i2 .cl-feature::after { animation: none; }
+  .i2 .cl-card, .i2 .cl-card:hover { transition: none; transform: none; }
+}
+.i2 .page-head { background: var(--i2-bg); } /* the sticky title bar sits on the page's own ground */

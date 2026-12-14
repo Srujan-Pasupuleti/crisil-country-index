@@ -1,0 +1,58 @@
+"use client";
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { gsap } from "gsap";
+import { enterExplorer } from "@/components/public/hero/enter-explorer";
+
+/** The hero's GSAP intro: the headline's words rise out of their lines, then the logo, the
+ *  context, the buttons and the figures follow, and the figures count up. Before it runs, the
+ *  intro elements are hidden by CSS only when `html.i2-motion` is set (by the pre-paint script,
+ *  and only without reduced motion); the script drops that class again if this never mounts,
+ *  so nothing can stay hidden. */
+export function HeroI2Motion() {
+  useEffect(() => {
+    (window as unknown as { __i2hero?: boolean }).__i2hero = true;
+    const root = document.documentElement;
+    if (!root.classList.contains("i2-motion")) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: () => root.classList.add("i2-hero-done") });
+      tl.fromTo("[data-i2-word]", { yPercent: 110, y: 0, rotate: 4 }, { yPercent: 0, y: 0, rotate: 0, duration: 1.3, stagger: 0.045 }, 0.1)
+        .fromTo("[data-i2-intro]", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09 }, 0.55);
+    });
+    return () => ctx.revert();
+  }, []);
+  return null;
+}
+
+/** One hero figure: a large light numeral (two digits, Bequant-style) over a mono label,
+ *  linking to where it is explained. Fine pointers get a magnetic hover. */
+export function HeroI2Stat({ value, label, index, href, aria }: { value: number; label: string; index: string; href: string; aria: string }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const num = useRef<HTMLSpanElement>(null);
+  // counts up as the figures come in; in this component's own effect, so it never touches
+  // markup that has not hydrated yet
+  useEffect(() => {
+    const el = num.current;
+    if (!el || !document.documentElement.classList.contains("i2-motion")) return;
+    const o = { v: 0 }, show = () => { el.textContent = String(Math.round(o.v)).padStart(2, "0"); };
+    show();
+    const tw = gsap.to(o, { v: value, duration: 1.4, delay: 0.9, ease: "power3.out", onUpdate: show });
+    return () => { tw.kill(); el.textContent = String(value).padStart(2, "0"); };
+  }, [value]);
+  const inner = (
+    <>
+      <span className="i2-stat-index i2-mono" aria-hidden>{index}</span>
+      <span ref={num} className="i2-stat-value num">{String(value).padStart(2, "0")}</span>
+    </>
+  );
+  return (
+    <div className="i2-stat">
+      <dt className="i2-mono i2-stat-label">{label}</dt>
+      <dd>
+        {href.startsWith("#")
+          ? <a ref={ref} href={href} aria-label={aria} className="i2-stat-link" onClick={(e) => { e.preventDefault(); enterExplorer(); }}>{inner}</a>
+          : <Link href={href} aria-label={aria} className="i2-stat-link">{inner}</Link>}
+      </dd>
+    </div>
+  );
+}

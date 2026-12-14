@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "@/components/ui/icons";
+import { Streaks } from "@/components/i2/Streaks";
 
 /** The closing card on every public page: the methodology introduction on a dark,
  *  inset surface (no site footer: the embedding host provides its own). Not shown on
@@ -20,6 +21,8 @@ export function ClosingSection({ home = false }: { home?: boolean }) {
       <section aria-labelledby="method-h" className="closing">
         <div aria-hidden className="closing-grid" />
         <div aria-hidden className="closing-glow" />
+        {/* Ideation 2: three.js light streaks across the band */}
+        <Streaks />
         <div className="wrap relative flex flex-col gap-6 py-[clamp(3rem,7vw,5.5rem)] md:flex-row md:items-center md:justify-between md:gap-10">
           <div className="min-w-0 max-w-[620px]">
             <h2 id="method-h" className="gra-rule text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-white">How the scores are built</h2>
