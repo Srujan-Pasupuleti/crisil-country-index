@@ -1399,3 +1399,28 @@ body:has(.preview-bar) { --preview-h: 64px; }
 .hist-col { white-space: nowrap; width: 1%; padding-left: 12px; padding-right: 12px; }
 .rank-table th.hist-col { white-space: normal; }
 .rank-table th.hist-col .th-label { min-width: 6.25rem; } /* two lines, like the long pillar labels */
+
+/* ── GRA text colours (user request 2026-12-14: "follow these colors for all texts"), as
+ * read from globalrenewablesalliance.org: body text charcoal #353535, secondary text grey
+ * #54595f, headings and links GRA blue #0069b3, white on dark blocks. One body colour, as on
+ * GRA's site: hierarchy comes from size and weight. On dark surfaces (hero, closing card,
+ * country header, dark theme) text is white, secondary text white at reduced opacity, and
+ * links/headings GRA cyan #00bcf3 (GRA blue is too dark to read on navy).
+ * GRA's small meta grey #7a7a7a is not used: 4.3:1 on white fails WCAG AA for small text.
+ * Contrast: #353535 12.6:1, #54595f 7.0:1, #0069b3 5.9:1 on white; on #05072b navy: white
+ * 19:1, white/0.7 9:1, #00bcf3 9:1. Band chips: #353535 on the light greens ≥5:1. */
+:root:not([data-theme="dark"]) { --ink: #353535; --ink-2: #353535; --muted: #54595f; --brand-ink: #54595f; }
+:root[data-theme="dark"] { --ink: #ffffff; --ink-2: #ffffff; --muted: rgb(255 255 255 / .7); --brand-ink: rgb(255 255 255 / .7);
+  --link: #00bcf3; --gra-heading: #00bcf3; }
+.hero { --h-ink: #ffffff; --h-muted: rgb(255 255 255 / .8); }
+.closing { --ink: #ffffff; --ink-2: rgb(255 255 255 / .85); --muted: rgb(255 255 255 / .7); --link: #00bcf3; }
+.country-hero, .country-sticky { color: #ffffff; }
+.score-block-chip { color: #ffffff; }
+.logo-dummy { color: #54595f; }
+.score-block { color: rgb(255 255 255 / .7); }
+.hero-scroll { color: rgb(255 255 255 / .9); }
+/* lime buttons: charcoal text. GRA's site puts white on lime, but that is 2.2:1 (fails AA);
+ * charcoal on lime is 5.6:1 */
+:root { --btn-ink: #353535; }
+.hero .hero-btn-primary, .closing .hero-btn-primary, .hero[data-look="gra"] .hero-btn-primary { color: #353535; }
+.hero .hero-btn-ghost:hover { color: #353535; }

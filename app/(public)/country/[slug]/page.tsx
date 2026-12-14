@@ -149,17 +149,17 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
         <div className="wrap relative grid gap-8 py-8 lg:py-10">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="text-small">
-              <ol className="flex flex-wrap items-center gap-2 text-[rgb(214_220_238/0.6)]">
+              <ol className="flex flex-wrap items-center gap-2 text-[rgb(255_255_255/0.6)]">
                 <li><Link href="/#map" className="tap transition-colors hover:text-white">Country scorecards</Link></li>
                 <li aria-hidden>/</li>
-                <li aria-current="page" className="text-[rgb(214_220_238/0.9)]">{country.name}</li>
+                <li aria-current="page" className="text-[rgb(255_255_255/0.9)]">{country.name}</li>
               </ol>
             </nav>
             <div className="mt-5 flex items-center gap-3.5">
               {flag && <span aria-hidden className="country-flag">{flag}</span>}
               <h1 id="country-title" className="text-title font-semibold leading-[1.05] tracking-[-0.03em] text-white">{country.name}</h1>
             </div>
-            <p className="mt-2 text-small text-[rgb(214_220_238/0.6)] num">
+            <p className="mt-2 text-small text-[rgb(255_255_255/0.6)] num">
               <abbr title="ISO 3166-1 alpha-3 code" className="no-underline">{country.iso_code}</abbr>{country.region && <><span aria-hidden> · </span>{country.region}</>}<span aria-hidden> · </span>Reporting period {periodShort}
               {sample && <><span aria-hidden> · </span>Sample data — not a Crisil assessment</>}
             </p>
@@ -174,7 +174,7 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
                     <span className="flex items-end justify-between gap-4">
                       <span className="flex items-baseline gap-0.5 whitespace-nowrap font-semibold num">
                         <span className="text-title leading-[1.1] tracking-[-0.025em] text-white">{fmtScore(country.composite_score!)}</span>
-                        <span className="text-heading-s tracking-[-0.015em] text-[#9aa5c3]">/{meta.score_max}</span>
+                        <span className="text-heading-s tracking-[-0.015em] text-[rgb(255_255_255/0.7)]">/{meta.score_max}</span>
                       </span>
                       <span className="score-block-chip" style={{ "--chip": compositeBand.fill } as React.CSSProperties}>{compositeBand.label}</span>
                     </span>
@@ -185,18 +185,18 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
                 </div>
                 <div className="score-block-stat">
                   <dt>Global rank:</dt>
-                  <dd><Link href="/#rankings" className="tap transition-colors hover:text-[#8cc63f]"><span className="font-semibold text-[#f1f4f2]">#{me.rank}</span> of {composites.length}</Link></dd>
+                  <dd><Link href="/#rankings" className="tap transition-colors hover:text-[#8cc63f]"><span className="font-semibold text-white">#{me.rank}</span> of {composites.length}</Link></dd>
                 </div>
                 {compositeMedian != null && (
                   <div className="score-block-stat">
                     <dt>Index median:</dt>
-                    <dd className="font-semibold text-[#f1f4f2]">{fmtScore(compositeMedian)}</dd>
+                    <dd className="font-semibold text-white">{fmtScore(compositeMedian)}</dd>
                   </div>
                 )}
               </dl>
-            ) : <p className="mt-6 text-ui text-[rgb(214_220_238/0.75)]">No overall score is published for {country.name}.</p>}
+            ) : <p className="mt-6 text-ui text-[rgb(255_255_255/0.75)]">No overall score is published for {country.name}.</p>}
 
-            {takeaway && <p className="mt-5 max-w-[64ch] text-body leading-relaxed text-[rgb(214_220_238/0.8)]">{takeaway}</p>}
+            {takeaway && <p className="mt-5 max-w-[64ch] text-body leading-relaxed text-[rgb(255_255_255/0.8)]">{takeaway}</p>}
 
           </div>
 

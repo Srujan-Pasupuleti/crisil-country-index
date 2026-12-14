@@ -16,6 +16,14 @@ logging them, run `scripts/changes.sh mark`.
   `scripts/vercel-prepare.mjs` (npm `prebuild`, Vercel only) copies the site's dataset to
   `.data/admin` and stops the build on example logos, workbooks, PDFs or `.env` files.
   `next.config.ts` ships `.data/admin` with the server functions.
+- **Text colours follow GRA's website** (user request; read from globalrenewablesalliance.org):
+  body text charcoal #353535, secondary text grey #54595f (also the eyebrow labels, which were
+  dark lime), headings and links GRA blue #0069b3. On dark surfaces (hero, closing card,
+  country header) and in the dark theme: white, white at reduced opacity for secondary text,
+  links and headings GRA cyan #00bcf3. Lime buttons and dark band chips: charcoal text
+  (GRA's white on lime fails AA). GRA's #7a7a7a meta grey not used (fails AA for small text).
+  `app/globals.css` (block "GRA text colours", end of file), `lib/bands.ts`,
+  `app/(public)/country/[slug]/page.tsx`, `components/public/country/CountryStickyBar.tsx`.
 - **Methodology: new "Corporate Sourcing" section** above "About the index", first in the
   section list. Placeholder text for now, to be replaced with the client's wording. Text runs
   the full width of the content column (no 72ch limit), in the same body size as the

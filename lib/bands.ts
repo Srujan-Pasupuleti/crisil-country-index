@@ -22,9 +22,9 @@ import type { ScoreBand } from "./types";
 // the site shows steps 1, 3, 5: Low #d3e9a0 (ink 12.3:1), Moderate #7dbb3c (ink 7.0:1),
 // High #1f7a2e (white 5.4:1).
 const RAMP = [
-  { fill: "var(--band-1, #d3e9a0)", ink: "#1F211C" },
-  { fill: "var(--band-2, #a8d36e)", ink: "#1F211C" },
-  { fill: "var(--band-3, #7dbb3c)", ink: "#1F211C" },
+  { fill: "var(--band-1, #d3e9a0)", ink: "#353535" },
+  { fill: "var(--band-2, #a8d36e)", ink: "#353535" },
+  { fill: "var(--band-3, #7dbb3c)", ink: "#353535" },
   { fill: "var(--band-4, #287f30)", ink: "#FFFFFF" },
   { fill: "var(--band-5, #1f7a2e)", ink: "#FFFFFF" },
 ] as const;
