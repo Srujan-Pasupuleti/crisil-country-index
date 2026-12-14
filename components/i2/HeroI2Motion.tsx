@@ -24,34 +24,35 @@ export function HeroI2Motion() {
   return null;
 }
 
-/** One hero figure: a large light numeral (two digits, Bequant-style) over a mono label,
- *  linking to where it is explained. Fine pointers get a magnetic hover. */
-export function HeroI2Stat({ value, label, index, href, aria }: { value: number; label: string; index: string; href: string; aria: string }) {
-  const ref = useRef<HTMLAnchorElement>(null);
+/** One hero figure as a small floating pill: a coloured dot, the number (counting up) and a
+ *  mono label, linking to where it is explained. Each pill bobs gently (CSS `translate`, so it
+ *  never fights GSAP's transforms). */
+export function HeroI2Stat({ value, label, tone, href, aria }: { value: number; label: string; tone: "lime" | "sky"; href: string; aria: string }) {
+  const wrap = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
   // counts up as the figures come in; in this component's own effect, so it never touches
   // markup that has not hydrated yet
   useEffect(() => {
-    const el = num.current;
-    if (!el || !document.documentElement.classList.contains("i2-motion")) return;
+    const el = num.current, w = wrap.current;
+    if (!el || !w || !document.documentElement.classList.contains("i2-motion")) return;
     const o = { v: 0 }, show = () => { el.textContent = String(Math.round(o.v)).padStart(2, "0"); };
     show();
-    const tw = gsap.to(o, { v: value, duration: 1.4, delay: 0.9, ease: "power3.out", onUpdate: show });
+    const tw = gsap.to(o, { v: value, duration: 1.4, delay: 1.2, ease: "power3.out", onUpdate: show });
     return () => { tw.kill(); el.textContent = String(value).padStart(2, "0"); };
-  }, [value]);
+  }, [value, tone]);
   const inner = (
     <>
-      <span className="i2-stat-index i2-mono" aria-hidden>{index}</span>
-      <span ref={num} className="i2-stat-value num">{String(value).padStart(2, "0")}</span>
+      <span aria-hidden className="i2-pill-dot" />
+      <span ref={num} className="i2-pill-value num">{String(value).padStart(2, "0")}</span>
     </>
   );
   return (
-    <div className="i2-stat">
-      <dt className="i2-mono i2-stat-label">{label}</dt>
+    <div ref={wrap} className={`i2-pill is-${tone}`} data-i2-intro>
+      <dt className="i2-mono i2-pill-label">{label}</dt>
       <dd>
         {href.startsWith("#")
-          ? <a ref={ref} href={href} aria-label={aria} className="i2-stat-link" onClick={(e) => { e.preventDefault(); enterExplorer(); }}>{inner}</a>
-          : <Link href={href} aria-label={aria} className="i2-stat-link">{inner}</Link>}
+          ? <a href={href} aria-label={aria} className="i2-pill-link" onClick={(e) => { e.preventDefault(); enterExplorer(); }}>{inner}</a>
+          : <Link href={href} aria-label={aria} className="i2-pill-link">{inner}</Link>}
       </dd>
     </div>
   );

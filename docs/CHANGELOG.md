@@ -10,6 +10,14 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-14 · Claude chat session
 
+- **Ideation 2, hero second pass** (branch `ideation-2`; user: smaller headline and figures,
+  centred like their reference, no country singled out, moving topography and tiny wind
+  turbines on the globe, calmer headline-to-paragraph ratio). Hero centred; headline
+  clamp(1.75rem, 3vw, 2.75rem) over an 18px paragraph; the two figures are small floating pills
+  over the globe. New `components/i2/TopoGlobe.tsx` replaces `DotGlobe`: a dome rising from the
+  hero's lower edge with animated contour lines (noise field, every fourth line stronger),
+  faint dotted land, ~30 tiny spinning wind turbines on evenly spread land points, a dashed
+  outline; no country highlighted, no arcs.
 - **Ideation 2** (branch `ideation-2`, not on `preview`/`main`; user: "same UX and information, a
   more modern, interactive UI with GSAP and three.js, like bequant.com in light theme with our
   palette"). New dependencies `gsap`, `three` (+ `@types/three`), asked for by the user. New

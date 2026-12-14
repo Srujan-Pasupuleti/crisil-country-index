@@ -18,7 +18,7 @@ const REVEAL_ITEMS = [
   ".i2 .partners-grid > *", ".i2 .contact-item", ".i2 .closing .wrap > *",
   ".i2 [data-i2-reveal]", ".i2 main .score-step", ".i2 main details", ".i2 main li.kpi-row",
 ].join(",");
-const MAGNETIC = ".i2 .hero-btn, .i2 .cl-cta, .i2 .closing-cta, .i2 .i2-stat-link";
+const MAGNETIC = ".i2 .hero-btn, .i2 .cl-cta, .i2 .closing-cta, .i2 .i2-pill";
 
 export function I2Motion() {
   const path = usePathname();
