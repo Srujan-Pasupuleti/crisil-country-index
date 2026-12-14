@@ -10,6 +10,20 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-14 · Claude chat session
 
+- **Design refresh from the client's feedback** (set the site apart from About Time; references:
+  bequant.com and dashboard shots with tick charts). On the `preview` branch:
+  light hero in the light theme (navy type, blue→cyan topic, navy primary button, GRA line
+  texture and soft lime/cyan/blue light behind it, slowly drifting); the dark theme keeps the
+  navy hero. The hero's three figures on a frosted glass panel. No boxed cards: the explorer's
+  detail panel and pillar tiles, Partners, Contact Us and the Methodology steps, source kinds,
+  notes and indicator tables now sit on hairlines and spacing; the rankings on a full-width
+  tinted band with the line texture; the closing section a full-width dark band with glow.
+  New infographics: `components/ui/TickBar.tsx` (scores as rows of ticks, with the index median
+  as a taller ink tick; on the explorer tiles, the country page's pillar list, pillar detail and
+  overall score) and `components/ui/ArcGauge.tsx` (the overall score as a half-circle of ticks
+  in the readiness colours, hover names each level). Both animate in when the country changes
+  (off under reduced motion). `app/globals.css` ("Design refresh" block), `HeroMetrics.tsx`,
+  `ClosingSection.tsx`, `CountryListView.tsx`, `PillarExplorer.tsx`, country page.
 - **Version 5 is the home page** (the client liked the hero comparison's Version 5, the GRA
   look): `/` and `/v1` now render `Hero look="gra"`, so the GRA line texture, semibold hero
   title with the lime rule, rounded lime buttons and the rest of the Version 5 home-page styling

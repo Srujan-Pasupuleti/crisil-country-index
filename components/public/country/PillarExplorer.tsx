@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useState } from "react";
+import { TickBar } from "@/components/ui/TickBar";
 import { fmtScore } from "@/lib/bands";
 import { ArrowUpRight, ChevronDown } from "@/components/ui/icons";
 import type { KpiLevel } from "@/lib/types";
@@ -60,10 +61,8 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
           ? <span className="flex shrink-0 items-baseline gap-0.5 whitespace-nowrap num"><span className="text-ink">{fmtScore(r.score)}</span><span className="text-muted">/{max}</span></span>
           : <span className="shrink-0 font-normal text-muted">Not scored</span>}
       </span>
-      <span aria-hidden className="pillar-track relative mt-1.5 block h-1">
-        {r.score != null && r.band && <span className="absolute inset-y-0 left-0" style={{ width: `${pct(r.score)}%`, background: r.band.fill }} />}
-        {r.median != null && <span className="absolute -inset-y-1 w-0.5 bg-ink" style={{ left: `calc(${pct(r.median)}% - 1px)` }} />}
-      </span>
+      {/* design refresh 2026-12-14: ticks in place of the thin bar; the taller ink tick is the index median */}
+      <TickBar className="mt-2" value={r.score} max={max} colour={r.band?.fill} marker={r.median} height={14} ticks={40} />
     </>
   );
 
@@ -155,9 +154,7 @@ function Detail({ r, max, kpiScale, colour, compact = false }: { r: PillarRow; m
               </span>
               <span className="band-chip" style={{ background: r.band.fill, color: r.band.ink }}>{r.band.label}</span>
             </p>
-            <span aria-hidden className="pillar-track relative mt-2 block h-2">
-              <span className="absolute inset-y-0 left-0" style={{ width: `${Math.min(Math.max(r.score / max, 0), 1) * 100}%`, background: r.band.fill }} />
-            </span>
+            <TickBar key={r.id} className="mt-3" value={r.score} max={max} colour={r.band.fill} marker={r.median} height={26} ticks={60} />
             <p className="mt-2 flex flex-wrap gap-x-2 text-ui leading-[21px] text-muted num">
               <span>Index median:</span>
               {r.median != null && d != null

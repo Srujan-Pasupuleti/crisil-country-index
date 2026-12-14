@@ -5,6 +5,8 @@ import { bandFor, fmtScore, formatAsOf } from "@/lib/bands";
 import { flagOf } from "@/lib/flag";
 import { COMPOSITE, compareRanks, ranksOn } from "@/lib/ranking";
 import { PILLAR_COLOURS } from "@/components/ui/WeightPie";
+import { TickBar } from "@/components/ui/TickBar";
+import { ArcGauge } from "@/components/ui/ArcGauge";
 import { useExplorer } from "./ExplorerContext";
 
 /** Version 3 of the Country Explorer (client request 2026-12-03: "remove the map and just show
@@ -64,16 +66,19 @@ export function CountryListView() {
         </nav>
 
         <div className="cl-detail" aria-live="polite">
-          <p className="cl-label">{rank ? `#${rank} of ${n} · ` : ""}Overall Score</p>
-          <h3 className="cl-name">{flag && <span aria-hidden>{flag} </span>}{c.name}</h3>
-          <div className="cl-composite">
-            <p className="cl-big num">{comp != null ? fmtScore(comp) : "—"}<span>/100</span></p>
-            {compBand && <span className="cl-band"><span aria-hidden className="cl-band-dot" style={{ background: compBand.fill }} />{compBand.label}</span>}
+          {/* design refresh 2026-12-14: the overall score as a tick gauge beside the name and ranks */}
+          <div className="cl-head">
+            <div className="min-w-0">
+              <p className="cl-label">{rank ? `#${rank} of ${n} · ` : ""}Overall Score</p>
+              <h3 className="cl-name">{flag && <span aria-hidden>{flag} </span>}{c.name}</h3>
+              <dl className="cl-prev">
+                <dt>Current rank</dt><dd className="num" style={{ fontSize: "inherit", fontWeight: 600 }}>{rank ? `${rank} of ${n}` : "Not ranked"}</dd>
+                <dt>Previous ranking</dt><dd className={prevText(c.country_id) ? "num" : "cl-none"}>{prevText(c.country_id) ?? "Not ranked"}</dd>
+              </dl>
+            </div>
+            <ArcGauge key={c.country_id} value={comp} bands={meta.score_bands} min={meta.score_min} max={meta.score_max}
+              label={comp != null && compBand ? `Overall score ${fmtScore(comp)} out of ${meta.score_max}, ${compBand.label}` : "No overall score"} />
           </div>
-          <dl className="cl-prev">
-            <dt>Current rank</dt><dd className="num" style={{ fontSize: "inherit", fontWeight: 600 }}>{rank ? `${rank} of ${n}` : "Not ranked"}</dd>
-            <dt>Previous ranking</dt><dd className={prevText(c.country_id) ? "num" : "cl-none"}>{prevText(c.country_id) ?? "Not ranked"}</dd>
-          </dl>
           <div className="cl-tiles">
             {ordered.map((p, i) => {
               const v = c.scores[p.pillar_id], b = v != null ? bandFor(v, meta.score_bands) : null, w = fmtWeight(p.weight);
@@ -81,7 +86,7 @@ export function CountryListView() {
                 <div key={p.pillar_id} className="cl-tile">
                   <p className="cl-tile-name" style={{ fontSize: 16, lineHeight: 1.35, fontWeight: 600, color: "var(--ink)" }}><span aria-hidden className="cl-key" style={{ background: PILLAR_COLOURS[i % PILLAR_COLOURS.length] }} />{p.name}</p>
                   <p className="cl-tile-score num" style={{ fontSize: 28, lineHeight: 1, margin: "8px 0 10px", letterSpacing: "-0.02em" }}>{v != null ? fmtScore(v) : "—"}</p>
-                  <span aria-hidden className="cl-bar"><span style={{ width: `${v ?? 0}%`, background: b?.fill }} /></span>
+                  <TickBar key={c.country_id} value={v} colour={b?.fill} />
                   {/* under the bar: weight on the left, readiness level at the right end */}
                   <div className="cl-bar-under" style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginTop: 8 }}>
                     <span className="cl-meta" style={{ marginTop: 0 }}>{w ? `Weight ${w}` : ""}</span>

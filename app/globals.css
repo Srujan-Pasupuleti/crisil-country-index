@@ -1435,3 +1435,128 @@ body:has(.preview-bar) { --preview-h: 64px; }
 /* Version 5 is the home page (client's choice 2026-12-14). Its shapes (rounded buttons, fields,
  * menus, chips) now apply on every page (rules above); its section headings are semibold. */
 .gra-h { font-weight: 600; letter-spacing: -0.01em; }
+
+/* ═══ Design refresh (client feedback 2026-12-14: set the site apart from About Time) ═══════
+ * 1. A light hero in the light theme (the dark theme keeps the navy hero), with soft GRA-colour
+ *    light behind it and the line texture; a frosted glass panel for the three figures.
+ * 2. No boxed cards: content separated by spacing, hairline dividers and tinted bands.
+ * 3. Background visuals behind information-heavy sections (glow, line texture).
+ * 4. Glass used sparingly: the hero figures, the country page's pinned bar.
+ * 5. Scores as tick bars and a tick gauge (TickBar.tsx, ArcGauge.tsx) instead of plain bars.
+ * Palette unchanged: GRA navy #030749 / #021f53, blue #0069b3, cyan #00bcf3, lime #95c11f. */
+
+/* 1 · light hero */
+.hero { --h-divider: rgb(255 255 255 / .12); --h-chip: rgb(255 255 255 / .05); }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] {
+  --h-bg: #ffffff; --h-bg-2: #ffffff; --h-ink: #030749; --h-muted: #54595f; --h-divider: rgb(3 7 73 / .1); --h-chip: rgb(255 255 255 / .6);
+  --focus: #0069b3; color: var(--h-ink); background: #ffffff;
+}
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-grid {
+  background: url(/hero/gra-lines-light.svg) center / cover no-repeat; opacity: .85;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%); mask-image: linear-gradient(180deg, #000 30%, transparent 100%); }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] canvas.stars { display: none; }
+/* the light behind it: GRA lime, cyan and blue, blurred, drifting slowly */
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-stage::before {
+  content: ""; position: absolute; inset: -12% -8% 0; z-index: -20; pointer-events: none;
+  background: radial-gradient(34% 40% at 16% 30%, rgb(149 193 31 / .32), transparent 70%),
+              radial-gradient(32% 38% at 86% 24%, rgb(0 188 243 / .26), transparent 70%),
+              radial-gradient(46% 42% at 56% 96%, rgb(0 105 179 / .2), transparent 72%);
+  filter: blur(24px); animation: hero-aura 20s ease-in-out infinite alternate; }
+@keyframes hero-aura { 50% { transform: translate3d(2%, -1.5%, 0) scale(1.04); } 100% { transform: translate3d(-2%, 1%, 0) scale(1.02); } }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-title { font-weight: 500; letter-spacing: -0.025em; }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-accent {
+  background: linear-gradient(95deg, #0069b3 10%, #00bcf3 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-logos { background: transparent; box-shadow: none; padding: 0; }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-btn-primary { background: #030749; color: #ffffff; }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-btn-primary:hover { background: #021f53; }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-btn-primary .box { color: #95c11f; }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-btn-ghost { color: #030749; border-color: rgb(3 7 73 / .22); background: rgb(255 255 255 / .5); backdrop-filter: blur(8px); }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-btn-ghost:hover { border-color: #030749; background: #ffffff; color: #030749; }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-scroll { color: #030749; filter: none; }
+/* the scroll hand-off stays light: white throughout, the hero's own light fading out */
+html.tx-ready:not([data-theme="dark"]) .tx-backdrop[data-look="gra"] { background: var(--explore-bg); }
+html.tx-ready:not([data-theme="dark"]) .tx-backdrop[data-look="gra"]::after { display: none; }
+html.tx-ready:not([data-theme="dark"]) .hero[data-look="gra"] .hero-stage::before { opacity: calc(1 - var(--bg-mix, 0)); }
+@media (max-width: 1023.98px) {
+  html.tx-ready:not([data-theme="dark"]) .hero[data-look="gra"] { background: #ffffff; }
+}
+
+/* 4 · glass, sparingly: the hero's three figures */
+.hero-glass { border-radius: 20px; border: 1px solid rgb(255 255 255 / .12); background: rgb(255 255 255 / .05);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); padding: 6px 0; }
+:root:not([data-theme="dark"]) .hero[data-look="gra"] .hero-glass { border-color: rgb(255 255 255 / .85); background: rgb(255 255 255 / .55);
+  box-shadow: 0 18px 48px -20px rgb(3 7 73 / .28), inset 0 1px 0 rgb(255 255 255 / .9); }
+
+/* 2 · no boxes: the explorer's detail panel and pillar tiles */
+.cl-detail { border: 0; padding: 0; background: transparent; }
+@media (min-width: 900px) { .cl-detail { padding-left: 40px; border-left: 1px solid var(--line); } .cl-split { gap: 0 40px; } }
+.cl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.cl-tiles { gap: 0; margin-top: 28px; border-top: 1px solid var(--line); }
+.cl-tile { border: 0; border-bottom: 1px solid var(--line); padding: 20px 0; }
+@media (min-width: 640px) {
+  .cl-tile:nth-child(odd) { padding-right: 28px; border-right: 1px solid var(--line); }
+  .cl-tile:nth-child(even) { padding-left: 28px; }
+}
+.cl-tile-score { font-weight: 600; }
+.cl-notes { border-top: 0; padding-top: 0; }
+/* 3 · a soft light behind the explorer */
+#map { position: relative; isolation: isolate; }
+#map::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); pointer-events: none;
+  background: radial-gradient(40% 50% at 92% 30%, rgb(0 188 243 / .08), transparent 70%), radial-gradient(36% 46% at 4% 80%, rgb(149 193 31 / .08), transparent 70%); }
+
+/* rankings on a tinted band with the line texture */
+main { overflow-x: clip; }
+#rankings { position: relative; isolation: isolate; }
+#rankings::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * clamp(2.5rem, 5vw, 4rem)) calc(50% - 50vw); pointer-events: none;
+  background: url(/hero/gra-lines-light.svg) center top / 100% auto no-repeat, #f9f9f9; }
+:root[data-theme="dark"] #rankings::before { background: url(/hero/gra-lines.svg) center top / 100% auto no-repeat, #0a0f2e; }
+/* the table sits on the band itself, not on white rows */
+#rankings { --band-bg: #f9f9f9; }
+:root[data-theme="dark"] #rankings { --band-bg: #0a0f2e; }
+#rankings :is(table, tbody, tr, td):not(.composite-col) { background-color: transparent; }
+#rankings :is(thead, .sticky-col):not(.composite-col) { background-color: var(--band-bg); }
+
+/* the closing section: a full-width dark band, no inset card */
+.closing-outer { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.closing-outer .closing { margin-top: 0; border: 0; border-radius: 0; }
+.closing-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 70% at 88% 20%, rgb(0 188 243 / .22), transparent 70%), radial-gradient(36% 60% at 8% 100%, rgb(149 193 31 / .16), transparent 70%); }
+
+/* partners and contacts: no boxes, a hairline above each section */
+.partners-box, .contact-box { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; padding: clamp(2.5rem, 5vw, 3.5rem) 0 0; }
+
+/* 5 · tick bars (TickBar.tsx) */
+.tickbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 1px; height: var(--tb-h, 22px); }
+.tickbar i { flex: 0 1 3px; min-width: 1px; height: 42%; border-radius: 2px; background: var(--line-strong); transition: height .3s, background-color .3s; }
+.tickbar i.on { height: 100%; background: var(--tb); animation: tick-grow .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 10ms); }
+.tickbar i.mark { flex-basis: 2px; height: calc(100% + 8px); margin-bottom: -4px; background: var(--ink); }
+.tickbar:hover i.on { filter: saturate(1.15) brightness(1.04); }
+@keyframes tick-grow { from { height: 42%; background: var(--line-strong); } }
+:root[data-theme="dark"] .tickbar i:not(.on):not(.mark) { background: rgb(255 255 255 / .14); }
+.score-block-ticks i:not(.on):not(.mark) { background: rgb(255 255 255 / .18); }
+.score-block-ticks i.mark { background: #ffffff; }
+
+/* 5 · the tick gauge (ArcGauge.tsx) */
+.arc-gauge { position: relative; width: 220px; max-width: 100%; margin: 0; }
+.arc-gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.arc-gauge line { stroke: var(--c); stroke-width: 3.2; stroke-linecap: round; opacity: .2; transition: opacity .3s, stroke-width .15s; }
+.arc-gauge line.on { opacity: 1; animation: tick-in .45s ease-out both; animation-delay: calc(var(--i) * 16ms); }
+.arc-gauge line:hover { stroke-width: 5; opacity: 1; }
+@keyframes tick-in { from { opacity: .2; } }
+.arc-gauge figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: grid; justify-items: center; gap: 4px; pointer-events: none; }
+.arc-gauge-n { font-size: 44px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.arc-gauge-n small { margin-left: 3px; font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.arc-gauge-band { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.arc-gauge-band span { width: 9px; height: 9px; border-radius: 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root .hero[data-look="gra"] .hero-stage::before, .tickbar i.on, .arc-gauge line.on { animation: none; }
+}
+
+/* 2 · no boxes on the Methodology page: steps, source kinds and notes sit on hairlines; each
+ * pillar's indicator table opens under a rule instead of in a tinted card */
+.score-step { border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; background: none; padding: 20px 0 0; box-shadow: none; }
+.score-step-arrow { display: none; }
+@media (min-width: 768px) { .score-steps { gap: 32px; } }
+.score-note { background: none; padding: 0; }
+.method-acc { border: 0 !important; border-top: 1px solid var(--line) !important; padding: 24px 0 8px !important; background: none !important; }

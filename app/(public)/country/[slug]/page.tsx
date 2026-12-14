@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TickBar } from "@/components/ui/TickBar";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -178,9 +179,7 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
                       </span>
                       <span className="score-block-chip" style={{ "--chip": compositeBand.fill } as React.CSSProperties}>{compositeBand.label}</span>
                     </span>
-                    <span aria-hidden className="score-block-bar" style={{ "--chip": compositeBand.fill } as React.CSSProperties}>
-                      <span style={{ width: `${Math.min(Math.max((country.composite_score! - meta.score_min) / (meta.score_max - meta.score_min), 0), 1) * 100}%` }} />
-                    </span>
+                    <TickBar className="score-block-ticks mt-3" value={country.composite_score!} min={meta.score_min} max={meta.score_max} colour={compositeBand.fill} marker={compositeMedian ?? null} height={22} ticks={56} />
                   </dd>
                 </div>
                 <div className="score-block-stat">
