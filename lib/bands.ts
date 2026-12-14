@@ -18,7 +18,8 @@ import type { ScoreBand } from "./types";
 // defines --band-1…5, so every other page shows exactly these colours. A restyle must keep
 // each step's lightness side, so the ink named here stays readable on it.
 // 2026-12-02: GRA greens only (light lime → GRA green → deep forest), so a green always means a
-// readiness level; pillar colours (components/ui/WeightPie.tsx) never use green. With three bands
+// readiness level. (Since 2026-12-14 the third pillar is GRA green #18ad2b, at the user's
+// choice, so green is no longer exclusive to readiness levels.) With three bands
 // the site shows steps 1, 3, 5: Low #d3e9a0 (ink 12.3:1), Moderate #7dbb3c (ink 7.0:1),
 // High #1f7a2e (white 5.4:1).
 const RAMP = [

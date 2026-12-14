@@ -16,6 +16,10 @@ logging them, run `scripts/changes.sh mark`.
   `scripts/vercel-prepare.mjs` (npm `prebuild`, Vercel only) copies the site's dataset to
   `.data/admin` and stops the build on example logos, workbooks, PDFs or `.env` files.
   `next.config.ts` ships `.data/admin` with the server functions.
+- **Pillar colours: GRA's four secondary colours** (user's choice): blue #0069b3, orange #ff6300,
+  green #18ad2b, cyan #00bcf3 (yellow #f2c900 for a fifth). Was blue, light orange, cyan,
+  yellow. Green is now a pillar colour as well as the readiness colour. Darker large-text
+  versions updated (orange #c24a00, green #12841f 4.8:1). `components/ui/WeightPie.tsx`.
 - **More colours from GRA's website** (user's choice): dark sections (hero, closing card,
   country header, sticky bar) navy #05072b/#080b36 → #030749 and glow #0b2a5c → #021f53 (the
   navy on GRA's Global Renewables Summit 2026 page); Overall Score column #e3efeb/#8fbcb0 →
