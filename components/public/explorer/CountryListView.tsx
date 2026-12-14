@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { bandFor, fmtScore, formatAsOf } from "@/lib/bands";
 import { flagOf } from "@/lib/flag";
@@ -8,6 +8,46 @@ import { PILLAR_COLOURS } from "@/components/ui/WeightPie";
 import { TickBar } from "@/components/ui/TickBar";
 import { ArcGauge } from "@/components/ui/ArcGauge";
 import { useExplorer } from "./ExplorerContext";
+
+/** True once the element has scrolled into view (and stays true): starts the load animations. */
+function useInView<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [state, setState] = useState<"idle" | "armed" | "in">("idle");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") { setState("in"); return; }
+    setState("armed");
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setState("in"); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, state] as const;
+}
+
+/** A number that counts up to its value (700 ms, easing out) when `run` turns on or the value
+ *  changes. Shows the value itself without motion (server render, reduced motion). */
+function useCountUp(target: number | null, run: boolean) {
+  const [v, setV] = useState(target);
+  const from = useRef(0);
+  useEffect(() => {
+    if (target == null || !run || matchMedia("(prefers-reduced-motion: reduce)").matches) { setV(target); return; }
+    const start = performance.now(), a = from.current, d = 700;
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - start) / d), e = 1 - Math.pow(1 - k, 3);
+      setV(a + (target - a) * e);
+      if (k < 1) raf = requestAnimationFrame(tick); else from.current = target;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, run]);
+  return v;
+}
+
+function CountUp({ value, run, armed }: { value: number | null; run: boolean; armed: boolean }) {
+  const v = useCountUp(value, run);
+  return <>{armed ? fmtScore(0) : v != null ? fmtScore(v) : "—"}</>;
+}
 
 /** Version 3 of the Country Explorer (client request 2026-12-03: "remove the map and just show
  *  the data of the respective country"; option B of the four mock-ups). A list of the assessed
@@ -25,6 +65,17 @@ export function CountryListView() {
   const changes = useMemo(() => compareRanks(countries, previous, COMPOSITE), [countries, previous]);
   const list = useMemo(() => [...countries].sort((a, b) => (ranks.get(a.country_id) ?? 1e9) - (ranks.get(b.country_id) ?? 1e9) || a.name.localeCompare(b.name)), [countries, ranks]);
   const [chosen, setChosen] = useState<string | null>(list[0]?.country_id ?? null);
+  const [rootRef, view] = useInView<HTMLDivElement>();
+  const run = view === "in", armed = view === "armed";
+  // each pillar's index median, marked on its tick bar
+  const medians = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const p of pillars) {
+      const xs = countries.map((x) => x.scores[p.pillar_id]).filter((x): x is number => x != null).sort((a, b) => a - b);
+      if (xs.length) m.set(p.pillar_id, xs.length % 2 ? xs[(xs.length - 1) / 2] : (xs[xs.length / 2 - 1] + xs[xs.length / 2]) / 2);
+    }
+    return m;
+  }, [pillars, countries]);
   const c = list.find((x) => x.country_id === chosen) ?? list[0];
   const n = ranks.size;
   const weighted = ordered.filter((p) => p.weight != null);
@@ -42,10 +93,12 @@ export function CountryListView() {
   const rank = ranks.get(c.country_id);
 
   return (
-    <div className="cl explore-reveal">
+    // design refresh 2026-12-14 (user feedback): a grey band holding elevated white cards and one
+    // navy feature card, bento-style, with load animations when the section comes into view
+    <div ref={rootRef} className="cl explore-reveal" data-view={view}>
       <p className="cl-lead">Choose a country to see its overall score, readiness level and how it performs on each pillar.</p>
-      <div className="cl-split">
-        <nav aria-label="Assessed countries">
+      <div className="cl-bento">
+        <nav aria-label="Assessed countries" className="cl-card cl-list" style={{ "--d": 0 } as React.CSSProperties}>
           <p className="cl-label">Country rankings</p>
           <ul className="cl-opts">
             {list.map((x) => {
@@ -53,7 +106,7 @@ export function CountryListView() {
               return (
                 <li key={x.country_id}>
                   <button type="button" className="cl-opt" aria-pressed={x.country_id === c.country_id} onClick={() => setChosen(x.country_id)}>
-                    <span className="cl-rank num" style={{ fontSize: "var(--fs-small)", fontWeight: 600, color: "var(--muted)", minWidth: 24 }}>{ranks.has(x.country_id) ? `#${ranks.get(x.country_id)}` : "—"}</span>
+                    <span className="cl-rank num">{ranks.has(x.country_id) ? `#${ranks.get(x.country_id)}` : "—"}</span>
                     <span className="cl-opt-name">{f && <span aria-hidden>{f} </span>}{x.name}
                       <span className="cl-opt-prev">Previous: {p ?? "Not ranked"}</span></span>
                     {v != null && b && <span className="rank-score num" style={{ "--chip": b.fill, "--chip-ink": b.ink } as React.CSSProperties}
@@ -63,49 +116,52 @@ export function CountryListView() {
               );
             })}
           </ul>
+          <p className="cl-foot">{previous ? `Previous ranking compares overall ranks with the ${formatAsOf(previous.as_of)} assessment.` : "Previous ranking will appear once an earlier assessment period has been published."}</p>
         </nav>
 
-        <div className="cl-detail" aria-live="polite">
-          {/* design refresh 2026-12-14: the overall score as a tick gauge beside the name and ranks */}
+        <div className="cl-card cl-feature" aria-live="polite" style={{ "--d": 1 } as React.CSSProperties}>
+          <div aria-hidden className="cl-feature-bg" />
           <div className="cl-head">
             <div className="min-w-0">
               <p className="cl-label">{rank ? `#${rank} of ${n} · ` : ""}Overall Score</p>
-              <h3 className="cl-name">{flag && <span aria-hidden>{flag} </span>}{c.name}</h3>
+              <h3 className="cl-name" key={c.country_id}>{flag && <span aria-hidden>{flag} </span>}{c.name}</h3>
               <dl className="cl-prev">
-                <dt>Current rank</dt><dd className="num" style={{ fontSize: "inherit", fontWeight: 600 }}>{rank ? `${rank} of ${n}` : "Not ranked"}</dd>
+                <dt>Current rank</dt><dd className="num">{rank ? `${rank} of ${n}` : "Not ranked"}</dd>
                 <dt>Previous ranking</dt><dd className={prevText(c.country_id) ? "num" : "cl-none"}>{prevText(c.country_id) ?? "Not ranked"}</dd>
               </dl>
+              <Link href={`/country/${c.slug}`} className="cl-cta">Open the full profile <span aria-hidden>→</span></Link>
             </div>
-            <ArcGauge key={c.country_id} value={comp} bands={meta.score_bands} min={meta.score_min} max={meta.score_max}
+            <ArcGauge key={`${c.country_id}-${run}`} value={armed ? meta.score_min : comp} bands={meta.score_bands} min={meta.score_min} max={meta.score_max}
+              display={<CountUp value={comp} run={run} armed={armed} />}
               label={comp != null && compBand ? `Overall score ${fmtScore(comp)} out of ${meta.score_max}, ${compBand.label}` : "No overall score"} />
           </div>
-          <div className="cl-tiles">
-            {ordered.map((p, i) => {
-              const v = c.scores[p.pillar_id], b = v != null ? bandFor(v, meta.score_bands) : null, w = fmtWeight(p.weight);
-              return (
-                <div key={p.pillar_id} className="cl-tile">
-                  <p className="cl-tile-name" style={{ fontSize: 16, lineHeight: 1.35, fontWeight: 600, color: "var(--ink)" }}><span aria-hidden className="cl-key" style={{ background: PILLAR_COLOURS[i % PILLAR_COLOURS.length] }} />{p.name}</p>
-                  <p className="cl-tile-score num" style={{ fontSize: 28, lineHeight: 1, margin: "8px 0 10px", letterSpacing: "-0.02em" }}>{v != null ? fmtScore(v) : "—"}</p>
-                  <TickBar key={c.country_id} value={v} colour={b?.fill} />
-                  {/* under the bar: weight on the left, readiness level at the right end */}
-                  <div className="cl-bar-under" style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginTop: 8 }}>
-                    <span className="cl-meta" style={{ marginTop: 0 }}>{w ? `Weight ${w}` : ""}</span>
-                    <span className="cl-bar-level" style={{ marginLeft: "auto", textAlign: "right" }}>{b ? b.label : "No score"}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          {best && worst && best !== worst && (
-            <dl className="cl-notes">
-              <div><dt>Strongest pillar</dt><dd>{best.name} ({fmtScore(c.scores[best.pillar_id])})</dd></div>
-              <div><dt>Most room to improve</dt><dd>{worst.name} ({fmtScore(c.scores[worst.pillar_id])})</dd></div>
-            </dl>
-          )}
-          <Link href={`/country/${c.slug}`} className="cl-link">Open the full {c.name} profile <span aria-hidden>→</span></Link>
         </div>
+
+        {ordered.map((p, i) => {
+          const v = c.scores[p.pillar_id], b = v != null ? bandFor(v, meta.score_bands) : null, w = fmtWeight(p.weight), md = medians.get(p.pillar_id) ?? null;
+          return (
+            <div key={p.pillar_id} className="cl-card cl-tile" style={{ "--d": 2 + i } as React.CSSProperties}>
+              <p className="cl-tile-name"><span aria-hidden className="cl-key" style={{ background: PILLAR_COLOURS[i % PILLAR_COLOURS.length] }} />{p.name}</p>
+              <div className="cl-tile-row">
+                <p className="cl-tile-score num"><CountUp value={v} run={run} armed={armed} /><span>/{meta.score_max}</span></p>
+                <span className="cl-bar-level">{b && <span aria-hidden className="cl-band-dot" style={{ background: b.fill }} />}{b ? b.label : "No score"}</span>
+              </div>
+              <TickBar key={`${c.country_id}-${run}`} value={armed ? 0 : v} colour={b?.fill} marker={md} height={30} ticks={40} />
+              <div className="cl-bar-under">
+                <span className="cl-meta">{w ? `Weight ${w}` : ""}</span>
+                {md != null && <span className="cl-meta"><span aria-hidden className="cl-median-key" />Index median {fmtScore(md)}</span>}
+              </div>
+            </div>
+          );
+        })}
+
+        {best && worst && best !== worst && (
+          <dl className="cl-card cl-notes" style={{ "--d": 6 } as React.CSSProperties}>
+            <div><dt>Strongest pillar</dt><dd>{best.name}<span className="num">{fmtScore(c.scores[best.pillar_id])}</span></dd></div>
+            <div><dt>Most room to improve</dt><dd>{worst.name}<span className="num">{fmtScore(c.scores[worst.pillar_id])}</span></dd></div>
+          </dl>
+        )}
       </div>
-      <p className="cl-foot">{previous ? `Previous ranking compares overall ranks with the ${formatAsOf(previous.as_of)} assessment.` : "Previous ranking will appear once an earlier assessment period has been published."}</p>
     </div>
   );
 }

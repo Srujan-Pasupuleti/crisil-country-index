@@ -1560,3 +1560,91 @@ main { overflow-x: clip; }
 @media (min-width: 768px) { .score-steps { gap: 32px; } }
 .score-note { background: none; padding: 0; }
 .method-acc { border: 0 !important; border-top: 1px solid var(--line) !important; padding: 24px 0 8px !important; background: none !important; }
+
+/* ── Explorer as elevated cards (user feedback 2026-12-14, after the design refresh): a grey
+ * band holding white cards with a soft lift (rounded 20px, hairline edge, long faint shadow),
+ * bento-style; the overall score in a navy feature card with glow and the line texture; cards
+ * rise in one after another and numbers count up when the section scrolls into view
+ * (CountryListView useInView / CountUp); cards lift on hover. Replaces the boxless explorer. */
+#map::before { background: radial-gradient(40% 50% at 92% 20%, rgb(0 188 243 / .08), transparent 70%), radial-gradient(36% 46% at 4% 90%, rgb(149 193 31 / .08), transparent 70%), #f2f2f2; }
+:root[data-theme="dark"] #map::before { background: radial-gradient(40% 50% at 92% 20%, rgb(0 188 243 / .1), transparent 70%), #070b2a; }
+#map { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.cl-bento { display: grid; gap: 16px; margin-top: 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .cl-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-list, .cl-feature, .cl-notes { grid-column: 1 / -1; } }
+@media (min-width: 1024px) {
+  .cl-bento { grid-template-columns: 320px repeat(2, minmax(0, 1fr)); }
+  .cl-list { grid-column: 1; grid-row: 1 / span 4; }
+  .cl-feature, .cl-notes { grid-column: 2 / span 2; }
+}
+.cl-card { position: relative; isolation: isolate; overflow: hidden; min-width: 0; border-radius: 20px; background: #ffffff;
+  border: 1px solid rgb(3 7 73 / .06); box-shadow: 0 1px 2px rgb(3 7 73 / .04), 0 16px 40px -24px rgb(3 7 73 / .22);
+  padding: 22px 24px; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+.cl-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgb(3 7 73 / .05), 0 24px 48px -24px rgb(3 7 73 / .3); }
+:root[data-theme="dark"] .cl-card { background: #0b1030; border-color: rgb(255 255 255 / .07); box-shadow: 0 16px 40px -24px rgb(0 0 0 / .6); }
+/* load animation: armed until the section scrolls in, then each card rises in turn */
+.cl[data-view="armed"] .cl-card { opacity: 0; transform: translateY(18px); }
+.cl[data-view="in"] .cl-card { animation: card-in .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d, 0) * 70ms); }
+@keyframes card-in { from { opacity: 0; transform: translateY(18px); } }
+/* the list */
+.cl-list { padding: 20px 12px 16px; }
+.cl-list .cl-label { padding: 0 12px; }
+.cl-list .cl-opts { margin-top: 10px; border-top: 0; display: grid; gap: 4px; }
+.cl-list .cl-opt { border: 0; border-radius: 14px; padding: 12px; background: transparent; }
+.cl-list .cl-opt:hover { background: #f9f9f9; }
+.cl-list .cl-opt[aria-pressed="true"] { background: #f2f2f2; box-shadow: inset 3px 0 0 #0069b3; }
+:root[data-theme="dark"] .cl-list .cl-opt:hover, :root[data-theme="dark"] .cl-list .cl-opt[aria-pressed="true"] { background: rgb(255 255 255 / .06); }
+.cl-list .cl-rank { font-size: var(--fs-small); font-weight: 600; color: var(--muted); min-width: 26px; }
+.cl-list .rank-score { transition: transform .2s; }
+.cl-list .cl-opt:hover .rank-score { transform: scale(1.06); }
+.cl-list .cl-foot { margin: 14px 12px 0; }
+/* the navy feature card */
+.cl-feature { --ink: #ffffff; --muted: rgb(255 255 255 / .7); --link: #00bcf3; color: #fff; border-color: transparent; padding: 26px 28px;
+  background: radial-gradient(60% 120% at 90% 0%, rgb(0 188 243 / .28), transparent 60%), radial-gradient(50% 90% at 0% 100%, rgb(149 193 31 / .16), transparent 60%), #030749; }
+.cl-feature-bg { position: absolute; inset: 0; z-index: -1; background: url(/hero/gra-lines.svg) center / cover no-repeat; opacity: .55; pointer-events: none; }
+.cl-feature .cl-name { margin-top: 6px; font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 600; animation: name-in .5s ease-out both; }
+@keyframes name-in { from { opacity: 0; transform: translateX(-8px); } }
+.cl-feature .cl-prev { margin-top: 14px; }
+.cl-feature .cl-prev dd { color: #fff; font-weight: 600; }
+.cl-feature .arc-gauge { width: 260px; }
+.cl-feature .arc-gauge line:not(.on) { opacity: .16; }
+.cl-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; height: 40px; padding: 0 18px; border-radius: 999px;
+  background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .22); color: #fff; font-size: var(--fs-small); font-weight: 600;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .2s, border-color .2s; }
+.cl-cta:hover { background: rgb(255 255 255 / .18); border-color: rgb(255 255 255 / .4); }
+.cl-cta span { transition: transform .2s; }
+.cl-cta:hover span { transform: translateX(3px); }
+.cl-cta:focus-visible { outline: 2px solid #00bcf3; outline-offset: 3px; }
+/* pillar cards */
+.cl-tile { border: 0; border-bottom: 0; padding: 20px 22px; }
+@media (min-width: 640px) { .cl-tile:nth-child(odd), .cl-tile:nth-child(even) { padding: 20px 22px; border-right: 0; } }
+.cl-tile-name { display: flex; min-height: 2.7em; font-size: var(--fs-ui); font-weight: 600; line-height: 1.35; color: var(--ink); }
+.cl-tile-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 10px 0 14px; }
+.cl-tile-score { margin: 0; font-size: 36px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
+.cl-tile-score span { margin-left: 3px; font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.cl-bar-level { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #f2f2f2; font-size: var(--fs-caption); font-weight: 600; color: var(--ink); }
+:root[data-theme="dark"] .cl-bar-level { background: rgb(255 255 255 / .07); }
+.cl-band-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: none; }
+.cl-bar-under { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.cl-median-key { display: inline-block; width: 2px; height: 10px; margin-right: 6px; vertical-align: -1px; background: var(--ink); border-radius: 1px; }
+.cl-tile .tickbar i.mark { background: var(--ink); }
+.cl-tile:hover .tickbar i.on { filter: saturate(1.2); }
+/* notes */
+.cl-notes { display: grid; gap: 16px; margin: 0; padding: 20px 24px; }
+@media (min-width: 640px) { .cl-notes { grid-template-columns: 1fr 1fr; } .cl-notes > div + div { padding-left: 24px; border-left: 1px solid rgb(3 7 73 / .08); } }
+.cl-notes dd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: var(--fs-ui); font-weight: 600; color: var(--ink); }
+.cl-notes dd .num { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+@media (prefers-reduced-motion: reduce) {
+  .cl-card, .cl-card:hover { transition: none; transform: none; }
+  .cl[data-view] .cl-card, .cl-feature .cl-name { animation: none; opacity: 1; transform: none; }
+}
+.cl-list { align-self: start; }
+:root[data-theme="dark"] .cl-feature { border-color: rgb(255 255 255 / .08);
+  background: radial-gradient(60% 120% at 90% 0%, rgb(0 188 243 / .28), transparent 60%), radial-gradient(50% 90% at 0% 100%, rgb(149 193 31 / .16), transparent 60%), #030749; }
+/* the rankings table in the same elevated card, on its grey band */
+#rankings::before { background: url(/hero/gra-lines-light.svg) center top / 100% auto no-repeat, #f2f2f2; }
+#rankings .rank-scroll { --band-bg: #ffffff; padding: 8px 20px 12px; border-radius: 20px; background: #ffffff;
+  border: 1px solid rgb(3 7 73 / .06); box-shadow: 0 1px 2px rgb(3 7 73 / .04), 0 16px 40px -24px rgb(3 7 73 / .22); }
+:root[data-theme="dark"] #rankings .rank-scroll { --band-bg: #0b1030; background: #0b1030; border-color: rgb(255 255 255 / .07); }
+#rankings .rank-table tbody tr { transition: background-color .15s; }
+#rankings .rank-table tbody tr:hover { background-color: #f9f9f9; }
+:root[data-theme="dark"] #rankings .rank-table tbody tr:hover { background-color: rgb(255 255 255 / .04); }

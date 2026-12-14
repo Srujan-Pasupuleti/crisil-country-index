@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { bandFor, fmtScore } from "@/lib/bands";
 import type { ScoreBand } from "@/lib/types";
 
@@ -8,8 +8,9 @@ import type { ScoreBand } from "@/lib/types";
  *  level under it. The ticks light up one after another when the score changes (globals.css
  *  .arc-gauge; off under reduced motion). Hovering a tick names its level. The numeral and
  *  label are real text, so the score never depends on colour. */
-export function ArcGauge({ value, bands, min = 0, max = 100, ticks = 41, label }: {
+export function ArcGauge({ value, bands, min = 0, max = 100, ticks = 41, label, display }: {
   value: number | null; bands: ScoreBand[]; min?: number; max?: number; ticks?: number; label?: string;
+  display?: ReactNode; // the numeral, e.g. a count-up; defaults to the score
 }) {
   const W = 240, H = 136, cx = W / 2, cy = 124, r1 = 92, r2 = 112;
   const frac = value == null ? 0 : Math.min(Math.max((value - min) / (max - min || 1), 0), 1);
@@ -34,7 +35,7 @@ export function ArcGauge({ value, bands, min = 0, max = 100, ticks = 41, label }
         })}
       </svg>
       <figcaption>
-        <span className="arc-gauge-n num">{value != null ? fmtScore(value) : "—"}<small>/{max}</small></span>
+        <span className="arc-gauge-n num">{display ?? (value != null ? fmtScore(value) : "—")}<small>/{max}</small></span>
         {band && <span className="arc-gauge-band"><span aria-hidden style={{ background: band.fill }} />{band.label}</span>}
       </figcaption>
     </figure>

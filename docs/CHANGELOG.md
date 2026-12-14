@@ -10,6 +10,16 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-14 · Claude chat session
 
+- **Explorer and rankings as elevated cards, with load animations** (user feedback after the
+  design refresh: "more modern and interactive", grey background, subtle elevated cards like the
+  reference dashboards). The explorer is a bento grid on a grey band: the country list, a navy
+  feature card (name, ranks, the tick gauge, a glass "Open the full profile" button, glow and
+  line texture), one card per pillar (score, level pill, tick bar with the index median, weight)
+  and a strongest / most-room card. Cards rise in one after another and the scores count up when
+  the section scrolls into view (`useInView`, `CountUp` in `CountryListView.tsx`); cards lift
+  on hover; the gauge and tick bars redraw when the country changes. The rankings table sits in
+  the same white card on its grey band, rows highlight on hover. Off under reduced motion.
+  `CountryListView.tsx`, `components/ui/ArcGauge.tsx` (`display` prop), `app/globals.css`.
 - **Design refresh from the client's feedback** (set the site apart from About Time; references:
   bequant.com and dashboard shots with tick charts). On the `preview` branch:
   light hero in the light theme (navy type, blue→cyan topic, navy primary button, GRA line
