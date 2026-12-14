@@ -634,7 +634,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
    step keeps 3:1 against white. Every chip, bar, legend, map and globe fill follows, as they
    read --band-N. The pillar chips and legend keys take more of the colour too (65%, was 45%;
    dark ink ≥5:1 on every tint). */
-:root:has(.hero[data-look="gra"]) { --band-1: #d3e9a0; --band-2: #a6d45a; --band-3: #4fa33f; --band-4: #11826f; --band-5: #00706e; }
+:root:has(.hero[data-look="gra"]) { --band-1: #f79424; --band-2: #f5ae12; --band-3: #f2c900; --band-4: #bfc831; --band-5: #8cc63f; }
 :root:not([data-theme="dark"]):has(.hero[data-look="gra"]) :is(.rank-score:not(.is-composite), .legend-chip) { --chip-mix: 65%; }
 /* section labels and headings */
 :root:has(.hero[data-look="gra"]) .eyebrow { color: var(--brand-ink); }
@@ -692,7 +692,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
 }
 :root { --btn-bg: #95c11f; --btn-ink: #030749; --btn-box: rgb(3 7 73 / 0.08);
   /* readiness bands: greens only (pillars never use green), light → deep */
-  --band-1: #d3e9a0; --band-2: #a8d36e; --band-3: #7dbb3c; --band-4: #287f30; --band-5: #1f7a2e; }
+  --band-1: #f79424; --band-2: #f5ae12; --band-3: #f2c900; --band-4: #bfc831; --band-5: #8cc63f; }
 :root:not([data-theme="dark"]) :is(.rank-score:not(.is-composite), .legend-chip) { --chip-mix: 65%; }
 .btn:hover { background: #a6d12f; }
 /* section labels and headings: GRA blue, one colour (no gradient word) */
@@ -1424,3 +1424,10 @@ body:has(.preview-bar) { --preview-h: 64px; }
 :root { --btn-ink: #353535; }
 .hero .hero-btn-primary, .closing .hero-btn-primary, .hero[data-look="gra"] .hero-btn-primary { color: #353535; }
 .hero .hero-btn-ghost:hover { color: #353535; }
+
+/* Readiness levels in GRA tertiary/secondary colours (user's choice 2026-12-14): Low light
+ * orange #f79424, Moderate yellow #f2c900, High light green #8cc63f (with three levels the site
+ * shows --band-1, -3, -5; -2 and -4 are in-between mixes, only used if there are five levels).
+ * Chips show the exact colours (no lightening), with charcoal text: 5.4:1, 7.7:1, 6.0:1. */
+:root:not([data-theme="dark"]) :is(.rank-score:not(.is-composite), .legend-chip) { --chip-mix: 100%; }
+:root:not([data-theme="dark"]) .score-chip, :root:not([data-theme="dark"]) .score-chip.is-composite { --chip-mix: 100%; }

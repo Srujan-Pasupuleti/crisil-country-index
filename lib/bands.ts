@@ -20,14 +20,15 @@ import type { ScoreBand } from "./types";
 // 2026-12-02: GRA greens only (light lime → GRA green → deep forest), so a green always means a
 // readiness level. (Since 2026-12-14 the third pillar is GRA green #18ad2b, at the user's
 // choice, so green is no longer exclusive to readiness levels.) With three bands
-// the site shows steps 1, 3, 5: Low #d3e9a0 (ink 12.3:1), Moderate #7dbb3c (ink 7.0:1),
-// High #1f7a2e (white 5.4:1).
+// the site shows steps 1, 3, 5. Since 2026-12-14 (user's choice): Low light orange #f79424
+// (charcoal 5.4:1), Moderate yellow #f2c900 (7.7:1), High light green #8cc63f (6.0:1); all
+// charcoal text. The levels now read by hue (orange → yellow → green), not by lightness.
 const RAMP = [
-  { fill: "var(--band-1, #d3e9a0)", ink: "#353535" },
-  { fill: "var(--band-2, #a8d36e)", ink: "#353535" },
-  { fill: "var(--band-3, #7dbb3c)", ink: "#353535" },
-  { fill: "var(--band-4, #287f30)", ink: "#FFFFFF" },
-  { fill: "var(--band-5, #1f7a2e)", ink: "#FFFFFF" },
+  { fill: "var(--band-1, #f79424)", ink: "#353535" },
+  { fill: "var(--band-2, #f5ae12)", ink: "#353535" },
+  { fill: "var(--band-3, #f2c900)", ink: "#353535" },
+  { fill: "var(--band-4, #bfc831)", ink: "#353535" },
+  { fill: "var(--band-5, #8cc63f)", ink: "#353535" },
 ] as const;
 
 export type Band = ScoreBand & { index: number; fill: string; ink: string };

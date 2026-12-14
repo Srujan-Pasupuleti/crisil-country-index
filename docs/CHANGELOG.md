@@ -16,6 +16,11 @@ logging them, run `scripts/changes.sh mark`.
   `scripts/vercel-prepare.mjs` (npm `prebuild`, Vercel only) copies the site's dataset to
   `.data/admin` and stops the build on example logos, workbooks, PDFs or `.env` files.
   `next.config.ts` ships `.data/admin` with the server functions.
+- **Readiness levels in GRA colours** (user's choice): Low light orange #f79424, Moderate yellow
+  #f2c900, High light green #8cc63f (were three greens), charcoal text on all three. Score
+  chips in the light theme now show the exact colours instead of lightened mixes. The levels
+  read by hue (orange → yellow → green) rather than by lightness. `app/globals.css`,
+  `lib/bands.ts`.
 - **Pillar colours: GRA's four secondary colours** (user's choice): blue #0069b3, orange #ff6300,
   green #18ad2b, cyan #00bcf3 (yellow #f2c900 for a fifth). Was blue, light orange, cyan,
   yellow. Green is now a pillar colour as well as the readiness colour. Darker large-text
