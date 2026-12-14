@@ -87,7 +87,7 @@ export default async function MethodologyPage() {
         {/* What corporate sourcing is, before the index itself (user request 2026-12-14).
          * PLACEHOLDER text: replace with the client's wording. */}
         <Section id="corporate-sourcing">
-          <p className="max-w-[72ch] text-lead leading-[1.75] text-ink-2">
+          <p className="text-lead leading-[1.75] text-ink-2">
             Corporate sourcing is how businesses buy renewable and carbon-free electricity for their operations, through routes such as power purchase agreements, green tariffs and certificates. Placeholder text: the final description of corporate sourcing will be added here.
           </p>
         </Section>
