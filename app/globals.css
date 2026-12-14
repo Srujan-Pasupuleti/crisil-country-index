@@ -43,8 +43,8 @@
   --btn-bg: #353535;
   --btn-ink: #ffffff;
   --btn-box: rgb(255 255 255 / 0.14);
-  --shadow-soft: 0 1px 2px rgb(31 33 28 / 0.04), 0 12px 32px -14px rgb(31 33 28 / 0.16);
-  --shadow-lift: 0 1px 2px rgb(31 33 28 / 0.05), 0 28px 60px -24px rgb(31 33 28 / 0.24);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -14px rgb(0 0 0 / 0.16);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.05), 0 28px 60px -24px rgb(0 0 0 / 0.24);
   --scrim: rgb(20 22 18 / 0.28);
   /* Geographic visualisation tokens (globe, flat map, silhouette). Visualisation only:
    * GRA brand colours and the workbook score-band ramp are unchanged. */
@@ -52,12 +52,12 @@
   --globe-ocean-mid: #cad7e2;    /* land so the globe reads with depth (green-tinted Limited */
   --globe-ocean-2: #aec1cf;      /* still reads as land against it) */
   --globe-limb: rgb(36 79 76 / 0.08); /* very soft shading at the sea's edge */
-  --map-sea: #d3dee7;            /* flat map: one calm tone, no spherical shading */
-  --globe-land: #f7f6f0;         /* assessed land in Overview, a touch warmer than the sea */
+  --map-sea: #e2e8f0;            /* flat map: one calm tone, no spherical shading */
+  --globe-land: #f9f9f9;         /* assessed land in Overview, a touch warmer than the sea */
   --globe-halo-a: 0.16;
-  --globe-land-2: #cedbd6;       /* unassessed land */
-  --globe-border: #8ca79f;       /* country boundaries */
-  --globe-coast: #7a958e;        /* coastline, a step stronger */
+  --globe-land-2: #d9d9d9;       /* unassessed land */
+  --globe-border: #c9c9c9;       /* country boundaries */
+  --globe-coast: #c9c9c9;        /* coastline, a step stronger */
   --globe-halo: #71c5b7;         /* atmospheric tint, at very low opacity */
   --globe-shadow: rgb(36 79 76 / 0.22);
   --hover-fill: #84cec1;
@@ -71,7 +71,7 @@
   --marker: #24756c;             /* small-country marker */
   --marker-score-edge: rgb(23 63 59 / 0.55); /* score modes: defines light-band dots on the sea */
   --unassessed: #d1d3cd;         /* score modes: neutral, hatched — never a band colour */
-  --unassessed-hatch: rgb(31 33 28 / 0.14);
+  --unassessed-hatch: rgb(0 0 0 / 0.14);
   --explore-bg: #ffffff;         /* explorer environment: white (was #f4f7f4) */
   --atmos: rgb(167 218 208 / 0.22); /* light behind the geography */
   --marker-edge: #ffffff;
@@ -419,8 +419,8 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
   padding: 4px 8px; font-size: var(--fs-caption); font-weight: 600; color: var(--bg); background: var(--ink); opacity: 0; transition: opacity .15s; }
 .map-controls button:hover:not(:disabled)::after, .map-controls button:focus-visible::after { opacity: 1; }
 @media (pointer: coarse) { .map-controls button { width: 44px; height: 44px; } .map-controls button[data-tip]::after { display: none; } }
-.map-hint { position: absolute; inset: 0; z-index: 15; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .25s; background: rgb(10 20 19 / .28); }
-.map-hint span { padding: 10px 16px; font-size: var(--fs-ui); font-weight: 600; color: #fff; background: rgb(10 20 19 / .8); }
+.map-hint { position: absolute; inset: 0; z-index: 15; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .25s; background: rgb(53 53 53 / .28); }
+.map-hint span { padding: 10px 16px; font-size: var(--fs-ui); font-weight: 600; color: #fff; background: rgb(53 53 53 / .9); }
 .map-hint.is-on { opacity: 1; }
 
 /* explorer search: lighter frame, teal focus */
@@ -456,7 +456,7 @@ html:has(.hero-alt) body, html.tx-ready:has(.hero-alt) body { background: var(--
 .glint-h { height: 2px; background: linear-gradient(90deg, rgb(10 133 125 / 0), rgb(10 133 125 / .95) 28% 68%, rgb(10 133 125 / 0)); }
 .glint-v { width: 2px; background: linear-gradient(180deg, rgb(10 133 125 / 0), rgb(10 133 125 / .95) 28% 68%, rgb(10 133 125 / 0)); }
 .hero-search { display: flex; align-items: center; gap: 12px; height: 60px; padding: 6px 6px 6px 18px; border: 1px solid var(--line-strong); background: var(--bg);
-  box-shadow: 0 12px 16px rgb(31 33 28 / .16), 0 1px 1px rgb(31 33 28 / .04); }
+  box-shadow: 0 12px 16px rgb(0 0 0 / .16), 0 1px 1px rgb(0 0 0 / .04); }
 .hero-search input { font-size: 16px; }
 .hero-search:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hero-search-btn { align-self: stretch; padding: 0 20px; background: var(--btn-bg); color: var(--btn-ink, #fff); font-size: var(--fs-body); font-weight: 600; }
@@ -575,19 +575,19 @@ html.tx-ready:has(.hero[data-map="regional"]) .explorer-viewer::before { opacity
  * rounded lime buttons (with navy text: GRA's white-on-lime is under 3:1).
  * Contrast on the navy: ink 18:1, muted 10:1, green 9:1, cyan 8:1, navy on lime 9:1. */
 .hero[data-look="gra"] {
-  --h-bg: #05072b; --h-bg-2: #080b36; --h-muted: #b6bfd8; --h-teal: #00bcf3; --focus: #00bcf3;
-  background: radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%);
+  --h-bg: #030749; --h-bg-2: #030749; --h-muted: #b6bfd8; --h-teal: #00bcf3; --focus: #00bcf3;
+  background: radial-gradient(120% 70% at 50% 100%, #021f53 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%);
 }
 .hero[data-look="gra"] .hero-grid { background-image: url(/hero/gra-lines.svg); background-size: cover; background-position: center; }
 .hero[data-look="gra"] .hero-title { font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
 .hero[data-look="gra"] .hero-title::after { content: ""; display: block; width: 72px; height: 3px; margin: 24px auto 0; border-radius: 2px; background: #95c11f; }
 .hero[data-look="gra"] .hero-accent { background: none; color: #8cc63f; }
 .hero[data-look="gra"] .hero-btn { border-radius: 15px; }
-.hero[data-look="gra"] .hero-btn-primary { background: #95c11f; color: #05072b; }
+.hero[data-look="gra"] .hero-btn-primary { background: #95c11f; color: #030749; }
 .hero[data-look="gra"] .hero-btn-primary:hover { background: #a6d12f; }
 .hero[data-look="gra"] .hero-btn-primary .box { background: none; }
 .hero[data-look="gra"] .hero-btn-ghost { border-color: rgb(255 255 255 / .55); }
-.hero[data-look="gra"] .hero-btn-ghost:hover { border-color: #fff; background: #fff; color: #05072b; }
+.hero[data-look="gra"] .hero-btn-ghost:hover { border-color: #fff; background: #fff; color: #030749; }
 @media (min-width: 640px) {
   /* GRA's buttons: label and arrow together, no arrow box */
   .hero[data-look="gra"] .hero-btn { height: 48px; }
@@ -595,11 +595,11 @@ html.tx-ready:has(.hero[data-map="regional"]) .explorer-viewer::before { opacity
   .hero[data-look="gra"] .hero-btn-primary .box { width: auto; height: auto; }
 }
 /* the shared scrolling backdrop and the phone hand-off, from the navy instead of the charcoal */
-html.tx-ready .tx-backdrop[data-look="gra"] { background: color-mix(in oklab, var(--explore-bg) calc(var(--bg-mix, 0) * 100%), #05072b); }
-html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%); }
+html.tx-ready .tx-backdrop[data-look="gra"] { background: color-mix(in oklab, var(--explore-bg) calc(var(--bg-mix, 0) * 100%), #030749); }
+html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient(120% 70% at 50% 100%, #021f53 0%, transparent 60%); }
 @media (max-width: 1023.98px) {
   html.tx-ready .hero[data-look="gra"] { background: linear-gradient(180deg, transparent calc(100% - 180px), var(--explore-bg) 100%),
-    radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
+    radial-gradient(120% 70% at 50% 100%, #021f53 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
 }
 
 /* ── Version 5, the rest of the home page (user request 2026-11-27: "the entire homepage") ──
@@ -618,7 +618,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
   --bg-sunken: #f9f9f9; --line: #e2e8f0; --line-strong: #d1d1d1;
   --link: #0069b3; --indicator: #0069b3; --focus: #0069b3; --tab-active-bg: #f2f2f2; --seg-on-bg: #0069b3;
   --gra-heading: #0069b3; --gra-band: #f9f9f9; --gra-lines: url(/hero/gra-lines-light.svg);
-  --gra-composite: #e8f1f9; --gra-composite-rule: #8fb6dc;
+  --gra-composite: #f2f2f2; --gra-composite-rule: #d1d1d1;
 }
 :root[data-theme="dark"]:has(.hero[data-look="gra"]) {
   --bg: #060923; --bg-raised: #0b1030; --bg-sunken: #0d1335; --ink: #f2f5fb; --ink-2: #d3d9e8; --muted: #9aa5c3;
@@ -627,7 +627,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
   --gra-heading: #6cc3f5; --gra-band: #0a0f2e; --gra-lines: url(/hero/gra-lines.svg);
   --gra-composite: #0f1b40; --gra-composite-rule: #2f5a8a;
 }
-:root:has(.hero[data-look="gra"]) { --btn-bg: #95c11f; --btn-ink: #05072b; --btn-box: transparent; }
+:root:has(.hero[data-look="gra"]) { --btn-bg: #95c11f; --btn-ink: #030749; --btn-box: transparent; }
 /* livelier band colours (user request): the same lime → green → teal order and lightness
    sides as lib/bands.ts, more saturated (pale lime, GRA-leaning green, clear teal), so each
    step's ink still holds: dark ink ≥5:1 on 1–3, white ≥4.7:1 on 4 and 5.9:1 on 5; the middle
@@ -663,10 +663,10 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
   background: var(--gra-lines) center / cover no-repeat, var(--gra-band); }
 /* the closing card in the hero's navy, with the line texture for the grid and GRA's button */
 :root:has(.hero[data-look="gra"]) .closing { --ink-2: #c3cbe0; --muted: #9aa5c3; --focus: #00bcf3;
-  background: radial-gradient(70% 120% at 85% 0%, rgb(11 42 92 / .7), transparent 70%), #05072b; }
+  background: radial-gradient(70% 120% at 85% 0%, rgb(2 31 83 / .7), transparent 70%), #030749; }
 :root:has(.hero[data-look="gra"]) .closing-grid { background-image: url(/hero/gra-lines.svg); background-size: cover; background-position: center; }
 :root:has(.hero[data-look="gra"]) .closing .hero-btn { border-radius: 15px; }
-:root:has(.hero[data-look="gra"]) .closing .hero-btn-primary { justify-content: center; gap: 8px; padding: 0 22px; color: #05072b; }
+:root:has(.hero[data-look="gra"]) .closing .hero-btn-primary { justify-content: center; gap: 8px; padding: 0 22px; color: #030749; }
 :root:has(.hero[data-look="gra"]) .closing .hero-btn-primary .box { width: auto; height: auto; background: none; }
 
 /* ── GRA colours, site-wide (user request 2026-12-02: "align the colours to GRA's website like
@@ -682,7 +682,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
   --ink: #1d2733; --ink-2: #353535; --muted: #586373;
   --bg-sunken: #f9f9f9; --line: #e2e8f0; --line-strong: #d1d1d1;
   --link: #0069b3; --indicator: #0069b3; --focus: #0069b3; --tab-active-bg: #f2f2f2;
-  --gra-heading: #0069b3; --gra-composite: #e8f1f9; --gra-composite-rule: #8fb6dc;
+  --gra-heading: #0069b3; --gra-composite: #f2f2f2; --gra-composite-rule: #d1d1d1;
 }
 :root[data-theme="dark"] {
   --bg: #060923; --bg-raised: #0b1030; --bg-sunken: #0d1335; --ink: #f2f5fb; --ink-2: #d3d9e8; --muted: #9aa5c3;
@@ -690,7 +690,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
   --explore-bg: #060923;
   --gra-heading: #6cc3f5; --gra-composite: #0f1b40; --gra-composite-rule: #2f5a8a;
 }
-:root { --btn-bg: #95c11f; --btn-ink: #05072b; --btn-box: rgb(5 7 43 / 0.08);
+:root { --btn-bg: #95c11f; --btn-ink: #030749; --btn-box: rgb(3 7 73 / 0.08);
   /* readiness bands: greens only (pillars never use green), light → deep */
   --band-1: #d3e9a0; --band-2: #a8d36e; --band-3: #7dbb3c; --band-4: #287f30; --band-5: #1f7a2e; }
 :root:not([data-theme="dark"]) :is(.rank-score:not(.is-composite), .legend-chip) { --chip-mix: 65%; }
@@ -701,22 +701,22 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
 .grad-text { background: none; -webkit-background-clip: initial; background-clip: initial; color: inherit; }
 .rank-table { --composite-bg: var(--gra-composite); --composite-rule: var(--gra-composite-rule); }
 /* dark surfaces in GRA's deep navy: hero, closing card, country header */
-.hero { --h-bg: #05072b; --h-bg-2: #080b36; --h-muted: #b6bfd8; --h-teal: #00bcf3; --focus: #00bcf3;
-  background: radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
+.hero { --h-bg: #030749; --h-bg-2: #030749; --h-muted: #b6bfd8; --h-teal: #00bcf3; --focus: #00bcf3;
+  background: radial-gradient(120% 70% at 50% 100%, #021f53 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
 .hero .hero-accent { background: none; color: #8cc63f; }
-.hero .hero-btn-primary { background: #95c11f; color: #05072b; }
+.hero .hero-btn-primary { background: #95c11f; color: #030749; }
 .hero .hero-btn-primary:hover { background: #a6d12f; }
-.hero .hero-btn-ghost:hover { border-color: #fff; background: #fff; color: #05072b; }
-html.tx-ready .tx-backdrop { background: color-mix(in oklab, var(--explore-bg) calc(var(--bg-mix, 0) * 100%), #05072b); }
-html.tx-ready .tx-backdrop::after { background: radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%); }
+.hero .hero-btn-ghost:hover { border-color: #fff; background: #fff; color: #030749; }
+html.tx-ready .tx-backdrop { background: color-mix(in oklab, var(--explore-bg) calc(var(--bg-mix, 0) * 100%), #030749); }
+html.tx-ready .tx-backdrop::after { background: radial-gradient(120% 70% at 50% 100%, #021f53 0%, transparent 60%); }
 @media (max-width: 1023.98px) {
   html.tx-ready .hero { background: linear-gradient(180deg, transparent calc(100% - 180px), var(--explore-bg) 100%),
-    radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
+    radial-gradient(120% 70% at 50% 100%, #021f53 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
 }
 .closing { --ink-2: #c3cbe0; --muted: #9aa5c3; --focus: #00bcf3; --link: #5cc8f5;
-  background: radial-gradient(70% 120% at 85% 0%, rgb(11 42 92 / .7), transparent 70%), #05072b; }
-.closing .hero-btn-primary { color: #05072b; }
-.country-hero { --focus: #00bcf3; background: radial-gradient(55% 90% at 85% 40%, rgb(11 42 92 / .7), transparent 70%), #05072b; }
+  background: radial-gradient(70% 120% at 85% 0%, rgb(2 31 83 / .7), transparent 70%), #030749; }
+.closing .hero-btn-primary { color: #030749; }
+.country-hero { --focus: #00bcf3; background: radial-gradient(55% 90% at 85% 40%, rgb(2 31 83 / .7), transparent 70%), #030749; }
 
 /* GRA section headings (2026-12-02), as on globalrenewablesalliance.org: bold GRA blue, then a
  * short lime rule. .gra-h = colour + rule; .gra-rule = rule only (headings on the navy, which keep
@@ -749,7 +749,7 @@ html.tx-ready .tx-backdrop::after { background: radial-gradient(120% 70% at 50% 
 .partner-logo { width: auto; height: auto; max-width: 180px; max-height: 52px; } /* logos of any shape fit one box */
 .partner-link { display: inline-flex; border-radius: 6px; }
 /* dummy logos (PartnerLogoImage): grey boxes, 5:2, labelled; height set where used */
-.logo-dummy { display: grid; place-items: center; height: 48px; aspect-ratio: 5 / 2; padding: 0 8px; background: #e5e8ec; color: #4b5563;
+.logo-dummy { display: grid; place-items: center; height: 48px; aspect-ratio: 5 / 2; padding: 0 8px; background: #e2e8f0; color: #4b5563;
   font-size: 10px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
 .partner-tile .logo-dummy { height: 64px; }
 .contact-logo .logo-dummy { height: 40px; }
@@ -834,7 +834,7 @@ html.tx-ready .hero-cue { opacity: calc(1 - var(--hero-out, 0)); }
 .rank-table td.is-sorted { background-color: color-mix(in srgb, var(--teal) 4%, transparent); }
 /* the composite column: the overall score, set apart by a faint teal ground and a hairline
  * divider from the five pillars (wins over the sorted-column tint) */
-.rank-table { --composite-bg: #e3efeb; --composite-rule: #8fbcb0; }
+.rank-table { --composite-bg: #f2f2f2; --composite-rule: #d1d1d1; }
 :root[data-theme="dark"] .rank-table { --composite-bg: #15201c; --composite-rule: #3a6b60; }
 .rank-table .composite-col, .rank-table td.composite-col.is-sorted { background-color: var(--composite-bg); border-left: 2px solid var(--composite-rule); padding-left: 10px; padding-right: 8px; }
 .rank-table .score-cell { transition: background-color .12s; }
@@ -874,7 +874,7 @@ button.score-cell[data-active] .rank-score { outline: 2px solid var(--indicator)
  * reads the same in both themes. */
 .closing { --ink: #f1f4f2; --ink-2: #c3cbe0; --muted: #9aa5c3; --line: rgb(255 255 255 / .1); --link: #5cc8f5; --focus: #00bcf3;
   position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(3rem, 6vw, 4.5rem); color: var(--ink-2);
-  background: radial-gradient(70% 120% at 85% 0%, rgb(11 42 92 / .7), transparent 70%), #05072b; } /* square corners (2026-12-02); GRA navy (2026-12-11) */
+  background: radial-gradient(70% 120% at 85% 0%, rgb(2 31 83 / .7), transparent 70%), #030749; } /* square corners (2026-12-02); GRA navy (2026-12-11) */
 :root[data-theme="dark"] .closing { border: 1px solid rgb(255 255 255 / .07); } /* keeps the card's edge on the dark page */
 .closing-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; --grid-line: rgb(255 255 255 / .035);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 90%);
@@ -918,11 +918,11 @@ button.score-cell[data-active] .rank-score { outline: 2px solid var(--indicator)
 /* country profile header (country/[slug]/page.tsx): compact, calm charcoal with the hero
  * grid and only a soft teal air on the right; the map card uses dark map tokens. */
 .country-hero { --focus: #00bcf3; position: relative; isolation: isolate; overflow: hidden; color: #f1f4f2;
-  background: radial-gradient(55% 90% at 85% 40%, rgb(11 42 92 / .7), transparent 70%), #05072b; } /* GRA navy (2026-12-11; the charcoal was winning over the GRA block) */
+  background: radial-gradient(55% 90% at 85% 40%, rgb(2 31 83 / .7), transparent 70%), #030749; } /* GRA navy (2026-12-11; the charcoal was winning over the GRA block) */
 .country-hero-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; --grid-line: rgb(255 255 255 / .035);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
 .country-flag { display: grid; place-items: center; width: 44px; height: 32px; border-radius: 5px; font-size: 30px; line-height: 1;
-  background: rgb(11 42 92 / .7); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
+  background: rgb(2 31 83 / .7); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 /* country header: composite score block (Figma "Frame 156"). --chip is the score's band colour */
 .score-block { display: flex; flex-wrap: wrap; column-gap: 32px; row-gap: 4px; width: 100%; max-width: 360px; font-size: var(--fs-small); line-height: 19.5px; color: #9aa5c3; }
@@ -1308,7 +1308,7 @@ body:has(.preview-bar) { --preview-h: 64px; }
 .scale-cta:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* country page: the pinned bar (CountryStickyBar) and the pillar list under it */
 .country-sticky { position: fixed; top: var(--preview-h, 0px); left: 0; right: 0; z-index: 40; color: #f1f4f2;
-  background: #05072b; border-bottom: 1px solid rgb(255 255 255 / .08); visibility: hidden; opacity: 0; transform: translateY(-8px);
+  background: #030749; border-bottom: 1px solid rgb(255 255 255 / .08); visibility: hidden; opacity: 0; transform: translateY(-8px);
   transition: opacity .15s, transform .15s, visibility 0s .15s; }
 .country-sticky[data-shown] { visibility: visible; opacity: 1; transform: none; transition: opacity .15s, transform .15s; }
 @media (prefers-reduced-motion: reduce) { .country-sticky, .country-sticky[data-shown] { transition: none; transform: none; } }
@@ -1407,7 +1407,7 @@ body:has(.preview-bar) { --preview-h: 64px; }
  * country header, dark theme) text is white, secondary text white at reduced opacity, and
  * links/headings GRA cyan #00bcf3 (GRA blue is too dark to read on navy).
  * GRA's small meta grey #7a7a7a is not used: 4.3:1 on white fails WCAG AA for small text.
- * Contrast: #353535 12.6:1, #54595f 7.0:1, #0069b3 5.9:1 on white; on #05072b navy: white
+ * Contrast: #353535 12.6:1, #54595f 7.0:1, #0069b3 5.9:1 on white; on #030749 navy: white
  * 19:1, white/0.7 9:1, #00bcf3 9:1. Band chips: #353535 on the light greens ≥5:1. */
 :root:not([data-theme="dark"]) { --ink: #353535; --ink-2: #353535; --muted: #54595f; --brand-ink: #54595f; }
 :root[data-theme="dark"] { --ink: #ffffff; --ink-2: #ffffff; --muted: rgb(255 255 255 / .7); --brand-ink: rgb(255 255 255 / .7);

@@ -16,6 +16,13 @@ logging them, run `scripts/changes.sh mark`.
   `scripts/vercel-prepare.mjs` (npm `prebuild`, Vercel only) copies the site's dataset to
   `.data/admin` and stops the build on example logos, workbooks, PDFs or `.env` files.
   `next.config.ts` ships `.data/admin` with the server functions.
+- **More colours from GRA's website** (user's choice): dark sections (hero, closing card,
+  country header, sticky bar) navy #05072b/#080b36 → #030749 and glow #0b2a5c → #021f53 (the
+  navy on GRA's Global Renewables Summit 2026 page); Overall Score column #e3efeb/#8fbcb0 →
+  #f2f2f2/#d1d1d1; logo placeholders #e5e8ec → #e2e8f0; CFE leaf icon #5b8a00 → GRA green
+  #18ad2b; shadows and the map hatch in black instead of #1f211c; /v1 map in GRA greys (sea
+  #e2e8f0, land #f9f9f9 / #d9d9d9, borders #c9c9c9); map zoom hint in charcoal.
+  `app/globals.css`, `app/(public)/methodology/page.tsx`.
 - **Light-theme greys from GRA's website** (user's choice): stronger lines #c5cfdc → #d1d1d1,
   light fills (selected country row, score-bar tracks) #eef2f7 → #f9f9f9, active tab and
   selected pillar row #eaf3fa → #f2f2f2. `app/globals.css`.

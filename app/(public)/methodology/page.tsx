@@ -130,7 +130,7 @@ export default async function MethodologyPage() {
           {/* Figma 131:75615: what "carbon-free electricity" means, under the description.
            * Fixed wording, like the other methodology notes. */}
           <p className="cfe-note">
-            <Leaf size={24} className="shrink-0 text-[#5b8a00]" />
+            <Leaf size={24} className="shrink-0 text-[#18ad2b]" />
             <span className="text-small leading-[19.5px] text-ink-2">
               <strong className="mr-1 font-semibold">Carbon-free Electricity:</strong>
               Carbon-free electricity (CFE) is electrical power generated from sources that produce no carbon dioxide emissions during operation. Unlike “renewable energy,” which focuses on naturally replenished sources, carbon-free electricity includes both renewables and other zero-carbon or low-carbon firm sources.
