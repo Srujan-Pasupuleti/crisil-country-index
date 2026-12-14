@@ -11,11 +11,11 @@ import { HeroI2Motion, HeroI2Stat } from "./HeroI2Motion";
  *  headline in proportion to the paragraph, the two index-wide figures as small floating pills,
  *  and a three.js globe rising as a dome from the bottom edge: moving topography (contour lines)
  *  and tiny wind turbines, no country singled out (TopoGlobe). Same content as the live hero:
- *  partner logo, headline, context line, both CTAs, the update line, the sample notice and the
+ *  partner logo, headline and context line (shortened 2026-12-15, same meaning), both CTAs, the update line, the sample notice and the
  *  two figures. The headline is split into words server-side so GSAP can raise them in
  *  (HeroI2Motion); everything reads normally without JS. */
-const words = (text: string) => text.split(" ").map((w, i) => (
-  <Fragment key={i}><span className="i2-w"><span className="i2-wi" data-i2-word>{w}</span></span>{" "}</Fragment>
+const words = (text: string, tone = "") => text.split(" ").map((w, i) => (
+  <Fragment key={i}><span className={`i2-w ${tone}`}><span className="i2-wi" data-i2-word>{w}</span></span>{" "}</Fragment>
 ));
 
 export function HeroI2({ summary, sample = true }: { summary: IndexSummary; sample?: boolean }) {
@@ -31,12 +31,14 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
       <TopoGlobe className="i2-hero-globe" />
       <div className="wrap i2-hero-inner">
         <div data-i2-intro><HeroLogos className="i2-logos" /></div>
+        {/* shorter copy, same meaning (user request 2026-12-15), two-tone like the reference:
+            the key words dark, the connecting words grey, the index name in GRA blue */}
         <h1 id="hero-h" className="i2-hero-title">
-          {words("Benchmarking country readiness for corporate renewable power sourcing with")}
-          <span className="i2-hero-topic">{words(HERO_TOPIC)}</span>
+          {words("Benchmark")}{words("country readiness", "is-muted")}<br className="i2-br" />
+          {words("with the", "is-muted")}<span className="i2-hero-topic">{words(HERO_TOPIC)}</span>
         </h1>
         <p className="i2-hero-lead" data-i2-intro>
-          Explore how effectively countries enable businesses to procure renewable power across four key assessment pillars. Every score is underpinned by transparent scoring, robust methodology, and publicly accessible evidence.
+          See how well countries enable businesses to buy renewable power, across four pillars, with transparent scoring and public evidence.
         </p>
         <div className="i2-hero-ctas hero-ctas" data-i2-intro>
           <ExploreCta />

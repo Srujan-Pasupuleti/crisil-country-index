@@ -8,6 +8,15 @@ To catch edits nobody has logged yet: `scripts/changes.sh` lists files changed s
 log was last brought up to date (`scripts/changes.sh diff` for the full diff). After
 logging them, run `scripts/changes.sh mark`.
 
+## 2026-12-15 · Claude chat session
+
+- **Ideation 2, hero copy and style** (branch `ideation-2`; user: shorter text, same meaning,
+  closer to their reference). Headline now "Benchmark country readiness with the Corporate
+  Sourcing Index" (two-tone: key words navy, connecting words grey, index name blue, weight 600);
+  paragraph shortened to one sentence; the "Last updated…" line keeps the client's wording.
+  Buttons across Ideation 2 are compact and sentence case (44px, 8px radius). Files:
+  `components/i2/HeroI2.tsx`, globals.css "Ideation 2".
+
 ## 2026-12-14 · Claude chat session
 
 - **Ideation 2, hero second pass** (branch `ideation-2`; user: smaller headline and figures,
