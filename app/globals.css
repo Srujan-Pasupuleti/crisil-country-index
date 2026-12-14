@@ -615,9 +615,9 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
  * 5.9:1 on white; (dark) ink 18:1, muted 8:1, blue heading 9:1 on the navy. */
 :root:not([data-theme="dark"]):has(.hero[data-look="gra"]) {
   --ink: #1d2733; --ink-2: #353535; --muted: #586373;
-  --bg-sunken: #eef2f7; --line: #e2e8f0; --line-strong: #c5cfdc;
-  --link: #0069b3; --indicator: #0069b3; --focus: #0069b3; --tab-active-bg: #eaf3fa; --seg-on-bg: #0069b3;
-  --gra-heading: #0069b3; --gra-band: #eef2f7; --gra-lines: url(/hero/gra-lines-light.svg);
+  --bg-sunken: #f9f9f9; --line: #e2e8f0; --line-strong: #d1d1d1;
+  --link: #0069b3; --indicator: #0069b3; --focus: #0069b3; --tab-active-bg: #f2f2f2; --seg-on-bg: #0069b3;
+  --gra-heading: #0069b3; --gra-band: #f9f9f9; --gra-lines: url(/hero/gra-lines-light.svg);
   --gra-composite: #e8f1f9; --gra-composite-rule: #8fb6dc;
 }
 :root[data-theme="dark"]:has(.hero[data-look="gra"]) {
@@ -680,8 +680,8 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
  * heading blue 9:1 on the navy; on the navy hero: ink 18:1, muted 10:1, lime 9:1, navy on lime 9:1. */
 :root:not([data-theme="dark"]) {
   --ink: #1d2733; --ink-2: #353535; --muted: #586373;
-  --bg-sunken: #eef2f7; --line: #e2e8f0; --line-strong: #c5cfdc;
-  --link: #0069b3; --indicator: #0069b3; --focus: #0069b3; --tab-active-bg: #eaf3fa;
+  --bg-sunken: #f9f9f9; --line: #e2e8f0; --line-strong: #d1d1d1;
+  --link: #0069b3; --indicator: #0069b3; --focus: #0069b3; --tab-active-bg: #f2f2f2;
   --gra-heading: #0069b3; --gra-composite: #e8f1f9; --gra-composite-rule: #8fb6dc;
 }
 :root[data-theme="dark"] {
