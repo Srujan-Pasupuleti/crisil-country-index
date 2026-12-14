@@ -13,6 +13,10 @@ export type Meta = {
   methodology: { framework: string; scoring: string; sources: string; assumptions: string };
   disclaimer: string;
   sample?: boolean; // false for real assessment data; the sample-data notice shows only when not false
+  /** Optional (YYYY-MM-DD, workbook meta): when this edition was last updated, and the date up to
+   *  which its data were collected. Shown in the hero and on the methodology page. */
+  last_updated?: string;
+  data_cutoff?: string;
 };
 
 export type Country = {

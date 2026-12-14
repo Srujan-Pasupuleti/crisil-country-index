@@ -28,7 +28,7 @@ export function CompositeHistogram({ values, score, median, bands, min, max, cou
   return (
     <figure>
       <div role="img" className="relative"
-        aria-label={`Composite scores of ${n} countries on a ${min} to ${max} scale. ${countryName} scores ${fmtScore(score)}, higher than ${pctBelow}% of countries${median != null ? `; the index median is ${fmtScore(median)}` : ""}.`}>
+        aria-label={`Overall Scores of ${n} countries on a ${min} to ${max} scale. ${countryName} scores ${fmtScore(score)}, higher than ${pctBelow}% of countries${median != null ? `; the index median is ${fmtScore(median)}` : ""}.`}>
         {/* markers above the bars */}
         <div aria-hidden className="relative h-9">
           <span className="absolute bottom-0 flex -translate-x-1/2 flex-col items-center" style={{ left: `${pct(score)}%` }}>

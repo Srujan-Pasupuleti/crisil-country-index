@@ -10,27 +10,27 @@ import { ArrowUpRight } from "@/components/ui/icons";
  *  addresses. `email: null` would show "To be confirmed".
  *  On the hero comparison build, email links stay usable (HomeOnlyLinks exempts mailto:),
  *  website links are turned off like every other link that leaves the home page. */
-type Contact = { id: "gra" | "crisil"; name: string; email: string | null; site: { href: string; label: string } };
+type Contact = { id: "gra" | "crisil"; name: string; role: string; email: string | null; site: { href: string; label: string } };
 const CONTACTS: Contact[] = [
-  { id: "gra", name: "Global Renewables Alliance", email: "contact.gra@example.com", site: { href: "https://globalrenewablesalliance.org/", label: "globalrenewablesalliance.org" } },
-  { id: "crisil", name: "Crisil", email: "contact.crisil@example.com", site: { href: "https://www.crisil.com/", label: "crisil.com" } },
+  { id: "gra", name: "Global Renewables Alliance", role: "Index owner", email: "contact.gra@example.com", site: { href: "https://globalrenewablesalliance.org/", label: "globalrenewablesalliance.org" } },
+  { id: "crisil", name: "Crisil", role: "Data compilation", email: "contact.crisil@example.com", site: { href: "https://www.crisil.com/", label: "crisil.com" } },
 ];
 
 export function ContactStrip() {
   return (
     <section aria-labelledby="contact-h" className="wrap pb-[clamp(2rem,4vw,3rem)]">
       <div className="contact-box">
-      <h2 id="contact-h" className="text-heading-s font-bold leading-tight tracking-tight text-ink">Contact Us</h2>
+      <h2 id="contact-h" className="gra-h text-heading-s font-bold leading-tight tracking-tight">Contact Us</h2>
       <ul className="contact-list mt-6 grid md:grid-cols-2">
         {CONTACTS.map((c) => (
           <li key={c.id} className="contact-item">
             {/* the logo is decorative here: the name follows as text */}
-            <div className="contact-logo">
-              {c.id === "gra"
-                ? <Image src="/logos/gra-logo.png" alt="" width={105} height={40} className="hero-logo-gra" />
-                : <span aria-hidden className="hero-logo-crisil">CRISIL LOGO</span>}
+            {/* GRA's logo only (no Crisil logo, 2026-12-11); an empty slot keeps the names level */}
+            <div className="contact-logo" style={{ minHeight: 40 }}>
+              {c.id === "gra" && <Image src="/logos/gra-logo.png" alt="" width={105} height={40} className="hero-logo-gra" />}
             </div>
             <p className="mt-4 text-body font-semibold leading-snug text-ink">{c.name}</p>
+            <p className="mt-0.5 text-small text-muted">{c.role}</p>
             <dl className="mt-3 grid gap-2 text-small leading-[1.5]">
               <div className="flex gap-3">
                 <dt className="w-16 shrink-0 text-muted">Email</dt>

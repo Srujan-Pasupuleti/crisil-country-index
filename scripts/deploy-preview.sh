@@ -32,6 +32,12 @@ deploy() {
   local project; project=$(sed -n 's/.*"projectName":"\([^"]*\)".*/\1/p' "$setup/.vercel/project.json")
   local work; work="$(mktemp -d)/$project"; mkdir -p "$work"
 
+  # example logos of real organisations (lib/partners.ts, `example: true`) are for the local
+  # mock-up only: never deploy them
+  if grep -q "example: true" lib/partners.ts || [ -d public/logos/example ]; then
+    echo "   STOP: lib/partners.ts still uses example logos (public/logos/example/). Replace them with the real stakeholders' logos before deploying." >&2
+    exit 1
+  fi
   # the code: tracked and not-ignored files only (git's own rules keep secrets and client files out)
   git ls-files -co --exclude-standard -z | grep -z -v '^Claude outputs/' | xargs -0 -I{} rsync -R "{}" "$work/"
   # the site's setup

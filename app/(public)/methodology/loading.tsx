@@ -8,9 +8,9 @@ export default function MethodologyLoading() {
   return (
     <Loading label="Loading methodology" className="wrap pb-16">
       {/* the fixed wording is shown as is; only what comes from the data is a placeholder */}
-      <header className="border-b border-line pb-10 pt-10 sm:pt-14">
+      <header className="rule-green border-b pb-10 pt-10 sm:pt-14">
         <Skel className="h-3.5 w-56" />
-        <h1 className="mt-3 text-heading-m font-bold leading-tight tracking-tight text-ink sm:text-heading-l">Methodology</h1>
+        <h1 className="gra-h no-rule mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l">Methodology</h1>
         <p className="mt-3 max-w-[60ch] text-lead leading-relaxed text-ink-2">
           Understand how countries are assessed, how scores are assigned and the evidence behind the Country Index.
         </p>
@@ -22,7 +22,7 @@ export default function MethodologyLoading() {
         </div>
         <div className="min-w-0">
           {[[100, 96, 88, 54], [100, 94, 70], [100, 98, 90, 82, 40]].map((lines, i) => (
-            <div key={i} className="border-b border-line py-10 first:pt-0">
+            <div key={i} className="py-10 first:pt-0">
               <Skel className="h-6 w-56 max-w-full" />
               <SkelText className="mt-6 max-w-[72ch]" widths={lines} line="h-3.5" />
             </div>

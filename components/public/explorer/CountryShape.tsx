@@ -11,7 +11,7 @@ const W = 320, H = 320, PAD = 36;
 // the country alone, no map: the explorer panel preview (wide, short) and the profile hero (square)
 const ALONE = { solo: [400, 210, 22], float: [400, 400, 14] } as const;
 
-/** The selected country drawn from the same world-atlas 50m geometry as the maps.
+/** The selected country drawn from the same 50m geometry (India POV, components/public/geo.ts) as the maps.
  *  Mercator, rotated to the country's own longitude so countries across the date line
  *  (Russia, Fiji) stay whole. The neighbours are ghosted in, faintly, for
  *  edges; the country is drawn in the selection mint with a medium-teal outline, as on

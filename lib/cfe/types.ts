@@ -21,6 +21,8 @@ export type FMeta = {
   bands: ScoreBand[];                 // readiness bands for pillar and composite scores, 0–100
   show_composite: boolean;
   sample: boolean;                    // true only for placeholder data (drives the sample notice)
+  last_updated?: string;              // YYYY-MM-DD, optional: when this edition was last updated
+  data_cutoff?: string;               // YYYY-MM-DD, optional: data collected up to this date
 };
 
 export type FPillar = { pillar_id: string; name: string; description: string; weight: number; weight_rationale: string; display_order: number };

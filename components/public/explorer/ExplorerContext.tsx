@@ -77,7 +77,7 @@ export function ExplorerProvider({ summary, children }: { summary: IndexSummary;
     if (next.has(i)) next.delete(i); else next.add(i);
     return next.size === 0 || next.size === meta.score_bands.length ? null : next;
   }), [meta.score_bands.length]);
-  const measureLabel = measure === COMPOSITE ? "Composite score" : pillars.find((p) => p.pillar_id === measure)?.name ?? "";
+  const measureLabel = measure === COMPOSITE ? "Overall Score" : pillars.find((p) => p.pillar_id === measure)?.name ?? "";
 
   const openScore = useCallback((countryId: string, pillarId: string, from?: HTMLElement | null) => {
     // a rationale is a lookup: it does not change the explorer selection (which would

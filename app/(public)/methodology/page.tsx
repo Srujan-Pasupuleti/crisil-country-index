@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { OWNER, PRODUCER } from "@/lib/partners";
+import { UPDATE_NOTE, lastUpdatedLine } from "@/lib/updates";
 import { PILLAR_COLOURS, WeightPie, pieStarts } from "@/components/ui/WeightPie";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -65,15 +67,15 @@ export default async function MethodologyPage() {
           </ol>
         </nav>
         {/* the home page's section headline style (24px Bold, 32px from 640px) */}
-        <h1 className="mt-3 text-heading-m font-bold leading-tight tracking-tight text-ink sm:text-heading-l">Methodology</h1>
+        <h1 className="gra-h no-rule mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l">Methodology</h1>
       </StickyPageHead>
-      <div className="page-head-rest border-b border-line pb-10">
+      <div className="page-head-rest rule-green border-b pb-10">
         <p className="max-w-[60ch] text-lead leading-relaxed text-ink-2">
           Understand how countries are assessed, how scores are assigned and the evidence behind the Country Index.
         </p>
         <p className="mt-4 text-small text-muted num">
           {/* "Updated monthly" replaced the Updates & reporting period section (2026-11-26) */}
-          Reporting period {periodShort}<span aria-hidden> · </span>Updated monthly<span aria-hidden> · </span>{pillars.length} pillars<span aria-hidden> · </span>Scale {meta.score_min}–{meta.score_max}
+          Reporting period {periodShort}<span aria-hidden> · </span>Updated monthly{lastUpdatedLine(meta) && <><span aria-hidden> · </span>{lastUpdatedLine(meta)}</>}<span aria-hidden> · </span>{pillars.length} pillars<span aria-hidden> · </span>Scale {meta.score_min}–{meta.score_max}
           {sample && <><span aria-hidden> · </span>Sample data — not a Crisil assessment</>}
         </p>
       </div>
@@ -89,6 +91,10 @@ export default async function MethodologyPage() {
               {meta.methodology.framework.trim()
                 ? <Published text={withoutWeights(meta.methodology.framework)} what="framework description" />
                 : meta.intro ? <p className="text-lead leading-[1.75] text-ink-2">{withoutWeights(meta.intro)}</p> : <Missing what="framework description" />}
+              {/* who stands behind it (lib/partners.ts) */}
+              <p className="mt-4 text-body leading-relaxed text-ink-2">The index is a {OWNER.name} tracker. {PRODUCER.name} compiles the data and produces the index.</p>
+              {/* how current it is: after what the index is and who is behind it */}
+              <p className="mt-4 text-body leading-relaxed text-ink-2">{UPDATE_NOTE}{lastUpdatedLine(meta) && <> {lastUpdatedLine(meta)}.</>}</p>
             </div>
             {pillars.length === 0 ? <Missing what="pillar definitions" /> : (
               <div style={{ flex: "0 1 540px", minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "28px" }}>
@@ -129,7 +135,7 @@ export default async function MethodologyPage() {
 
         <Section id="bands">
           <p className="text-body leading-[1.75] text-ink-2 num">
-            {meta.show_composite ? "Pillar and composite scores" : "Pillar scores"} run from {meta.score_min} to {meta.score_max} and fall into {countWord(bands.length)} readiness bands.
+            {meta.show_composite ? "Pillar and overall scores" : "Pillar scores"} run from {meta.score_min} to {meta.score_max} and fall into {countWord(bands.length)} readiness bands.
           </p>
           {/* Figma 24:72075: one block per band, widths in proportion to each band's range, the
            * band's own fill with its ink (dark on light bands, white on deep ones) */}
@@ -194,7 +200,7 @@ export default async function MethodologyPage() {
                         {pl.weight != null && (
                           <div className="flex shrink-0 items-center gap-2">
                             {weighted.length > 1 && <PillarShareBar pillars={pillars} current={pi} />}
-                            <p className="text-small leading-[1.5] text-ink-2 num">{pct(pl.weight)} of the composite</p>
+                            <p className="text-small leading-[1.5] text-ink-2 num">{pct(pl.weight)} of the overall score</p>
                           </div>
                         )}
                       </summary>
@@ -288,15 +294,16 @@ export default async function MethodologyPage() {
   );
 }
 
-/** One section: heading (20px Bold, below the page title's 24/32px), 24px, content; 40px + a divider + 40px between sections. The
+/** One section: heading (24px Bold, GRA blue, lime rule), 24px, content; 80px between sections. The
  *  heading takes focus when its tab is clicked (tabIndex -1), so keyboard and screen-reader
  *  users land where the page scrolled to. */
 function Section({ id, children }: { id: SectionId; children: ReactNode }) {
   const title = SECTIONS.find((s) => s.id === id)!.label;
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="method-section border-b border-line py-10 first:pt-0 last:border-b-0">
-      {/* the same bold, tight style as the page title, but smaller (20px vs 24/32px) */}
-      <h2 id={`${id}-h`} tabIndex={-1} className="text-heading-s font-bold leading-tight tracking-tight text-ink outline-none">{title}</h2>
+    <section id={id} aria-labelledby={`${id}-h`} className="method-section py-10 first:pt-0">
+      {/* GRA's section heading: bold blue with a short lime rule under it (globals.css .gra-h), in
+          place of the grey full-width divider between sections */}
+      <h2 id={`${id}-h`} tabIndex={-1} className="gra-h text-heading-m font-bold leading-tight tracking-tight outline-none">{title}</h2>
       <div className="mt-6 min-w-0">{children}</div>
     </section>
   );
@@ -316,9 +323,9 @@ function ScoreSteps({ p }: { p: NonNullable<Awaited<ReturnType<typeof getSiteSna
   const anchors = levels.length ? `, with descriptions for ${joinList(levels.map((l) => `${l.score} (${l.label})`))}` : "";
   const steps = [
     { Icon: FadersHorizontal, title: "Indicator scores",
-      text: scale ? `Each indicator is scored in whole numbers from ${scale.min} to ${scale.max}${anchors}; the scores between them fall between those descriptions.` : "Each indicator is scored against defined anchors." },
+      text: scale ? `Each indicator is scored in whole numbers from ${scale.min} to ${scale.max}${anchors}; the scores between them fall between those descriptions. A score of 0 means the route or measure is not available in that market and counts as 0; routes that do not apply are left out.` : "Each indicator is scored against defined anchors." },
     { Icon: Stack, title: "Pillar scores", text: `A pillar score is the weighted average of its indicator scores, expressed on a scale of ${meta.score_max}.` },
-    ...(meta.show_composite ? [{ Icon: GlobeGrid, title: "Composite score", text: `The composite score is the weighted average of the pillar scores, expressed on a scale of ${meta.score_max}.` }] : []),
+    ...(meta.show_composite ? [{ Icon: GlobeGrid, title: "Overall Score", text: `The overall score is the weighted average of the pillar scores, expressed on a scale of ${meta.score_max}.` }] : []),
   ];
   return (
     <div>
@@ -336,7 +343,7 @@ function ScoreSteps({ p }: { p: NonNullable<Awaited<ReturnType<typeof getSiteSna
           </li>
         ))}
       </ol>
-      {!meta.show_composite && <p className="mt-4 text-body leading-[1.5] text-ink-2">Composite scores are not published for this edition; countries are compared pillar by pillar.</p>}
+      {!meta.show_composite && <p className="mt-4 text-body leading-[1.5] text-ink-2">Overall Scores are not published for this edition; countries are compared pillar by pillar.</p>}
       <p className="score-note">
         <Info size={20} className="shrink-0 text-muted" />
         <span className="text-small leading-[19.5px]"><strong className="mr-1.5 font-semibold">Note:</strong>Indicators that cannot be assessed are excluded, and the remaining indicator weights are proportionately adjusted.</span>

@@ -14,7 +14,7 @@ export function PillarSelector() {
   const { summary, overview, showOverview, measure, setMeasure } = useExplorer();
   const options = [
     { id: OVERVIEW, name: "Overview" },
-    ...(summary.meta.show_composite ? [{ id: COMPOSITE, name: "Composite" }] : []),
+    ...(summary.meta.show_composite ? [{ id: COMPOSITE, name: "Overall Score" }] : []),
     ...summary.pillars.map((p) => ({ id: p.pillar_id, name: p.name })),
   ];
   const current = overview ? OVERVIEW : measure;

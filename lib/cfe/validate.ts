@@ -56,6 +56,7 @@ export function validate(wb: RawWorkbook): { framework: Framework | null; valida
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m("as_of"))) err({ code: "meta.as_of", message: `as_of must be a reporting period like 2026-11 (found “${m("as_of")}”).`, tab: "meta", row: metaRow("as_of"), column: "value" });
   const scaleMin = Number(m("scale_min")), scaleMax = Number(m("scale_max"));
   if (!Number.isInteger(scaleMin) || !Number.isInteger(scaleMax) || scaleMin >= scaleMax) err({ code: "meta.scale", message: "scale_min and scale_max must be whole numbers with min below max (e.g. 1 and 5).", tab: "meta", row: metaRow("scale_min"), column: "value" });
+  for (const f of ["last_updated", "data_cutoff"]) if (m(f) && !/^\d{4}-\d{2}-\d{2}$/.test(m(f))) err({ code: `meta.${f}`, message: `${f} must be a date like 2026-12-31 (found “${m(f)}”), or left empty.`, tab: "meta", row: metaRow(f), column: "value" });
   if (!/^(yes|no)$/i.test(m("show_composite"))) err({ code: "meta.show_composite", message: "show_composite must be yes or no.", tab: "meta", row: metaRow("show_composite"), column: "value" });
 
   const levels = rows("levels"), bands = rows("bands"), pillars = rows("pillars"), kpis = rows("kpis"),
@@ -114,12 +115,13 @@ export function validate(wb: RawWorkbook): { framework: Framework | null; valida
     if (!k.by_route && a.route_id) err({ ...at, code: "assessments.route_unexpected", message: `“${k.name}” has a single score: leave route_id empty.`, column: "route_id" });
     if (a.route_id && !routeIds.has(a.route_id)) err({ ...at, code: "assessments.route", message: `Route “${a.route_id}” isn’t on the routes tab.`, column: "route_id" });
     if (a.score != null) {
-      if (!Number.isInteger(a.score) || a.score < scaleMin || a.score > scaleMax) err({ ...at, code: "assessments.score", message: `Score ${a.score} is not a whole number from ${scaleMin} to ${scaleMax}. Leave it empty if the KPI can’t be assessed.`, column: "score" });
-      else if (levelSet.size && !levelSet.has(a.score)) warn({ ...at, code: "assessments.between_levels", message: `Score ${a.score} is between the defined levels (${[...levelSet].sort().join(", ")}). Check it was intended.`, column: "score" });
-      if (!a.rationale) err({ ...at, code: "assessments.rationale", message: "Every score needs a rationale.", column: "rationale" });
+      // 0 = the route is not available in this market: a real score that counts as 0 in the average (Crisil, Dec 2026)
+      if (!Number.isInteger(a.score) || (a.score < scaleMin && a.score !== 0) || a.score > scaleMax) err({ ...at, code: "assessments.score", message: `Score ${a.score} is not a whole number from ${scaleMin} to ${scaleMax} (or 0 for a route that isn’t available). Leave it empty if the KPI can’t be assessed.`, column: "score" });
+      else if (a.score !== 0 && levelSet.size && !levelSet.has(a.score)) warn({ ...at, code: "assessments.between_levels", message: `Score ${a.score} is between the defined levels (${[...levelSet].sort().join(", ")}). Check it was intended.`, column: "score" });
+      if (!a.rationale && !a.finding) err({ ...at, code: "assessments.rationale", message: "Every score needs a finding or a rationale.", column: "rationale" });
     } else {
       warn({ ...at, code: "assessments.not_assessed", message: "No score: this KPI is treated as not assessed and left out of the averages.", column: "score" });
-      if (!a.rationale) warn({ ...at, code: "assessments.not_assessed_reason", message: "Say why it isn’t assessed in the rationale.", column: "rationale" });
+      if (!a.rationale && !a.finding) warn({ ...at, code: "assessments.not_assessed_reason", message: "Say why it isn’t assessed in the rationale.", column: "rationale" });
     }
     if (/,\s*,?\s*$/.test(a.rationale)) warn({ ...at, code: "assessments.unfinished", message: "The rationale ends with a comma — it may be unfinished.", column: "rationale" });
   }
@@ -159,6 +161,7 @@ export function validate(wb: RawWorkbook): { framework: Framework | null; valida
       // sample_data: yes marks placeholder data, so the site shows the sample notice
       // (optional; absent or anything but "yes" means a real assessment)
       sample: /^yes$/i.test(m("sample_data")),
+      ...(m("last_updated") ? { last_updated: m("last_updated") } : {}), ...(m("data_cutoff") ? { data_cutoff: m("data_cutoff") } : {}),
     },
     pillars: pillars.map(({ _row, ...p }, i): FPillar => { void _row; return { ...p, display_order: order(p.display_order, i) }; }),
     kpis: kpis.map(({ _row, ...k }, i): FKpi => { void _row; return { ...k, group: k.group || null, display_order: order(k.display_order, i) }; }),

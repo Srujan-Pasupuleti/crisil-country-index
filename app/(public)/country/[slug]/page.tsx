@@ -7,7 +7,6 @@ import { getSiteSnapshot } from "@/lib/preview";
 import { allBands, bandFor, fmtScore, formatAsOf, formatAsOfShort } from "@/lib/bands";
 import type { Reference } from "@/lib/types";
 import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
-import { CountryShape } from "@/components/public/explorer/CountryShape";
 import { CountrySkeleton } from "@/components/public/country/CountrySkeleton";
 import { flagOf } from "@/lib/flag";
 import { PillarExplorer, type PillarRow } from "@/components/public/country/PillarExplorer";
@@ -97,7 +96,7 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
     const parts: string[] = [];
     if (showComposite && compositeMedian != null) {
       const d = Math.round(country.composite_score!) - Math.round(compositeMedian); // from the whole numbers shown
-      parts.push(d === 0 ? `${country.name}'s composite score equals the index median` : `${country.name}'s composite score is ${fmtScore(Math.abs(d))} ${Math.abs(d) === 1 ? "point" : "points"} ${d > 0 ? "above" : "below"} the index median`);
+      parts.push(d === 0 ? `${country.name}'s overall score equals the index median` : `${country.name}'s overall score is ${fmtScore(Math.abs(d))} ${Math.abs(d) === 1 ? "point" : "points"} ${d > 0 ? "above" : "below"} the index median`);
     }
     if (strongest && weakest) parts.push(`its highest pillar is ${strongest.name} (${fmtScore(me.scores[strongest.pillar_id])}) and its lowest ${weakest.name} (${fmtScore(me.scores[weakest.pillar_id])})`);
     if (!parts.length) return scored.length ? `${country.name} has published scores on ${scored.length} of ${pillars.length} pillars.` : null;
@@ -147,20 +146,20 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
       {/* ── compact summary header: identity, the numbers, one line, actions; map card right ── */}
       <header className="country-hero">
         <div aria-hidden className="country-hero-grid" />
-        <div className="wrap relative grid gap-8 py-8 md:grid-cols-[minmax(0,1fr)_220px] md:items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-12 lg:py-10">
+        <div className="wrap relative grid gap-8 py-8 lg:py-10">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="text-small">
-              <ol className="flex flex-wrap items-center gap-2 text-[rgb(232_239_236/0.6)]">
-                <li><Link href="/#map" className="tap transition-colors hover:text-white">Explore countries</Link></li>
+              <ol className="flex flex-wrap items-center gap-2 text-[rgb(214_220_238/0.6)]">
+                <li><Link href="/#map" className="tap transition-colors hover:text-white">Country scorecards</Link></li>
                 <li aria-hidden>/</li>
-                <li aria-current="page" className="text-[rgb(232_239_236/0.9)]">{country.name}</li>
+                <li aria-current="page" className="text-[rgb(214_220_238/0.9)]">{country.name}</li>
               </ol>
             </nav>
             <div className="mt-5 flex items-center gap-3.5">
               {flag && <span aria-hidden className="country-flag">{flag}</span>}
               <h1 id="country-title" className="text-title font-semibold leading-[1.05] tracking-[-0.03em] text-white">{country.name}</h1>
             </div>
-            <p className="mt-2 text-small text-[rgb(232_239_236/0.6)] num">
+            <p className="mt-2 text-small text-[rgb(214_220_238/0.6)] num">
               <abbr title="ISO 3166-1 alpha-3 code" className="no-underline">{country.iso_code}</abbr>{country.region && <><span aria-hidden> · </span>{country.region}</>}<span aria-hidden> · </span>Reporting period {periodShort}
               {sample && <><span aria-hidden> · </span>Sample data — not a Crisil assessment</>}
             </p>
@@ -170,12 +169,12 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
                  The bar is decorative: the numeral and band label carry the score. */
               <dl className="score-block mt-6">
                 <div className="score-block-main">
-                  <dt>Composite score</dt>
+                  <dt>Overall Score</dt>
                   <dd className="mt-0.5">
                     <span className="flex items-end justify-between gap-4">
                       <span className="flex items-baseline gap-0.5 whitespace-nowrap font-semibold num">
                         <span className="text-title leading-[1.1] tracking-[-0.025em] text-white">{fmtScore(country.composite_score!)}</span>
-                        <span className="text-heading-s tracking-[-0.015em] text-[#8b9794]">/{meta.score_max}</span>
+                        <span className="text-heading-s tracking-[-0.015em] text-[#9aa5c3]">/{meta.score_max}</span>
                       </span>
                       <span className="score-block-chip" style={{ "--chip": compositeBand.fill } as React.CSSProperties}>{compositeBand.label}</span>
                     </span>
@@ -186,7 +185,7 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
                 </div>
                 <div className="score-block-stat">
                   <dt>Global rank:</dt>
-                  <dd><Link href="/#rankings" className="tap transition-colors hover:text-[#9fe3d6]"><span className="font-semibold text-[#f1f4f2]">#{me.rank}</span> of {composites.length}</Link></dd>
+                  <dd><Link href="/#rankings" className="tap transition-colors hover:text-[#8cc63f]"><span className="font-semibold text-[#f1f4f2]">#{me.rank}</span> of {composites.length}</Link></dd>
                 </div>
                 {compositeMedian != null && (
                   <div className="score-block-stat">
@@ -195,20 +194,14 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
                   </div>
                 )}
               </dl>
-            ) : <p className="mt-6 text-ui text-[rgb(232_239_236/0.75)]">No composite score is published for {country.name}.</p>}
+            ) : <p className="mt-6 text-ui text-[rgb(214_220_238/0.75)]">No overall score is published for {country.name}.</p>}
 
-            {takeaway && <p className="mt-5 max-w-[64ch] text-body leading-relaxed text-[rgb(232_239_236/0.8)]">{takeaway}</p>}
+            {takeaway && <p className="mt-5 max-w-[64ch] text-body leading-relaxed text-[rgb(214_220_238/0.8)]">{takeaway}</p>}
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/?select=${encodeURIComponent(country.country_id)}#map`} className="hero-btn hero-btn-primary !h-11 !min-w-0">View on map<span className="box" aria-hidden><ArrowRight size={15} /></span></Link>
-            </div>
           </div>
 
-          {/* the country alone, floating on the hero ground (no card, no map) */}
-          <Link href={`/?select=${encodeURIComponent(country.country_id)}#map`} aria-label={`Show ${country.name} on the world map`}
-            className="country-float mx-auto hidden aspect-square w-full max-w-[340px] md:block lg:-my-6 lg:max-w-none">
-            <CountryShape iso={country.iso_code} name={country.name} fill="" variant="float" />
-          </Link>
+          {/* the country silhouette and "View on map" were removed (client request 2026-12-03:
+              no maps on the country page; the home page no longer has a map in Version 3) */}
         </div>
       </header>
 
@@ -219,8 +212,8 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
           <section aria-labelledby="bench-h" className="py-10">
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
               <div>
-                <h2 id="bench-h" className="text-heading-s font-semibold tracking-[-0.02em] text-ink">Against the index</h2>
-                <p className="mt-1 text-ui text-muted">Composite scores of every country in the index.</p>
+                <h2 id="bench-h" className="gra-h text-heading-s font-bold tracking-[-0.02em]">Against the index</h2>
+                <p className="mt-1 text-ui text-muted">Overall Scores of every country in the index.</p>
               </div>
               <p className="text-ui text-ink-2 num">Higher than <strong className="font-semibold text-ink">{Math.round((below / composites.length) * 100)}%</strong> of {nCountries(composites.length)}</p>
             </div>

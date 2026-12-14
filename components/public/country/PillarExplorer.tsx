@@ -54,7 +54,7 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
   // the score in the band's colour, with a 2px ink line at the pillar's index median.
   const rowBody = (r: PillarRow) => (
     <>
-      <span className="flex items-center gap-3 text-small font-semibold leading-[19.5px]">
+      <span className="flex items-center gap-3 font-semibold" style={{ fontSize: 14, lineHeight: "20px" }}>
         <span className="min-w-0 flex-1 text-ink">{r.name}</span>
         {r.score != null
           ? <span className="flex shrink-0 items-baseline gap-0.5 whitespace-nowrap num"><span className="text-ink">{fmtScore(r.score)}</span><span className="text-muted">/{max}</span></span>
@@ -78,12 +78,12 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
   );
 
   return (
-    <section id="performance" aria-labelledby="perf-h" className="scroll-mt-24 border-t border-line py-10">
-      <h2 id="perf-h" className="text-heading-s font-semibold tracking-[-0.02em] text-ink">Pillar performance</h2>
+    <section id="performance" aria-labelledby="perf-h" className="scroll-mt-24 rule-green border-t py-10">
+      <h2 id="perf-h" className="gra-h text-heading-s font-bold tracking-[-0.02em]">Pillar performance</h2>
       <p className="mt-1 text-ui text-muted">Explore each pillar&rsquo;s performance, rationale and supporting evidence.</p>
 
       {/* ── md and up: chart (navigation) left, the selected pillar's assessment right ── */}
-      <div className="mt-6 hidden gap-8 md:grid md:grid-cols-[320px_minmax(0,1fr)] lg:gap-12">
+      <div className="mt-6 hidden gap-8 md:grid lg:gap-12" style={{ gridTemplateColumns: "340px minmax(0, 1fr)" }}>
         {/* stays in view below the pinned country bar while the detail scrolls */}
         <div className="pillar-nav">
           <ul className="grid gap-1" onMouseLeave={() => setTip(null)}>

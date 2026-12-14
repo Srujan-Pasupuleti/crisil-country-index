@@ -50,7 +50,7 @@ export function CountryPanel({ view }: { view: "globe" | "flat" }) {
   // what the tab is about: the composite (Overview and Composite), or one pillar
   const pillar = !overview && measure !== COMPOSITE ? pillars.find((p) => p.pillar_id === measure) : undefined;
   const primary = pillar ? c.scores[pillar.pillar_id] ?? null : meta.show_composite ? c.composite_score : null;
-  const primaryLabel = pillar ? pillar.name : "Composite";
+  const primaryLabel = pillar ? pillar.name : "Overall Score";
   const band = primary != null ? bandFor(primary, meta.score_bands) : null;
   const rank = rankOf(c.country_id);
   const flag = flagOf(c.iso_code);

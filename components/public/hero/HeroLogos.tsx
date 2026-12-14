@@ -14,8 +14,7 @@ export function HeroLogos({ className = "" }: { className?: string }) {
   return (
     <div className={`hero-logos ${className}`}>
       <Image src="/logos/gra-logo.png" alt="Global Renewables Alliance" width={126} height={48} loading="eager" className="hero-logo-gra" />
-      <span aria-hidden className="hero-logos-rule" />
-      <span role="img" aria-label="Crisil logo (placeholder)" className="hero-logo-crisil">CRISIL LOGO</span>
+      {/* the Crisil logo was removed everywhere (client request 2026-12-11) */}
     </div>
   );
 }

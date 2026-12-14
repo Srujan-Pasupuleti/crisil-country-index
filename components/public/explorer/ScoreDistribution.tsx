@@ -24,7 +24,7 @@ export function ScoreDistribution() {
   const { meta, pillars, countries } = summary;
 
   const assessments: Assessment[] = useMemo(() => [
-    ...(meta.show_composite ? [{ id: COMPOSITE, name: "Composite score", values: countries.map((c) => c.composite_score) }] : []),
+    ...(meta.show_composite ? [{ id: COMPOSITE, name: "Overall Score", values: countries.map((c) => c.composite_score) }] : []),
     ...pillars.map((p) => ({ id: p.pillar_id, name: p.name, values: countries.map((c) => c.scores[p.pillar_id] ?? null) })),
   ].map((a) => ({ id: a.id, name: a.name, dist: distribution(a.values, meta.score_bands) })), [meta, pillars, countries]);
   const bands = useMemo(() => assessments[0]?.dist.bands ?? [], [assessments]);
@@ -72,7 +72,7 @@ export function ScoreDistribution() {
   return (
     <section id="distribution" aria-labelledby="dist-h" className="wrap pb-[clamp(1rem,3vh,2rem)]">
       <p className="eyebrow">Global performance</p>
-      <h2 id="dist-h" className="mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-ink">
+      <h2 id="dist-h" className="gra-h mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-ink">
         Where countries <span className="grad-text">stand</span>
       </h2>
       <p className="mt-4 max-w-[62ch] text-body leading-relaxed text-muted">

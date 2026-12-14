@@ -85,6 +85,7 @@ export function toPayload(f: Framework): Payload {
     meta: {
       index_name: f.meta.index_name, as_of: f.meta.as_of, intro: f.meta.intro, disclaimer: f.meta.disclaimer, methodology: f.meta.methodology,
       score_min: 0, score_max: 100, score_bands: f.meta.bands, show_composite: f.meta.show_composite, sample: f.meta.sample,
+      ...(f.meta.last_updated ? { last_updated: f.meta.last_updated } : {}), ...(f.meta.data_cutoff ? { data_cutoff: f.meta.data_cutoff } : {}),
     },
     countries,
     not_assessed: byOrder(f.countries).filter((c) => !assessed.includes(c)).map((c) => ({ country_id: c.country_id, name: c.name, iso_code: c.iso_code, slug: c.slug, region: c.region ?? "" })),

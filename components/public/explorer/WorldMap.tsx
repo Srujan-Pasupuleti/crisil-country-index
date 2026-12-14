@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { geoArea, geoEqualEarth, geoPath, type GeoPermissibleObjects } from "d3-geo";
+import { geoArea, geoEqualEarth, geoMercator, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { feature, mesh } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import type { Feature, Geometry } from "geojson";
@@ -11,6 +11,7 @@ import { ISO_TO_NUM, SMALL_AREA, loadTopo, loadedTopo } from "../geo";
 import type { GeoViewHandle } from "./Globe";
 import { MapControls, WheelHint, tween, useWheelZoom } from "./MapControls";
 import { Skel } from "@/components/ui/Skeleton";
+import type { MapRegion } from "@/lib/map-scope";
 
 export type MapItem = { id: string; iso: string; name: string; value: number | null; rank: number };
 
@@ -21,7 +22,7 @@ type View = { k: number; x: number; y: number };
 const IDENTITY: View = { k: 1, x: 0, y: 0 };
 
 /** Flat world map (Equal Earth), the Country Explorer's second view, filling its container
- *  at its true aspect (the sea fills the rest). Same family as the globe: world-atlas 50m,
+ *  at its true aspect (the sea fills the rest). Same family as the globe: the shared 50m geometry (India POV, geo.ts),
  *  a pale misty sea, borders and coastlines as separate fine meshes, the same selection
  *  and hover treatment, ringed markers for countries too small to click.
  *
@@ -30,11 +31,14 @@ const IDENTITY: View = { k: 1, x: 0, y: 0 };
  *  fits the selected country, resets and expands. Panning stops at the map's edges.
  *  A selection is fitted with padding (small states get a minimum size); the visitor's own
  *  pan and zoom are kept until the selection changes. */
-export function WorldMap({ ref, items, bands, activeBands, selectedId, onSelect, metricLabel, neutral, expanded = false, onExpand }: {
+export function WorldMap({ ref, items, bands, activeBands, selectedId, onSelect, metricLabel, neutral, expanded = false, onExpand, region }: {
   ref?: React.Ref<GeoViewHandle>;
   items: MapItem[]; bands: ScoreBand[]; activeBands: Set<number> | null; selectedId: string | null;
   onSelect: (id: string) => void; metricLabel: string; neutral: boolean;
   expanded?: boolean; onExpand?: () => void;
+  /** Frame one region (lib/map-scope.ts) instead of the whole world: centred on it, fitted to
+   *  its outline and clipped to the viewer, so the map fills the box with no empty margins. */
+  region?: MapRegion;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -68,7 +72,12 @@ export function WorldMap({ ref, items, bands, activeBands, selectedId, onSelect,
     const obj = topo.objects.countries as GeometryCollection;
     const kept = { ...obj, geometries: obj.geometries.filter((g) => g.id !== "010") }; // drop Antarctica
     const features = (feature(topo, kept) as unknown as { features: Feature<Geometry>[] }).features;
-    const proj = geoEqualEarth().fitExtent([[PAD, PAD], [W - PAD, H - PAD]], { type: "FeatureCollection", features } as GeoPermissibleObjects);
+    const proj = region
+      // a regional frame uses Mercator: conformal, so every country keeps its true shape (Equal
+      // Earth shears land far from its central meridian — India looked squashed and slanted);
+      // over ±50° of latitude its size exaggeration is mild
+      ? geoMercator().rotate([-region.center, 0]).fitExtent([[PAD, PAD], [W - PAD, H - PAD]], { type: "MultiPoint", coordinates: region.frame }).clipExtent([[0, 0], [W, H]])
+      : geoEqualEarth().fitExtent([[PAD, PAD], [W - PAD, H - PAD]], { type: "FeatureCollection", features } as GeoPermissibleObjects);
     const path = geoPath(proj).digits(2);
     const shapes: Shape[] = [];
     const small = new Set<string>();
@@ -83,7 +92,7 @@ export function WorldMap({ ref, items, bands, activeBands, selectedId, onSelect,
       borders: path(mesh(topo, kept, (a, b) => a !== b)) ?? "",
       coast: path(mesh(topo, kept, (a, b) => a === b)) ?? "",
     };
-  }, [topo, W, H]);
+  }, [topo, W, H, region]);
 
   /** Keep the map in view: no panning past its edges; centred on an axis it doesn't fill. */
   const clampView = useCallback((v: View): View => {
@@ -245,10 +254,10 @@ export function WorldMap({ ref, items, bands, activeBands, selectedId, onSelect,
   return (
     <div ref={box} className={`geo-surface absolute inset-0 select-none overflow-hidden ${grabbing ? "cursor-grabbing" : "cursor-grab"}`}
       style={{ touchAction: expanded ? "none" : "pan-y" }} tabIndex={0} onKeyDown={onKey}
-      aria-label="World map. Drag or use the arrow keys to move, plus and minus to zoom.">
+      aria-label={`${region ? "Asia-Pacific map" : "World map"}. Drag or use the arrow keys to move, plus and minus to zoom.`}>
       {W > 0 && (
         <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="flat-map block"
-          role="img" aria-label={`${neutral ? `World map of the ${items.length} assessed countries` : `World map coloured by ${metricLabel}`}. For keyboard and screen-reader access to countries, use the search or the rankings list.`}
+          role="img" aria-label={`${neutral ? `${region ? "Asia-Pacific" : "World"} map of the ${items.length} assessed countries` : `${region ? "Asia-Pacific" : "World"} map coloured by ${metricLabel}`}. For keyboard and screen-reader access to countries, use the search or the rankings list.`}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
           onPointerLeave={() => setHover(null)}
           onDoubleClick={(e) => { const p = local(e); zoomAt(2, p.x, p.y, true); }}>

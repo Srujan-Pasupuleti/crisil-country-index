@@ -46,7 +46,7 @@ export function Rankings() {
 
   const columns = [
     ...pillars.map((p) => ({ key: p.pillar_id, label: p.name })),
-    ...(meta.show_composite ? [{ key: COMPOSITE, label: "Composite" }] : []),
+    ...(meta.show_composite ? [{ key: COMPOSITE, label: "Overall Score" }] : []),
   ];
   const scoreOf = (c: SummaryCountry, key: string) => (key === COMPOSITE ? c.composite_score : c.scores[key] ?? null);
   const searched = useMemo(() => (sel.length ? countries.filter((c) => sel.includes(c.country_id)) : countries), [countries, sel]);
@@ -145,9 +145,9 @@ export function Rankings() {
   const clearAll = () => { setSel([]); setBands(null); };
   const singleBand = filterBand?.size === 1 ? [...filterBand][0] : null;
   const bandCounts = bands.map((b) => searched.filter((c) => { const v = valueOf(c); return v != null && bandFor(v, meta.score_bands).index === b.index; }).length);
-  const rankLabel = measure === COMPOSITE ? "Composite" : measureLabel;
+  const rankLabel = measure === COMPOSITE ? "Overall Score" : measureLabel;
   // in running text: "composite", but a pillar keeps its own casing ("Corporate RE market")
-  const rankLabelInText = measure === COMPOSITE ? "composite" : measureLabel;
+  const rankLabelInText = measure === COMPOSITE ? "overall score" : measureLabel;
   const sortedCol = mode === "ranked" ? measure : null;
 
   // the tables show scores as whole numbers (ranking and bands still use the exact score)
@@ -161,7 +161,7 @@ export function Rankings() {
     // the shared legend above, in the hover title and in the accessible name)
     const chip = <ScoreChipCell value={whole(v)} fill={b.fill} ink={b.ink} composite={composite} />;
     const hint = `${label}: ${whole(v)} · ${b.label} (${b.min}–${b.max})`;
-    if (key === COMPOSITE) return <span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, composite score ${whole(v)}, ${b.label} band`} role="img">{chip}</span>;
+    if (key === COMPOSITE) return <span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, overall score ${whole(v)}, ${b.label} band`} role="img">{chip}</span>;
     return (
       <button type="button" onClick={(e) => openScore(c.country_id, key, e.currentTarget)} title={`${hint}. Select for rationale and sources`}
         aria-label={`${c.name}, ${label}: ${whole(v)}, ${b.label} band. Open rationale and sources`}
@@ -210,11 +210,11 @@ export function Rankings() {
   return (
     <section id="rankings" aria-labelledby="rankings-h" className="wrap scroll-mt-4">
       <p className="eyebrow">Country rankings</p>
-      <h2 id="rankings-h" tabIndex={-1} className="mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-ink outline-none">Every country, <span className="grad-text">every pillar</span></h2>
+      <h2 id="rankings-h" tabIndex={-1} className="gra-h mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-ink outline-none">Every country, <span className="grad-text">every pillar</span></h2>
       <p className="mt-4 max-w-[64ch] text-body text-muted">
-        Explore how countries perform across key assessment pillars. Sort rankings, find countries, or select a score to understand the evidence behind it.
+        Compare country performance across key assessment pillars, explore rankings and scores, and uncover the evidence behind each assessment.
       </p>
-      <p className="mt-2 text-small text-muted num">Scores range from {meta.score_min} to {meta.score_max} and are grouped into {WORDS[bands.length] ?? bands.length} readiness bands. Select a score to explore its rationale and sources.</p>
+      <p className="mt-2 text-small text-muted num">Scores range from {meta.score_min} to {meta.score_max} and are grouped into {WORDS[bands.length] ?? bands.length} readiness levels. Select a score to explore its rationale and sources.</p>
 
       {/* toolbar: browse mode · search · band · rank by · clear. Below lg a 20-column grid —
           toggle 40% + search 60%, then the two selects at 50% (their labels kept for screen
@@ -233,12 +233,12 @@ export function Rankings() {
         </div>
         <CountryMultiSelect countries={countries} selected={sel} onChange={setSel}
           className="col-span-12 min-w-0 max-[359px]:col-span-20 lg:min-w-[200px] lg:max-w-[300px] lg:flex-1" />
-        <Select label="Band" value={singleBand != null ? String(singleBand) : filterBand ? "multi" : "all"} active={!!filterBand} minMenuWidth={260}
+        <Select label="Readiness level" value={singleBand != null ? String(singleBand) : filterBand ? "multi" : "all"} active={!!filterBand} minMenuWidth={260}
           onChange={(v) => setBands(v === "all" ? null : new Set([Number(v)]))} className="col-span-10 min-w-0 [&>span]:sr-only lg:w-auto lg:[&>span]:not-sr-only [&>button]:lg:w-[200px]"
           options={[
-            { value: "all", label: "All bands", meta: `${bandCounts.reduce((t, n) => t + n, 0)}` },
+            { value: "all", label: "All levels", meta: `${bandCounts.reduce((t, n) => t + n, 0)}` },
             ...bands.map((b, i) => ({ value: String(i), label: b.label, hint: `${b.min}–${b.max}`, swatch: b.fill, meta: `${bandCounts[i]}`, disabled: bandCounts[i] === 0 })),
-            ...(filterBand && singleBand == null ? [{ value: "multi", label: "Several bands", disabled: true }] : []),
+            ...(filterBand && singleBand == null ? [{ value: "multi", label: "Several levels", disabled: true }] : []),
           ]} />
         <Select label="Rank by" value={measure} minMenuWidth={240} className="col-span-10 min-w-0 [&>span]:sr-only lg:w-auto lg:[&>span]:not-sr-only [&>button]:lg:w-[230px]"
           onChange={(v) => { setMeasure(v); setDir("desc"); setMode("ranked"); }}
@@ -246,7 +246,7 @@ export function Rankings() {
         <div className="col-span-20 flex flex-wrap items-center gap-x-3 lg:contents">
         {narrowed && <button type="button" onClick={clearAll} className="h-10 px-1 text-small font-semibold text-link underline decoration-1 underline-offset-4">Clear filters</button>}
         <p className="ml-auto text-caption text-muted num lg:text-small" aria-live="polite">
-          {rows.length} of {nCountries(countries.length)}{filterBand && <> · {singleBand != null ? bands[singleBand].label : "several bands"} on {rankLabelInText}</>}
+          {rows.length} of {nCountries(countries.length)}{filterBand && <> · {singleBand != null ? bands[singleBand].label : "several levels"} on {rankLabelInText}</>}
         </p>
         </div>
       </div>
@@ -254,7 +254,7 @@ export function Rankings() {
       {/* the one readiness key for every chip in the table */}
       {/* one line on phones (label for screen readers only, a touch smaller; scrolls rather
           than wraps if a dataset ever has more bands than fit); wraps freely from sm */}
-      <ul aria-label="Readiness bands" className="rank-legend mt-4 flex items-center gap-x-3 overflow-x-auto whitespace-nowrap text-caption max-[359px]:gap-x-2 max-[359px]:text-caption [scrollbar-width:none] sm:flex-wrap sm:gap-x-4 sm:gap-y-2 sm:overflow-visible sm:text-caption">
+      <ul aria-label="Readiness levels" className="rank-legend mt-4 flex items-center gap-x-3 overflow-x-auto whitespace-nowrap text-caption max-[359px]:gap-x-2 max-[359px]:text-caption [scrollbar-width:none] sm:flex-wrap sm:gap-x-4 sm:gap-y-2 sm:overflow-visible sm:text-caption">
         <li className="text-muted max-sm:sr-only">Readiness</li>
         {bands.map((b) => (
           <li key={b.label} className="flex shrink-0 items-center gap-1.5 max-[359px]:gap-1">

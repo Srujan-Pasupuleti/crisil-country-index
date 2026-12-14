@@ -17,12 +17,16 @@ import type { ScoreBand } from "./types";
 // restyle the bands in CSS alone (the hero comparison's Version 5, globals.css). Nothing else
 // defines --band-1…5, so every other page shows exactly these colours. A restyle must keep
 // each step's lightness side, so the ink named here stays readable on it.
+// 2026-12-02: GRA greens only (light lime → GRA green → deep forest), so a green always means a
+// readiness level; pillar colours (components/ui/WeightPie.tsx) never use green. With three bands
+// the site shows steps 1, 3, 5: Low #d3e9a0 (ink 12.3:1), Moderate #7dbb3c (ink 7.0:1),
+// High #1f7a2e (white 5.4:1).
 const RAMP = [
-  { fill: "var(--band-1, #C6DBBC)", ink: "#1F211C" },
-  { fill: "var(--band-2, #9CC487)", ink: "#1F211C" },
-  { fill: "var(--band-3, #699F6C)", ink: "#1F211C" },
-  { fill: "var(--band-4, #2C7066)", ink: "#FFFFFF" },
-  { fill: "var(--band-5, #145B55)", ink: "#FFFFFF" },
+  { fill: "var(--band-1, #d3e9a0)", ink: "#1F211C" },
+  { fill: "var(--band-2, #a8d36e)", ink: "#1F211C" },
+  { fill: "var(--band-3, #7dbb3c)", ink: "#1F211C" },
+  { fill: "var(--band-4, #287f30)", ink: "#FFFFFF" },
+  { fill: "var(--band-5, #1f7a2e)", ink: "#FFFFFF" },
 ] as const;
 
 export type Band = ScoreBand & { index: number; fill: string; ink: string };

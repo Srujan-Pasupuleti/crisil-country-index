@@ -13,7 +13,7 @@ import { ArrowUpRight } from "@/components/ui/icons";
 export function ClosingSection({ home = false }: { home?: boolean }) {
   const path = usePathname();
   if (path.startsWith("/methodology")) return null;
-  if (!home && (path === "/" || path.startsWith("/hero/"))) return null;
+  if (!home && (path === "/" || path === "/v1" || path.startsWith("/hero/"))) return null;
   return (
     <div className="wrap pb-[clamp(2rem,4vw,3rem)]">
       <section aria-labelledby="method-h" className="closing">
@@ -21,7 +21,7 @@ export function ClosingSection({ home = false }: { home?: boolean }) {
         <div className="relative flex flex-col gap-6 px-6 py-10 sm:px-10 md:flex-row md:items-center md:justify-between md:gap-10 md:py-12 lg:px-14">
           <div className="min-w-0 max-w-[620px]">
             <p className="text-small text-[var(--muted)]">How the index works</p>
-            <h2 id="method-h" className="mt-1.5 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-white">How the scores are built</h2>
+            <h2 id="method-h" className="gra-rule mt-1.5 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-white">How the scores are built</h2>
             <p className="mt-2 text-body leading-relaxed text-[var(--ink-2)]">Understand the framework, scoring approach and evidence behind the Country Index.</p>
           </div>
           <Link href="/methodology" className="hero-btn hero-btn-primary closing-cta shrink-0 self-start !h-12 md:self-auto">Explore methodology<span className="box" aria-hidden><ArrowUpRight size={16} /></span></Link>

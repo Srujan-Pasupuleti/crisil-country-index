@@ -392,12 +392,12 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
 
 /* globe looks: photographic hero ↔ light explorer */
 .gl-photo { opacity: var(--photo, 0); }
-/* --line (1 → 0): a hero option's line drawing — outlines only, faint — filling in to the
+/* --line-look (1 → 0; not --line, the border colour token, which it used to collide with): a hero option's line drawing — outlines only, faint — filling in to the
    explorer globe as it travels down (hero options, components/public/hero/compare) */
-.gl-light { opacity: calc((1 - var(--photo, 0)) * (1 - var(--line, 0))); }
-.gl-land path { fill-opacity: calc((1 - var(--photo, 0)) * (1 - var(--line, 0))); }
-.gl-lines { opacity: calc((1 - var(--photo, 0) * .8) * (1 - var(--line, 0) * .7)); }
-.gl-rim { opacity: calc(1 - var(--photo, 0)); stroke-opacity: calc(.35 + .3 * var(--line, 0)); }
+.gl-light { opacity: calc((1 - var(--photo, 0)) * (1 - var(--line-look, 0))); }
+.gl-land path { fill-opacity: calc((1 - var(--photo, 0)) * (1 - var(--line-look, 0))); }
+.gl-lines { opacity: calc((1 - var(--photo, 0) * .8) * (1 - var(--line-look, 0) * .7)); }
+.gl-rim { opacity: calc(1 - var(--photo, 0)); stroke-opacity: calc(.35 + .3 * var(--line-look, 0)); }
 .globe[data-mode="explore"] .gl-land path { cursor: pointer; }
 .globe:has(.globe-btn:hover) .gl-lines { opacity: .55; }
 
@@ -549,6 +549,24 @@ html.tx-ready .explore-reveal { opacity: var(--explore-in, 1); transform: transl
   html.tx-ready .hero-grid, html.tx-ready .hero canvas.stars { opacity: 1; }
 }
 
+/* Regional map (lib/map-scope.ts, .hero[data-map="regional"]): no globe travels into the
+ * explorer. At every width the hero is as tall as its content plus its own half-globe, which
+ * dissolves at its lower edge and recedes on scroll; behind it, the shared fixed backdrop still
+ * blends dark navy → the explorer's light ground as the page scrolls (--bg-mix), at every width
+ * (the below-lg static gradient is not used). The explorer heading, toolbar, panel and legend
+ * fade in after the blend (--explore-in), so dark text never sits on the dark ground. */
+:root:has(.hero[data-map="regional"]) .hero-stage { height: auto; min-height: 0; }
+:root:has(.hero[data-map="regional"]) .hero-spacer { height: 16px; }
+html.tx-ready:has(.hero[data-map="regional"]) .hero-half-globe { opacity: calc(1 - var(--hero-globe-out, 0)); scale: calc(1 - var(--hero-globe-out, 0) * .1); transform-origin: 50% 25%; }
+html.tx-ready:has(.hero[data-map="regional"]) .hero-half .hero-scroll { opacity: calc(1 - var(--hero-globe-out, 0) * 2); }
+html.tx-ready:has(.hero[data-map="regional"]) .tx-backdrop { display: block; }
+html.tx-ready:has(.hero[data-map="regional"]) body { background: transparent; }
+html.tx-ready:has(.hero[data-map="regional"]) .hero-grid, html.tx-ready:has(.hero[data-map="regional"]) .hero canvas.stars { opacity: calc(1 - var(--bg-mix, 0)); }
+html.tx-ready .hero[data-map="regional"] { background: none; }
+@media (min-width: 1024px) { :root:has(.hero[data-map="regional"]) .hero-half { height: 420px; } }
+/* the map (.flat-layer.explore-reveal) fades in with the rest; so does the glow behind it */
+html.tx-ready:has(.hero[data-map="regional"]) .explorer-viewer::before { opacity: var(--explore-in, 1); }
+
 /* ── Version 5 (hero comparison only): the original hero in the Global Renewables Alliance
  * website's design language. Same content, globe and hand-off (Hero look="gra"); only the
  * look changes: GRA's deep navy for the charcoal, a flowing line texture (an original drawing,
@@ -636,7 +654,6 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
 :root:has(.hero[data-look="gra"]) .map-controls > :last-child { border-radius: 0 0 9px 9px; }
 :root:has(.hero[data-look="gra"]) .sel-menu:not(.is-sheet) { border-radius: 12px; }
 :root:has(.hero[data-look="gra"]) .score-chip { border-radius: 6px; }
-:root:has(.hero[data-look="gra"]) .contact-box { border-radius: 20px; }
 :root:has(.hero[data-look="gra"]) .rank-table { --composite-bg: var(--gra-composite); --composite-rule: var(--gra-composite-rule); }
 /* the score distribution on a full-width slate band with the line texture (GRA's alternating
    white and slate sections); main clips the band's sideways reach, so the page never scrolls sideways */
@@ -651,6 +668,154 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
 :root:has(.hero[data-look="gra"]) .closing .hero-btn { border-radius: 15px; }
 :root:has(.hero[data-look="gra"]) .closing .hero-btn-primary { justify-content: center; gap: 8px; padding: 0 22px; color: #05072b; }
 :root:has(.hero[data-look="gra"]) .closing .hero-btn-primary .box { width: auto; height: auto; background: none; }
+
+/* ── GRA colours, site-wide (user request 2026-12-02: "align the colours to GRA's website like
+ * Version 5"). Version 5's colour system — not its shapes or textures — on every page and
+ * every hero: GRA's cool slate neutrals, blue links/markers/section headings, dark surfaces
+ * (hero, closing card, country header) in GRA's charcoal #353535 (was deep navy until 2026-12-11), rounded-free lime buttons with navy text,
+ * solid colour instead of gradient words, and the livelier band ramp. Palette: primary
+ * #95c11f lime · #00aaa6 teal · #353535 charcoal; secondary #0069b3 blue · #ff6300 orange ·
+ * #18ad2b green · #00bcf3 cyan · #f2c900 yellow; tertiary #8cc63f · #f79424.
+ * Contrast (light): ink 15:1, muted 6:1, blue 5.9:1 on white; (dark) ink 18:1, muted 8:1,
+ * heading blue 9:1 on the navy; on the navy hero: ink 18:1, muted 10:1, lime 9:1, navy on lime 9:1. */
+:root:not([data-theme="dark"]) {
+  --ink: #1d2733; --ink-2: #353535; --muted: #586373;
+  --bg-sunken: #eef2f7; --line: #e2e8f0; --line-strong: #c5cfdc;
+  --link: #0069b3; --indicator: #0069b3; --focus: #0069b3; --tab-active-bg: #eaf3fa;
+  --gra-heading: #0069b3; --gra-composite: #e8f1f9; --gra-composite-rule: #8fb6dc;
+}
+:root[data-theme="dark"] {
+  --bg: #060923; --bg-raised: #0b1030; --bg-sunken: #0d1335; --ink: #f2f5fb; --ink-2: #d3d9e8; --muted: #9aa5c3;
+  --line: #1b2249; --line-strong: #2a3363; --link: #5cc8f5; --indicator: #00bcf3; --focus: #00bcf3; --tab-active-bg: #10193f;
+  --explore-bg: #060923;
+  --gra-heading: #6cc3f5; --gra-composite: #0f1b40; --gra-composite-rule: #2f5a8a;
+}
+:root { --btn-bg: #95c11f; --btn-ink: #05072b; --btn-box: rgb(5 7 43 / 0.08);
+  /* readiness bands: greens only (pillars never use green), light → deep */
+  --band-1: #d3e9a0; --band-2: #a8d36e; --band-3: #7dbb3c; --band-4: #287f30; --band-5: #1f7a2e; }
+:root:not([data-theme="dark"]) :is(.rank-score:not(.is-composite), .legend-chip) { --chip-mix: 65%; }
+.btn:hover { background: #a6d12f; }
+/* section labels and headings: GRA blue, one colour (no gradient word) */
+.eyebrow { color: var(--brand-ink); }
+:is(#explore-h, #rankings-h, #dist-h, #contact-h) { color: var(--gra-heading); }
+.grad-text { background: none; -webkit-background-clip: initial; background-clip: initial; color: inherit; }
+.rank-table { --composite-bg: var(--gra-composite); --composite-rule: var(--gra-composite-rule); }
+/* dark surfaces in GRA's deep navy: hero, closing card, country header */
+.hero { --h-bg: #05072b; --h-bg-2: #080b36; --h-muted: #b6bfd8; --h-teal: #00bcf3; --focus: #00bcf3;
+  background: radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
+.hero .hero-accent { background: none; color: #8cc63f; }
+.hero .hero-btn-primary { background: #95c11f; color: #05072b; }
+.hero .hero-btn-primary:hover { background: #a6d12f; }
+.hero .hero-btn-ghost:hover { border-color: #fff; background: #fff; color: #05072b; }
+html.tx-ready .tx-backdrop { background: color-mix(in oklab, var(--explore-bg) calc(var(--bg-mix, 0) * 100%), #05072b); }
+html.tx-ready .tx-backdrop::after { background: radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%); }
+@media (max-width: 1023.98px) {
+  html.tx-ready .hero { background: linear-gradient(180deg, transparent calc(100% - 180px), var(--explore-bg) 100%),
+    radial-gradient(120% 70% at 50% 100%, #0b2a5c 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
+}
+.closing { --ink-2: #c3cbe0; --muted: #9aa5c3; --focus: #00bcf3; --link: #5cc8f5;
+  background: radial-gradient(70% 120% at 85% 0%, rgb(11 42 92 / .7), transparent 70%), #05072b; }
+.closing .hero-btn-primary { color: #05072b; }
+.country-hero { --focus: #00bcf3; background: radial-gradient(55% 90% at 85% 40%, rgb(11 42 92 / .7), transparent 70%), #05072b; }
+
+/* GRA section headings (2026-12-02), as on globalrenewablesalliance.org: bold GRA blue, then a
+ * short lime rule. .gra-h = colour + rule; .gra-rule = rule only (headings on the navy, which keep
+ * white text). The rule scales with the heading (4.5em wide: 90px at 20px, 144px at 32px) and
+ * centres under a centred heading. Blue #0069b3 is 5.9:1 on white; #6cc3f5 on the dark navy. */
+.gra-h { color: var(--gra-heading, #0069b3); }
+:is(.gra-h, .gra-rule)::after { content: ""; display: block; width: 4.5em; max-width: 144px; height: 3px; margin-top: 16px; border-radius: 2px; background: #95c11f; }
+:is(.text-center .gra-h, .text-center .gra-rule, .gra-h.text-center, .gra-rule.text-center)::after { margin-inline: auto; }
+.gra-h.no-rule::after { content: none; } /* blue heading without the rule (the Methodology page title) */
+
+/* Page-level dividers (under a page header, between page sections) in a light GRA lime, to go
+ * with the lime heading rules; table rows and list rules inside a block stay neutral (--line).
+ * Decorative, so no contrast floor; mixed into the page colour so it suits both themes. */
+:root { --rule-green: color-mix(in srgb, #95c11f 70%, var(--bg)); }
+.rule-green { border-color: var(--rule-green); }
+
+/* Partners (PartnersSection.tsx): four groups in a 2 × 2 grid (one column on phones), each a
+ * centred heading over its logos, as in Energy Institute's credits. Logos sit straight on the
+ * page in the light theme; in the dark theme on white tiles, so dark lettering reads. */
+.partners-box { padding: 28px 24px; border: 1px solid var(--line); background: var(--bg); } /* square, like the closing card and Contact Us */
+@media (min-width: 768px) { .partners-box { padding: 32px; } }
+.partners-grid { display: grid; gap: 40px 32px; }
+@media (min-width: 768px) { .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.partner-group { text-align: center; }
+.partner-role { font-size: var(--fs-lead); font-weight: 600; line-height: 1.3; color: var(--ink); }
+.partner-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 40px; margin-top: 20px; }
+.partner-tile { display: grid; place-items: center; min-height: 72px; }
+:root[data-theme="dark"] .partner-tile { padding: 12px 20px; background: #fff; border-radius: 12px; }
+.partner-tile .hero-logo-gra { height: 64px; }
+.partner-logo { width: auto; height: auto; max-width: 180px; max-height: 52px; } /* logos of any shape fit one box */
+.partner-link { display: inline-flex; border-radius: 6px; }
+/* dummy logos (PartnerLogoImage): grey boxes, 5:2, labelled; height set where used */
+.logo-dummy { display: grid; place-items: center; height: 48px; aspect-ratio: 5 / 2; padding: 0 8px; background: #e5e8ec; color: #4b5563;
+  font-size: 10px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.partner-tile .logo-dummy { height: 64px; }
+.contact-logo .logo-dummy { height: 40px; }
+.contact-logo .partner-logo { height: 40px; }
+
+/* hero without the globe (Version 3): the scroll cue under the metrics, then room before the
+ * explorer; it fades out with the hero text on scroll */
+.hero-cue { padding: clamp(20px, 3vh, 36px) 0 clamp(24px, 4vh, 40px); }
+:root:has(.hero-cue) .hero-spacer { height: 0; }
+html.tx-ready .hero-cue { opacity: calc(1 - var(--hero-out, 0)); }
+
+/* Country page, pillar detail (client request 2026-12-11: "text font is very small on pillar
+ * pages"): one step up on the type scale inside the Pillar performance section — captions
+ * 12→14, small 13→15, UI 14→16, body 15→17 — so findings, KPI names, sources and notes read
+ * comfortably. Headings and scores keep their sizes. The same for the score drawer (a pillar's
+ * rationale opened from the rankings). */
+:is(#performance, .drawer-panel) :is(.text-caption, .route-table thead th, .kpi-group) { font-size: 14px; }
+:is(#performance, .drawer-panel) :is(.text-small, .route-table) { font-size: 15px; }
+:is(#performance, .drawer-panel) .text-ui { font-size: 16px; }
+:is(#performance, .drawer-panel) .text-body { font-size: 17px; }
+
+/* Version 3 explorer (CountryListView.tsx): the assessed countries as a list beside a detail
+ * panel, in place of the map. Site tokens only; square corners. */
+.cl-lead { margin-top: 16px; max-width: 760px; font-size: var(--fs-body); line-height: 1.65; color: var(--ink-2); }
+.cl-label { font-size: var(--fs-small); font-weight: 600; color: var(--muted); }
+.cl-split { display: grid; gap: 24px; margin-top: 32px; }
+@media (min-width: 900px) { .cl-split { grid-template-columns: 320px minmax(0, 1fr); gap: 40px; } }
+.cl-opts { margin-top: 10px; border-top: 1px solid var(--line); }
+.cl-opt { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; background: var(--bg); transition: background-color .15s; }
+.cl-opt:hover { background: var(--bg-sunken); }
+.cl-opt[aria-pressed="true"] { background: var(--bg-sunken); box-shadow: inset 3px 0 0 var(--indicator); }
+.cl-opt:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.cl-rank { font-size: var(--fs-small); font-weight: 600; color: var(--muted); min-width: 24px; }
+.cl-opt-name { flex: 1; min-width: 0; font-size: var(--fs-ui); font-weight: 600; color: var(--ink); }
+.cl-opt-prev { display: block; margin-top: 2px; font-size: var(--fs-caption); font-weight: 400; color: var(--muted); }
+.cl-detail { border: 1px solid var(--line); padding: 28px; background: var(--bg); min-width: 0; }
+@media (max-width: 639px) { .cl-detail { padding: 20px; } }
+.cl-name { margin-top: 4px; font-size: var(--fs-heading-m); font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.cl-composite { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 18px 0 6px; }
+.cl-big { font-size: var(--fs-heading-l); font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
+.cl-big span { margin-left: 4px; font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.cl-band { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.cl-band-dot { width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+.cl-prev { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: 6px 24px; margin-top: 10px; font-size: var(--fs-ui); }
+.cl-prev dt { color: var(--muted); font-weight: 600; }
+.cl-prev dd { color: var(--ink); font-weight: 600; }
+.cl-prev .cl-none { color: var(--muted); font-weight: 400; }
+.cl-tiles { display: grid; gap: 12px; margin-top: 22px; }
+@media (min-width: 640px) { .cl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cl-tile { border: 1px solid var(--line); padding: 16px; }
+.cl-tile-name { display: flex; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--ink); min-height: 2.7em; }
+.cl-key { flex-shrink: 0; width: 12px; height: 12px; margin-right: 10px; border-radius: 3px; transform: translateY(5px); }
+.cl-tile-score { margin: 8px 0 10px; font-size: 28px; font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
+.cl-bar { display: block; height: 8px; background: var(--bg-sunken); overflow: hidden; }
+.cl-bar-under { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.cl-bar-under .cl-meta { margin-top: 0; }
+.cl-bar-level { flex-shrink: 0; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.cl-bar > span { display: block; height: 100%; }
+.cl-meta { margin-top: 8px; font-size: var(--fs-caption); color: var(--muted); }
+.cl-notes { display: grid; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+@media (min-width: 640px) { .cl-notes { grid-template-columns: 1fr 1fr; } }
+.cl-notes dt { font-size: var(--fs-caption); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cl-notes dd { margin-top: 4px; font-size: var(--fs-small); color: var(--ink); }
+.cl-link { display: inline-block; margin-top: 20px; font-size: var(--fs-small); font-weight: 600; color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.cl-foot { margin-top: 16px; font-size: var(--fs-caption); color: var(--muted); }
+.cl { padding-bottom: clamp(1rem, 3vh, 2rem); }
 
 /* score distribution: one segmented bar (ScoreDistribution.tsx) */
 .dist-seg { transition: opacity .25s ease, flex-grow .5s var(--ease-out-expo), box-shadow .2s; }
@@ -704,14 +869,12 @@ button.score-cell[data-active] .rank-score { outline: 2px solid var(--indicator)
 
 
 /* closing card (ClosingSection.tsx): the methodology introduction on an inset dark
- * surface. Rounded corners, inside the page margins; the hero's grid
+ * surface. Square corners, inside the page margins; the hero's grid
  * at low opacity fading downwards, and the faintest dark-teal air. Fixed colours: it
  * reads the same in both themes. */
-.closing { --ink: #f1f4f2; --ink-2: #b9c3c0; --muted: #8b9794; --line: rgb(255 255 255 / .1); --link: #7fd9cf; --focus: #45d0c6;
+.closing { --ink: #f1f4f2; --ink-2: #c3cbe0; --muted: #9aa5c3; --line: rgb(255 255 255 / .1); --link: #5cc8f5; --focus: #00bcf3;
   position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(3rem, 6vw, 4.5rem); color: var(--ink-2);
-  border-radius: 20px;
-  background: radial-gradient(70% 120% at 85% 0%, rgb(21 78 70 / .22), transparent 70%), #101819; }
-@media (max-width: 639px) { .closing { border-radius: 16px; } }
+  background: radial-gradient(70% 120% at 85% 0%, rgb(11 42 92 / .7), transparent 70%), #05072b; } /* square corners (2026-12-02); GRA navy (2026-12-11) */
 :root[data-theme="dark"] .closing { border: 1px solid rgb(255 255 255 / .07); } /* keeps the card's edge on the dark page */
 .closing-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; --grid-line: rgb(255 255 255 / .035);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 90%);
@@ -754,15 +917,15 @@ button.score-cell[data-active] .rank-score { outline: 2px solid var(--indicator)
 
 /* country profile header (country/[slug]/page.tsx): compact, calm charcoal with the hero
  * grid and only a soft teal air on the right; the map card uses dark map tokens. */
-.country-hero { --focus: #45d0c6; position: relative; isolation: isolate; overflow: hidden; color: #f1f4f2;
-  background: radial-gradient(55% 90% at 85% 40%, rgb(21 78 70 / .32), transparent 70%), #101819; }
+.country-hero { --focus: #00bcf3; position: relative; isolation: isolate; overflow: hidden; color: #f1f4f2;
+  background: radial-gradient(55% 90% at 85% 40%, rgb(11 42 92 / .7), transparent 70%), #05072b; } /* GRA navy (2026-12-11; the charcoal was winning over the GRA block) */
 .country-hero-grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; --grid-line: rgb(255 255 255 / .035);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
 .country-flag { display: grid; place-items: center; width: 44px; height: 32px; border-radius: 5px; font-size: 30px; line-height: 1;
-  background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
+  background: rgb(11 42 92 / .7); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 /* country header: composite score block (Figma "Frame 156"). --chip is the score's band colour */
-.score-block { display: flex; flex-wrap: wrap; column-gap: 32px; row-gap: 4px; width: 100%; max-width: 360px; font-size: var(--fs-small); line-height: 19.5px; color: #8b9794; }
+.score-block { display: flex; flex-wrap: wrap; column-gap: 32px; row-gap: 4px; width: 100%; max-width: 360px; font-size: var(--fs-small); line-height: 19.5px; color: #9aa5c3; }
 .score-block-main { flex-basis: 100%; margin-bottom: 4px; }
 .score-block-stat { display: flex; gap: 8px; white-space: nowrap; font-size: var(--fs-ui); line-height: 21px; }
 .score-block-chip { flex-shrink: 0; padding: 4px 8px; font-size: var(--fs-caption); font-weight: 600; line-height: 16px; letter-spacing: -0.3px; text-transform: uppercase; color: #f1f4f2;
@@ -780,7 +943,7 @@ button.score-cell[data-active] .rank-score { outline: 2px solid var(--indicator)
  * the band colour. */
 .pillar-row { padding: 16px 20px; transition: background-color .15s; }
 .pillar-row:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
-.pillar-row.is-active { padding-left: 16px; border-left: 4px solid var(--brand); background: var(--tab-active-bg); }
+.pillar-row.is-active { padding-left: 16px; border-left: 4px solid var(--indicator); background: var(--tab-active-bg); } /* one colour: the marker and its wash */
 .pillar-track { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .pillar-detail { animation: pillar-in .18s ease-out; }
 @keyframes pillar-in { from { opacity: 0; } to { opacity: 1; } }
@@ -1031,7 +1194,7 @@ button.score-cell:hover .rank-score { box-shadow: inset 0 0 0 1px color-mix(in s
  * breadcrumb + title (.page-head; its height is published as --page-head-h by
  * StickyPageHead.tsx), then the tabs. --stick is where the tabs and section jumps start. */
 .page-head { position: sticky; top: var(--preview-h, 0px); z-index: 30; padding: 16px 0 12px; background: var(--bg); border-bottom: 1px solid transparent; }
-.page-head[data-stuck] { border-bottom-color: var(--line); }
+.page-head[data-stuck] { border-bottom-color: var(--rule-green); }
 .method-layout { --stick: calc(var(--preview-h, 0px) + var(--page-head-h, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); }
 .method-nav { position: sticky; top: var(--stick); z-index: 20; align-self: start; margin-bottom: 32px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .method-nav ul { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
@@ -1040,7 +1203,7 @@ button.score-cell:hover .rank-score { box-shadow: inset 0 0 0 1px color-mix(in s
   font-size: var(--fs-ui); font-weight: 400; line-height: 21px; color: var(--muted); text-decoration: none; transition: color .15s, background-color .15s; }
 .method-tab:hover { color: var(--ink); }
 /* 14px; Regular when not selected, SemiBold when selected (user request, 2026-11-26) */
-.method-tab[aria-current] { color: var(--ink); font-weight: 600; background: var(--tab-active-bg); border-bottom-color: var(--brand); }
+.method-tab[aria-current] { color: var(--ink); font-weight: 600; background: var(--tab-active-bg); border-bottom-color: var(--indicator); }
 .method-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .method-section { scroll-margin-top: calc(var(--stick) + 64px); } /* below the tab row */
 @media (width >= 64rem) {
@@ -1048,7 +1211,7 @@ button.score-cell:hover .rank-score { box-shadow: inset 0 0 0 1px color-mix(in s
   .method-nav { top: calc(var(--stick) + 24px); margin-bottom: 0; background: none; border-bottom: 0; }
   .method-nav ul { flex-direction: column; overflow: visible; }
   .method-tab { min-height: 48px; padding: 0 16px 0 12px; white-space: normal; border-bottom: 0; border-left: 4px solid transparent; }
-  .method-tab[aria-current] { border-left-color: var(--brand); }
+  .method-tab[aria-current] { border-left-color: var(--indicator); }
   .method-section { scroll-margin-top: calc(var(--stick) + 24px); }
 }
 /* how scores are calculated (Figma 8:71): step cards joined by arrows, then a note, both
@@ -1120,7 +1283,11 @@ body:has(.preview-bar) { --preview-h: 64px; }
 .src-badge-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* an indicator's finding and rationale: a white card fading from halfway to a 6% tint of its
  * pillar's colour (--tint, set inline), like the methodology's indicator cards */
-.kpi-finding { padding: 16px 20px; border: 1px solid var(--line); background: linear-gradient(to bottom, var(--bg) 50%, color-mix(in srgb, var(--tint, var(--teal)) 6%, var(--bg))); }
+/* an indicator's finding, and a by-route indicator's route table: no box — a 3px line on the
+ * left in the pillar's colour (--tint, set on the indicator list) and the content indented
+ * beside it (user requests 2026-12-11) */
+.kpi-finding { padding: 4px 0 4px 20px; border-left: 3px solid var(--tint, var(--indicator)); }
+/* (the route table's line and 20px gap are on its wrapper, RouteTable.tsx) */
 /* an indicator's scoring scale (ScoringScaleSheet): one card per score, one below the other,
  * in the side sheet behind the "Scoring scale" button */
 .kpi-scale { display: grid; gap: 8px; }
@@ -1141,7 +1308,7 @@ body:has(.preview-bar) { --preview-h: 64px; }
 .scale-cta:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 /* country page: the pinned bar (CountryStickyBar) and the pillar list under it */
 .country-sticky { position: fixed; top: var(--preview-h, 0px); left: 0; right: 0; z-index: 40; color: #f1f4f2;
-  background: #101819; border-bottom: 1px solid rgb(255 255 255 / .08); visibility: hidden; opacity: 0; transform: translateY(-8px);
+  background: #05072b; border-bottom: 1px solid rgb(255 255 255 / .08); visibility: hidden; opacity: 0; transform: translateY(-8px);
   transition: opacity .15s, transform .15s, visibility 0s .15s; }
 .country-sticky[data-shown] { visibility: visible; opacity: 1; transform: none; transition: opacity .15s, transform .15s; }
 @media (prefers-reduced-motion: reduce) { .country-sticky, .country-sticky[data-shown] { transition: none; transform: none; } }

@@ -8,6 +8,104 @@ To catch edits nobody has logged yet: `scripts/changes.sh` lists files changed s
 log was last brought up to date (`scripts/changes.sh diff` for the full diff). After
 logging them, run `scripts/changes.sh mark`.
 
+## 2026-12-11 · Claude chat session · uncommitted
+
+Client text changes:
+- Hero: heading "Benchmarking country readiness for corporate renewable power sourcing with / Corporate Sourcing Index"; new body copy; CTAs "Country scorecards" and "Explore methodology"; a line under the CTAs: "Updated monthly · Last updated on …, based on data collected up to …" (the client's wording).
+- Data freshness (lib/updates.ts): optional workbook meta fields last_updated and data_cutoff (YYYY-MM-DD; template, validator, compute). Shown in the hero, the methodology header line and the methodology "About the index" section, with the client's note: "The Index is live and updated monthly, so there may be a slight delay in capturing regulatory & market developments." (placed after the ownership line in About the index). The current published edition (Dec 2026) was given last_updated 2026-12-02 (its publish date) and data_cutoff 2026-12-01 (the date on the findings workbook) — to confirm.
+- "Composite score" is "Overall Score" everywhere on the public site (tabs, columns, labels, country page, methodology); "Band" filter is "Readiness level", "All bands" "All levels".
+- Country list section: heading "Country rankings and performance scores"; list label "Country rankings"; no country codes; "Rank now" → "Current rank"; pillar tiles show the readiness level at the end of the bar; larger pillar names, rank numbers and current rank.
+- Rankings: new intro sentence.
+- "Where countries stand" (score distribution) removed from the home page.
+- Country page pillar detail and the score drawer: text one step larger; the pillar list rows at 14px and the list column 340px wide (all pillar names on one line).
+- Pillar tiles in the country list: names 16px, scores 28px; readiness level under the bar, at its right end.
+- Pillar detail (country page and score drawer): when every indicator of a pillar lists the same sources, they are listed once below the indicators under "Sources (n)"; when indicators have their own sources, each keeps its own list. Duplicate links are dropped either way.
+- Route rows (indicators assessed per procurement route): each route's own sources now also appear in its drop-down, under the rationale (matched by the route label on each source line, with aliases Green Power Exchange → Green power trading, REC → RECs). Rows with sources but no rationale are now expandable too. Unmatched labels (Indonesia: "Green energy as a service by utilities", "WRI"; Philippines: "GEOP") stay in the pillar's Sources list only — to confirm which route they belong to.
+- Source badges: badges that would read the same (several documents from one website for one route, given as bare links in the sheet) are numbered "Document 1, 2 …" (SourceBadges.tsx); inside a route's drop-down the route name is left off the badge. Open question 6 asks Crisil for document titles.
+- Dark surfaces all in GRA navy (charcoal #353535 tried and reverted the same day): the country page header, its pinned bar and the closing card were still charcoal (#101819) because their base rules came after the GRA block; now #05072b with the navy glow, and their muted text, links, focus ring and hover in GRA tones (no teal).
+- Indicator findings and route tables: no box — a 3px line on the left in the pillar's colour with the content indented beside it; a route's drop-down is indented a step further.
+- Country flags removed site-wide (lib/flag.ts SHOW_FLAGS = false).
+- Crisil logo removed everywhere: hero lock-up (GRA only), Contact Us (name only), Partners "Data compilation by" (a grey "COMPANY LOGO" box).
+
+## 2026-12-03 · Claude chat session · uncommitted
+
+- Partners section: the example logos (Ember, KPMG, Kearney) are replaced with grey placeholder boxes (PARTNER LOGO, COLLABORATOR LOGO), so the deploy block no longer applies.
+- Version 3 home page (client request: remove the map, show each country's data): the Country Explorer is now a list of the assessed countries beside a detail panel (components/public/explorer/CountryListView.tsx; option B of the mock-ups). ExploreWorkspace takes layout="list" (default) or "map"; the map version (Version 1) stays at /v1.
+- Version 3 landing page: no globe in the hero (Hero globe={false}); a scroll cue sits under the metrics instead and the Earth-imagery credit goes with the globe. /v1 keeps the globe.
+- Version 3 hero → explorer: the navy → light scroll blend is kept, cross-faded so the screen is never empty — hero text fades out over .12–.50 of the scroll, the ground blends over .18–.55 and the explorer fades in over .28–.60.
+- Country page: the country silhouette and the "View on map" button are removed from the header (no maps on the country page); the header text runs full width. Loading skeleton to match.
+
+## 2026-12-02 · Claude chat session · uncommitted
+
+
+- LOCAL MOCK-UP ONLY: the Partners section's stakeholder slots show example logos cut from the user's Energy Institute screenshot (Ember under In partnership with; KPMG and Kearney under In collaboration with; public/logos/example/, `example: true` in lib/partners.ts). Crisil stays a grey CRISIL LOGO box. scripts/deploy-preview.sh now stops while example logos remain, so they can't reach Vercel.
+
+- Hero lock-up reverted to GRA logo | Crisil logo box side by side at 48px, without the "Data compilation by" caption.
+
+- Square corners on the closing card ("How the scores are built"), the Partners box and the Contact Us box.
+
+- Partners section reworked to Energy Institute's credit wording: Produced by (GRA), In partnership with, In collaboration with, Data compilation by (Crisil), a 2 × 2 grid of centred headings over logos; the intro line runs full width; the 'logos will appear here' note is gone. Dummy logos (public/logos/dummy/: Crisil, Northwind, Solara, Helix Grid) stand in for every logo but GRA's, here, in the hero lock-up (caption now 'Data compilation by') and in Contact Us (Crisil role 'Data compilation').
+
+- Ownership and partners (lib/partners.ts): the hero lock-up shows GRA as owner and Crisil, smaller, under "Data and production by"; a new Partners section on the home page (after the closing card, before Contact Us) says the index is a GRA tracker with data and production by Crisil, shows both logos under "Owned by" / "Data and production by", and a Strategic stakeholders row with four placeholder logo tiles (add entries with a logo in public/logos/). Contact Us labels each partner's role; the Methodology "About the index" section carries the same ownership line.
+
+- India's official boundary on every map, globe and country silhouette: the geometry is now Natural Earth's India point-of-view edition (10m, simplified with mapshaper to data/world-50m-ind.json and data/world-110m-ind.json, same shape and ids as world-atlas), so all of Jammu & Kashmir and Ladakh are part of India. The Asia-Pacific map uses Mercator (conformal) instead of a rotated Equal Earth, so countries keep their true shape.
+
+- Fix: the hero half-globe showed the drawn map instead of the photographic Earth. The globe's line-drawing factor was named --line, which is also the border colour token, so its opacity maths broke wherever it wasn't overwritten (the hero half-globe, i.e. mobile before and now every width). Renamed to --line-look.
+
+- Regional map keeps the scroll-driven background blend (dark navy → light, --bg-mix) at every width instead of the static gradient at the hero's foot; the explorer's heading, toolbar, panel and legend fade in after the blend (--explore-in).
+
+- Homepage map is Asia-Pacific only (lib/map-scope.ts, MAP_SCOPE = "apac"): a flat Equal Earth map centred on 110°E and fitted to India–Pacific / Japan–New Zealand, clipped to the viewer. The Globe / Flat toggle and the hero-to-explorer globe transition are off; the hero keeps its own half-globe (now facing Asia) at every width, and on lg+ the hero is content height like below lg. Set MAP_SCOPE to "world" to restore the globe, world map and transition.
+
+- Page-level dividers are a light GRA lime (--rule-green, #95c11f at 70% over the page colour; .rule-green): under the Methodology header, the sticky header's bottom edge, and the country page's Pillar performance section. Table and list rules stay neutral.
+
+- Section headings follow GRA's website: bold GRA blue with a short 3px lime rule under them (.gra-h; .gra-rule on the navy closing section). Methodology: page title and section headings (now 24px) use it, and the grey full-width dividers between sections are gone. Also applied to the home section headings, Contact Us, and the country page's Against the index / Pillar performance.
+
+- Readiness bands use GRA greens only (Low #d3e9a0, Moderate #7dbb3c, High #1f7a2e; five-step ramp #d3e9a0 #a8d36e #7dbb3c #287f30 #1f7a2e). Pillars drop lime and teal and use blue #0069b3, light orange #f79424, cyan #00bcf3 and yellow #f2c900 (orange #ff6300 for a fifth), so a green always means a readiness level. All chip text clears 4.5:1.
+
+**GRA colours across the whole site** (user request: "align the colours to GRA's website
+like Version 5"; both sites; not yet deployed): Version 5's colour system — not its rounded
+corners, line texture or heading rules — is now the default everywhere: GRA's slate
+neutrals, blue links, focus and selection markers, section headings in GRA blue with solid
+colour instead of gradient words, lime buttons with navy text, the light-blue composite
+column, Version 5's livelier band ramp, and GRA's deep navy for the hero, the closing card
+and the country-page header (dark theme: the same on GRA navy). Pillar colours (methodology
+donut, indicator pies) move to GRA's palette: blue, lime, teal, light orange.
+Files: `app/globals.css` ("GRA colours, site-wide"), `components/ui/WeightPie.tsx`.
+
+**Crisil's 1 Dec findings workbook imported: all three markets, new indicator set**
+(user request). Published locally as Version 9 (reporting period Dec 2026, sample notice
+off — Crisil's own draft findings) and added to the sigma preview's dataset
+(`.data/deploy/country/`), to go live with `deploy-sigma.command`. The workbook and its
+conversion stay in git-ignored `.data/cfe/`.
+
+**Scoring: a route scored 0 counts** (user decision): in Crisil's sheet a procurement route
+that isn't available in a market is scored 0 and counts in the route average; "Not
+applicable"/"NA" routes are left out. The validator and the upload template now accept 0
+(as "not available"; no between-levels warning), and the methodology's scoring text says
+so. India and the Philippines now match Crisil's totals exactly.
+
+**Importer reads every country tab** (`scripts/cfe-import.mjs`): one tab per market,
+indicators defined by the first tab and checked on the others, text instead of a score =
+no score, and `--base <framework.json> --as-of YYYY-MM` keeps the site's wording, routes
+and countries from the live version.
+
+**Launcher for the sigma preview**: `deploy-sigma.command` (next to the project folder) runs
+`scripts/deploy-preview.sh country` with the Vercel login on the Mac.
+
+**Importer: sources and short findings** (found checking the result): a Source cell's
+numbered lines keep their label ("GEOP - 1. …", "2. …"), each link is its own source, and
+links to files on someone's own computer (`file:///C:/Users/…`) are never published: only
+the document's name is kept, without link or path. A verdict on its own ("Available",
+"Not applicable") is the finding. Validation accepts a finding or a rationale for a score.
+Republished as Version 10; Version 9 (which still had those paths) left out of the sigma
+dataset and moved to `.data/_to_delete/`.
+
+**Methodology › Indicator scores** says what a 0 means (route or measure not available,
+counts as 0; routes that don't apply are left out).
+
+Files: `scripts/cfe-import.mjs`, `lib/cfe/validate.ts`, `lib/cfe/template.ts`,
+`app/(public)/methodology/page.tsx`.
+
 ## 2026-11-27 · Claude Code session · batch/2026-11-27 (committed, not pushed)
 
 **Batch redeployed to both preview sites** (user request): both now at 52f5694: the shorter

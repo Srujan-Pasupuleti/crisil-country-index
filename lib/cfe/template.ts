@@ -48,7 +48,7 @@ export const TABS: TabDef[] = [
   ] },
   { name: "assessments", purpose: "The scores. One row per country and KPI — or per country, KPI and route for by-route KPIs. Leave score empty if the KPI can't be assessed (it is excluded, not counted as zero).", columns: [
     c("country_id", 18, "From the countries tab.", { required: true }), c("kpi_id", 34, "From the kpis tab.", { required: true }),
-    c("route_id", 22, "From the routes tab — only for by-route KPIs, otherwise empty."), c("score", 9, "Whole number on the KPI scale (1, 3 or 5), or empty if not assessed."),
+    c("route_id", 22, "From the routes tab — only for by-route KPIs, otherwise empty."), c("score", 9, "Whole number on the KPI scale (1, 3 or 5); 0 if the route isn’t available in this market (counts as 0); empty if not applicable or not assessed (left out)."),
     c("finding", 30, "Short verdict, e.g. Available and viable."), c("rationale", 90, "The evidence behind the score. Required for every score.", { wrap: true }),
   ] },
   { name: "sources", purpose: "Sources cited for a country's KPI. One source per row.", columns: [
@@ -59,7 +59,7 @@ export const TABS: TabDef[] = [
 ];
 
 export const META_FIELDS = ["template_version", "index_name", "as_of", "intro", "disclaimer", "scale_min", "scale_max", "show_composite", "sample_data",
-  "methodology_framework", "methodology_scoring", "methodology_sources", "methodology_assumptions"] as const;
+  "methodology_framework", "methodology_scoring", "methodology_sources", "methodology_assumptions", "last_updated", "data_cutoff"] as const;
 
 const yes = (b: boolean) => (b ? "yes" : "no");
 
@@ -101,6 +101,7 @@ export async function buildTemplate(f: Framework | null): Promise<Buffer> {
       ["scale_min", m.scale_min], ["scale_max", m.scale_max], ["show_composite", yes(m.show_composite)], ["sample_data", yes(m.sample)],
       ["methodology_framework", m.methodology.framework], ["methodology_scoring", m.methodology.scoring],
       ["methodology_sources", m.methodology.sources], ["methodology_assumptions", m.methodology.assumptions],
+      ["last_updated", m.last_updated ?? ""], ["data_cutoff", m.data_cutoff ?? ""],
     ];
     meta.forEach(([field, value]) => sheets.get("meta")!.addRow({ field, value }));
     m.levels.forEach((l) => sheets.get("levels")!.addRow(l));
@@ -123,7 +124,7 @@ export async function buildTemplate(f: Framework | null): Promise<Buffer> {
     assess.getCell(`A${r}`).dataValidation = { type: "list", allowBlank: true, formulae: list("countries", "A") };
     assess.getCell(`B${r}`).dataValidation = { type: "list", allowBlank: true, formulae: list("kpis", "A") };
     assess.getCell(`C${r}`).dataValidation = { type: "list", allowBlank: true, formulae: list("routes", "A") };
-    assess.getCell(`D${r}`).dataValidation = { type: "whole", operator: "between", allowBlank: true, formulae: [1, 5], showErrorMessage: true, errorTitle: "Score", error: "Use a whole number from 1 to 5, or leave empty if not assessed." };
+    assess.getCell(`D${r}`).dataValidation = { type: "whole", operator: "between", allowBlank: true, formulae: [0, 5], showErrorMessage: true, errorTitle: "Score", error: "Use a whole number from 1 to 5, 0 for a route that isn’t available, or leave empty if not applicable." };
     if (r <= 500) {
       srcs.getCell(`A${r}`).dataValidation = { type: "list", allowBlank: true, formulae: list("countries", "A") };
       srcs.getCell(`B${r}`).dataValidation = { type: "list", allowBlank: true, formulae: list("kpis", "A") };

@@ -9,7 +9,14 @@ import { useExplorer } from "./ExplorerContext";
 import { Globe, type GeoViewHandle, type GlobeItem } from "./Globe";
 import { PillarSelector } from "./PillarSelector";
 import { WorldMap, type MapItem } from "./WorldMap";
+import { CountryListView } from "./CountryListView";
 import { nCountries } from "@/lib/plural";
+import { APAC_REGION, MAP_SCOPE } from "@/lib/map-scope";
+
+/** Regional map (lib/map-scope.ts): flat map only, no Globe / Flat toggle and no hero globe
+ *  hand-off — the hero keeps its own half-globe at every width (as below lg) and this section
+ *  simply follows it. */
+const REGIONAL = MAP_SCOPE !== "world";
 
 const DESKTOP = "(min-width: 1024px)";
 /** Hand-off progress at which the globe counts as arrived and becomes interactive. */
@@ -31,11 +38,12 @@ type View = "globe" | "flat";
  *  only drives that transform and blend, written straight to the DOM; nothing is pinned.
  *  Reduced motion: it jumps between the two states. Below lg the hero has its own
  *  half-globe and this one is simply in the flow. */
-export function ExploreWorkspace() {
+export function ExploreWorkspace({ layout = "list" }: { layout?: "list" | "map" }) {
+  const isList = layout === "list";
   const { summary, selectedId, select, valueOf, rankOf, measureLabel, overview, bandFilter, toggleBand, clearBands } = useExplorer();
   const { meta, countries } = summary;
   const bands = allBands(meta.score_bands);
-  const [view, setView] = useState<View>("globe");
+  const [view, setView] = useState<View>(REGIONAL ? "flat" : "globe");
   const [arrived, setArrived] = useState(true);
   const [heroBlend, setHeroBlend] = useState(1); // 0 hero presentation … 1 explorer camera
   // the hero's globe look: "photo" (the original's Earth) or "line" (a hero option whose
@@ -119,8 +127,16 @@ export function ExploreWorkspace() {
       const end = map.getBoundingClientRect().top + window.scrollY - headerHeight();
       let k = end > 0 ? Math.min(1, Math.max(0, window.scrollY / end)) : 1;
       if (reduce.matches) k = k < 0.5 ? 0 : 1;
-      const travel = mq.matches && !expandedRef.current && !!stage;
-      const out = smooth(0, 0.3, k), mix = smooth(0.4, 0.66, k), reveal = travel ? smooth(0.8, 0.95, k) : 1;
+      const travel = !REGIONAL && mq.matches && !expandedRef.current && !!stage;
+      // regional map: a shorter, earlier timeline, so the page is never blank between the hero and
+      // the explorer — the backdrop turns light by .5 and the explorer fades in over .42 → .62
+      // (the blend is ~85% done when it starts, so dark text never meets the dark ground)
+      // Version 3 (no globe, short hero): the same navy → light blend, but cross-faded — the
+      // hero text is still fading out while the blend runs and the explorer is already fading
+      // in, so there is never a moment with nothing on screen.
+      const out = isList ? smooth(0.12, 0.5, k) : smooth(0, 0.3, k);
+      const mix = isList ? smooth(0.18, 0.55, k) : REGIONAL ? smooth(0.2, 0.5, k) : smooth(0.4, 0.66, k);
+      const reveal = isList ? smooth(0.28, 0.6, k) : REGIONAL ? smooth(0.42, 0.62, k) : travel ? smooth(0.8, 0.95, k) : 1;
       root.style.setProperty("--hero-out", out.toFixed(3));
       root.style.setProperty("--bg-mix", mix.toFixed(3));
       root.style.setProperty("--explore-in", reveal.toFixed(3));
@@ -131,7 +147,7 @@ export function ExploreWorkspace() {
       map.querySelectorAll<HTMLElement>(".explore-reveal:not(#explore-head)").forEach((el) => { el.inert = reveal < 0.5; });
 
       if (!travel) {
-        fl.style.transform = ""; fl.style.setProperty("--photo", "0"); fl.style.setProperty("--line", "0"); setArrived(true); setHeroBlend(1);
+        fl.style.transform = ""; fl.style.setProperty("--photo", "0"); fl.style.setProperty("--line-look", "0"); setArrived(true); setHeroBlend(1);
         if (hint) hint.style.visibility = "hidden";
         // the hand-over: compositor-only (opacity, translate, scale in CSS); still under
         // reduced motion — both globes simply stay where they are
@@ -147,8 +163,8 @@ export function ExploreWorkspace() {
       fl.style.transform = `translate(${dx * (1 - e)}px, ${dy * (1 - e)}px) scale(${size + (1 - size) * e})`;
       // the hero look fades into the explorer globe: photographic Earth, or line drawing
       const line = stage!.dataset.globe === "line";
-      fl.style.setProperty(line ? "--line" : "--photo", String(1 - smooth(0.36, 0.66, k)));
-      fl.style.setProperty(line ? "--photo" : "--line", "0");
+      fl.style.setProperty(line ? "--line-look" : "--photo", String(1 - smooth(0.36, 0.66, k)));
+      fl.style.setProperty(line ? "--photo" : "--line-look", "0");
       setArrived(k >= ARRIVED);
       // the drawn camera: exactly the hero's early on, the visitor's once in place
       setHeroBlend(Math.round(smooth(0.35, 0.82, k) * 400) / 400);
@@ -227,7 +243,7 @@ export function ExploreWorkspace() {
   const geoProps = { bands: meta.score_bands, neutral: overview, activeBands: overview ? null : bandFilter, selectedId, onSelect: select, expanded, onExpand: toggleExpanded };
 
   return (
-    <section id="map" aria-labelledby="explore-h" className="explore" data-view={view}>
+    <section id="map" aria-labelledby="explore-h" className="explore" data-view={view} data-layout={layout}>
       <a ref={scrollHint} href="#map" onClick={(e) => { e.preventDefault(); enterExplorer(); }}
         className="hero-scroll absolute left-0 top-0 z-[3] hidden lg:inline-flex" style={{ visibility: "hidden" }}>
         <ArrowDown size={30} /><span className="sr-only">Scroll to explore the world</span>
@@ -235,10 +251,15 @@ export function ExploreWorkspace() {
       <div className="wrap relative pt-8 lg:pt-6">
       <div id="explore-head" className="explore-reveal relative z-[2]">
         <p className="eyebrow">Explore the index</p>
-        <h2 id="explore-h" tabIndex={-1} className="mt-3 text-heading-m font-bold leading-tight tracking-tight text-ink outline-none sm:text-heading-l">
-          {nCountries(countries.length)}, <span className="grad-text">one map</span>
+        <h2 id="explore-h" tabIndex={-1} className="gra-h mt-3 text-heading-m font-bold leading-tight tracking-tight text-ink outline-none sm:text-heading-l">
+          {layout === "list" ? "Country rankings and performance scores" : <>{nCountries(countries.length)}, <span className="grad-text">one map</span></>}
         </h2>
       </div>
+
+      {/* Version 3 (default): the country list and detail in place of the map. The hidden slot
+          keeps the hero hand-off timeline (backdrop blend, fade-ins) working without a viewer. */}
+      {layout === "list" && <><div ref={slot} hidden><div ref={flyer} /></div><CountryListView /></>}
+      {layout === "map" && <>
 
       <div ref={shell} className={`explorer-shell ${expanded ? "is-expanded" : ""}`}
         role={expanded ? "dialog" : undefined} aria-modal={expanded || undefined} aria-label={expanded ? "Expanded map" : undefined}>
@@ -246,7 +267,7 @@ export function ExploreWorkspace() {
         <div className="explorer-toolbar explore-reveal relative z-[2]">
           <CountryCombobox countries={options} unavailable={summary.notAssessed} bands={meta.score_bands} size="toolbar" showCount={false} placeholder="Search a country"
             onSelect={(c) => select(c.country_id)} className="explore-search order-1 min-w-0 flex-1 lg:w-[280px] lg:flex-none" />
-          <div role="radiogroup" aria-label="Map view" className="view-toggle order-2">
+          {!REGIONAL && <div role="radiogroup" aria-label="Map view" className="view-toggle order-2">
             {(["globe", "flat"] as const).map((v) => {
               const name = v === "globe" ? "Globe" : "Flat map";
               return (
@@ -256,7 +277,7 @@ export function ExploreWorkspace() {
                 </label>
               );
             })}
-          </div>
+          </div>}
           <div className="order-4 min-w-0 basis-full lg:order-3 lg:basis-0 lg:flex-1"><PillarSelector /></div>
           {expanded && (
             <div className="order-3 ml-auto flex shrink-0 items-center gap-1 lg:order-4">
@@ -274,11 +295,12 @@ export function ExploreWorkspace() {
           <div className="min-w-0">
             <div ref={slot} data-view={view} data-arrived={arrived || undefined} className="explorer-viewer">
               <div ref={flyer} data-arrived={arrived || undefined} className="globe-fly">
-                <Globe ref={globeRef} items={globeItems} {...geoProps} mode={arrived ? "explore" : "intro"}
-                  onActivate={enterExplorer} label="Explore countries on the globe" photo={desktop && !expanded && !lineHero} controls heroBlend={heroBlend} />
+                {!REGIONAL && <Globe ref={globeRef} items={globeItems} {...geoProps} mode={arrived ? "explore" : "intro"}
+                  onActivate={enterExplorer} label="Explore countries on the globe" photo={desktop && !expanded && !lineHero} controls heroBlend={heroBlend} />}
               </div>
-              <div className="flat-layer" inert={!flat}>
-                <WorldMap ref={mapRef} items={items} {...geoProps} metricLabel={measureLabel} />
+              {/* regional map: the map fades in with the heading, toolbar and panel (--explore-in) */}
+              <div className={`flat-layer ${REGIONAL ? "explore-reveal" : ""}`} inert={!flat}>
+                <WorldMap ref={mapRef} items={items} {...geoProps} metricLabel={measureLabel} region={REGIONAL ? APAC_REGION : undefined} />
               </div>
 
               {/* legend, inside the viewer's lower edge. In score modes each band is also a filter toggle. */}
@@ -333,6 +355,7 @@ export function ExploreWorkspace() {
           </aside>
         </div>
       </div>
+      </>}
       </div>
     </section>
   );

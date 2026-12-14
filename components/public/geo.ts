@@ -1,7 +1,12 @@
 import type { Topology } from "topojson-specification";
 import isoTable from "@/data/iso-alpha3-to-numeric.json";
 
-/** Shared world geometry from world-atlas, loaded lazily and once per resolution.
+/** Shared world geometry, loaded lazily and once per resolution. Since 2026-12-02 it is Natural
+ *  Earth's India point-of-view edition (ne_10m_admin_0_countries_ind, v5), not world-atlas: India
+ *  is drawn with its official boundary, all of Jammu & Kashmir and Ladakh included. Built with
+ *  mapshaper (10m simplified to 12% → data/world-50m-ind.json, 1.5% → data/world-110m-ind.json,
+ *  islands under 2 km² dropped, quantization 1e5), in world-atlas's shape: one "countries"
+ *  object, ids = ISO 3166 numeric (ISO_N3_EH where the feature is the country itself), name.
  *  110m:      light, for the hero half-globe and for redrawing while the globe turns.
  *  50m-globe: 50m with its shared arcs thinned to ~0.1° (under a pixel on the globe), so
  *             the explorer globe is crisp at rest but redraws in half the time.
@@ -13,8 +18,8 @@ const cache: Partial<Record<Resolution, Promise<Topology>>> = {};
 const ready: Partial<Record<Resolution, Topology>> = {};
 const read = (m: { default?: unknown }) => (m.default ?? m) as unknown as Topology;
 export const loadTopo = (res: Resolution = "110m"): Promise<Topology> =>
-  (cache[res] ??= (res === "110m" ? import("world-atlas/countries-110m.json").then(read)
-    : res === "50m" ? import("world-atlas/countries-50m.json").then(read)
+  (cache[res] ??= (res === "110m" ? import("@/data/world-110m-ind.json").then(read)
+    : res === "50m" ? import("@/data/world-50m-ind.json").then(read)
     : loadTopo("50m").then((t) => thin(t, 0.1))).then((t) => (ready[res] = t)));
 
 /** The geometry if it has already loaded, else null — to start a newly mounted map from it

@@ -53,3 +53,4 @@ next-env.d.ts
 
 # headless-browser test profiles
 /prof*/
+Claude outputs/

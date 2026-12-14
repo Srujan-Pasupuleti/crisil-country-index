@@ -10,7 +10,7 @@ export default function CountryNotFound() {
         <h1 className="t-h2 mt-3 text-ink">We couldn&apos;t find that <span className="grad-text">country</span></h1>
         <p className="t-lead mx-auto mt-4 max-w-[52ch] text-muted">It may not be part of the current edition, or the link may be mistyped. Search from the header, or browse the full list.</p>
         <div className="mt-8 flex justify-center">
-          <Link href="/#map" className="btn">Explore countries<span className="box"><ArrowLeft size={16} /></span></Link>
+          <Link href="/#map" className="btn">Country scorecards<span className="box"><ArrowLeft size={16} /></span></Link>
         </div>
       </div>
     </section>

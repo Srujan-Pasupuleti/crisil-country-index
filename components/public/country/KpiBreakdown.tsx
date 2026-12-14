@@ -1,6 +1,7 @@
 import { fmtKpi } from "@/lib/bands";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { RouteTable } from "./RouteTable";
+import { SourceBadges } from "./SourceBadges";
 import { ScoringScaleSheet, type ScaleStep } from "./ScoringScaleSheet";
 import { stripSteps } from "@/components/public/ScaleStrip";
 import { WeightPie, PILLAR_COLOURS, pieStarts } from "@/components/ui/WeightPie";
@@ -8,7 +9,7 @@ import type { KpiDef, KpiLevel, KpiScore } from "@/lib/types";
 
 /* The evidence behind a pillar score: its KPIs, each with its weight, its score on the KPI
  * scale (1–5) and the level that score names (Low / Moderate / High), the finding and
- * rationale, and its sources. A KPI assessed per procurement route shows every route's
+ * rationale, and its sources — once below the indicators when they all share the same ones. A KPI assessed per procurement route shows every route's
  * score and finding, each route's rationale opening under its row (RouteTable). A KPI that wasn't assessed
  * says so — it is left out of the pillar score, never counted as zero.
  * No hooks of its own (RouteTable is the one client piece), so the country page and the
@@ -30,8 +31,22 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = 
   // each slice starts where the previous indicator's ended, so the pies read as one pie
   // of the pillar split across its rows (as on the methodology page)
   const starts = pieStarts(kpis.map((k) => k.def));
+  // Sources (client request 2026-12-11): where every indicator that lists sources lists the
+  // same ones (e.g. Policy and regulatory landscape), they are shown once, below the
+  // indicators. Where indicators have their own sources (e.g. Corporate RE market), each keeps
+  // its own list, as before. Either way each link appears once per list.
+  const refKey = (ref: { url?: string | null; title?: string; publisher?: string | null }) => ref.url || `${ref.title}|${ref.publisher}`;
+  const dedupe = <T extends { url?: string | null; title?: string; publisher?: string | null }>(refs: T[]) => {
+    const seen = new Set<string>();
+    return refs.filter((r) => { const k = refKey(r); if (seen.has(k)) return false; seen.add(k); return true; });
+  };
+  const lists = kpis.map((k) => k.score?.references ?? []).filter((r) => r.length > 0);
+  const signature = (refs: typeof lists[number]) => [...new Set(refs.map(refKey))].sort().join("\n");
+  const shared = lists.length > 1 && lists.every((r) => signature(r) === signature(lists[0]));
+  const sources = shared ? dedupe(lists[0]) : [];
   return (
-    <ol className="kpi-list">
+    <>
+    <ol className="kpi-list" style={{ "--tint": colour } as React.CSSProperties}>
       {kpis.map(({ def, score }, i) => {
         const s = score?.score ?? null;
         // a defined level names a judgement, not an average that happens to land on it
@@ -69,11 +84,11 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = 
             {!compact && def.description && <p className="mt-2 text-small leading-relaxed text-muted">{def.description}</p>}
 
             {score?.routes ? (
-              <RouteTable name={def.name} routes={score.routes} />
+              <RouteTable name={def.name} routes={score.routes} references={score.references} />
             ) : (score?.finding || score?.rationale) ? (
               // the assessment itself (finding and rationale), set apart in a card from the
               // indicator's description and its scale; tinted with the pillar's colour
-              <p className="kpi-finding mt-3 whitespace-pre-line text-ui leading-relaxed text-ink-2" style={{ "--tint": colour } as React.CSSProperties}>
+              <p className="kpi-finding mt-3 whitespace-pre-line text-ui leading-relaxed text-ink-2" style={{ "--tint": colour, borderLeftColor: colour } as React.CSSProperties}>
                 {score.finding && <strong className="font-semibold text-ink">{score.finding}. </strong>}{score.rationale}
               </p>
             ) : null}
@@ -82,36 +97,26 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = 
               <ScoringScaleSheet name={def.name} steps={scaleSteps(def, levels)} strip={stripSteps(min ?? Math.min(...levels.map((l) => l.score)), max, levels)} />
             )}
 
-            {score && score.references.length > 0 && (
+            {!shared && score && score.references.length > 0 && (
               <>
               {/* same small label as "Scoring scale", so the list reads as citations */}
               <p className="mt-3 text-caption font-semibold text-muted">Sources</p>
-              {/* square badges (white, grey border) that flow side by side and wrap */}
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {score.references.map((ref, i) => (
-                  <li key={i} className="max-w-full">
-                    {/* with a URL the whole badge is the link (no underline); without one, plain text */}
-                    {ref.url ? (
-                      <a href={ref.url} target="_blank" rel="noopener noreferrer" className="src-badge src-badge-link">
-                        <span className="text-link">{ref.title || ref.url}</span>
-                        {ref.publisher && <span className="text-muted"> · {ref.publisher}</span>}
-                        <ArrowUpRight size={12} className="ml-1 inline-block align-[-1px] text-link" /><span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    ) : (
-                      <span className="src-badge">
-                        <span className="text-ink-2">{ref.title}</span>
-                        {ref.publisher && <span className="text-muted"> · {ref.publisher}</span>}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <SourceBadges refs={dedupe(score.references)} />
               </>
             )}
+
           </li>
         );
       })}
     </ol>
+    {sources.length > 0 && (
+      <section className="mt-6">
+        {/* the same sub-heading style as "Indicators" above */}
+        <h4 className="text-lead font-semibold leading-snug tracking-[-0.01em] text-ink">Sources <span className="num">({sources.length})</span></h4>
+        <div className="mt-3"><SourceBadges refs={sources} /></div>
+      </section>
+    )}
+    </>
   );
 }
 
@@ -125,3 +130,4 @@ function scaleSteps(def: KpiView["def"], levels: KpiLevel[]): ScaleStep[] {
   const anchorFor = (i: number) => (i === 0 ? def.anchors.high : i === lv.length - 1 ? def.anchors.low : lv.length === 3 ? def.anchors.moderate : "");
   return lv.map((l, i) => ({ score: l.score, label: l.label, text: anchorFor(i) }));
 }
+

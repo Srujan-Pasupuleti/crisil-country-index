@@ -11,6 +11,7 @@ import { ISO_TO_NUM, SMALL_AREA, loadTopo, loadedTopo } from "../geo";
 import { EarthCanvas } from "../hero/EarthCanvas";
 import { GlobeAtmos } from "./GlobeAtmos";
 import { MapControls, WheelHint, tween, useWheelZoom } from "./MapControls";
+import { MAP_SCOPE } from "@/lib/map-scope";
 
 export type GlobeItem = { id: string; iso: string; name: string; value: number | null };
 export type GlobeMode = "intro" | "explore";
@@ -21,7 +22,9 @@ type Rot = [number, number];
 
 const FILL = 0.47;                 // sphere radius as a share of the shorter side at zoom 1
 const HERO_TILT = 35;              // degrees the hero tilts its view point above centre
-const HERO_VIEW: [number, number] = [20, 20]; // [lon, lat] the hero faces: Europe, Africa and Asia, no one country
+// [lon, lat] the hero faces: Europe, Africa and Asia with the world map; Asia-Pacific (no one
+// country) while the homepage map is regional (lib/map-scope.ts)
+const HERO_VIEW: [number, number] = MAP_SCOPE === "world" ? [20, 20] : [105, 15];
 const MIN_Z = 1, MAX_Z = 6;
 const SMALL = smallStates as unknown as Record<string, [number, number]>;
 const clampZ = (z: number) => Math.min(MAX_Z, Math.max(MIN_Z, z));

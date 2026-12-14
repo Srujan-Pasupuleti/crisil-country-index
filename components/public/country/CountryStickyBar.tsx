@@ -46,17 +46,17 @@ export function CountryStickyBar({ name, flag, meta }: { name: string; flag: str
     <div ref={ref} className="country-sticky" data-shown={shown || undefined} inert={!shown}>
       <div className="wrap py-3">
         <nav aria-label="Breadcrumb" className="text-caption">
-          <ol className="flex flex-wrap items-center gap-2 text-[rgb(232_239_236/0.6)]">
-            <li><Link href="/#map" className="tap transition-colors hover:text-white">Explore countries</Link></li>
+          <ol className="flex flex-wrap items-center gap-2 text-[rgb(214_220_238/0.6)]">
+            <li><Link href="/#map" className="tap transition-colors hover:text-white">Country scorecards</Link></li>
             <li aria-hidden>/</li>
-            <li aria-current="page" className="text-[rgb(232_239_236/0.9)]">{name}</li>
+            <li aria-current="page" className="text-[rgb(214_220_238/0.9)]">{name}</li>
           </ol>
         </nav>
         <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
           <span className="inline-flex items-center gap-2 text-heading-s font-semibold leading-tight tracking-[-0.02em] text-white">
             {flag && <span aria-hidden className="text-[0.9em]">{flag}</span>}{name}
           </span>
-          <span className="text-caption text-[rgb(232_239_236/0.6)] num">{meta.join(" · ")}</span>
+          <span className="text-caption text-[rgb(214_220_238/0.6)] num">{meta.join(" · ")}</span>
         </p>
       </div>
     </div>
