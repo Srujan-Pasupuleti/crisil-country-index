@@ -5,6 +5,16 @@ code. Full spec lives in `docs/CONTEXT.md`, `docs/FLOW.md`, `docs/DATA_MODEL.md`
 `docs/TECH_SPEC.md`, `docs/BUILD_PLAN.md`. This file is the condensed,
 load-bearing subset that must never be silently violated.
 
+## Where changes go (from 2026-12-14, at the user's request)
+
+- Code lives at GitHub `Srujan-Pasupuleti/crisil-country-index` (private). Both Vercel projects
+  (crisil-country-index, crisil-hero-compare) deploy from it: `main` = the live sites.
+- **Make every change on the `preview` branch, never straight on `main`.** Vercel builds it at
+  https://crisil-country-index-git-preview-unthinkable3.vercel.app for the user to check.
+  Only when the user approves ("push it live", "merge it"), merge `preview` into `main`.
+- `scripts/deploy-preview.sh` is no longer needed; Vercel builds from GitHub
+  (`deploy-data/`, `scripts/vercel-prepare.mjs`).
+
 ## Change log (from 2026-11-26, at the user's request)
 
 - **Every change goes in `docs/CHANGELOG.md`**, newest first: date, where it was made
