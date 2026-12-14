@@ -185,7 +185,7 @@ export function Rankings() {
       <tr key={c.country_id} className={`rank-row group border-b border-line ${sel ? "is-selected" : ""}`}>
         {mode === "ranked" && <td className="sticky-col left-0 w-12 py-1.5 pr-2 text-right text-small text-muted num">{r ?? "–"}</td>}
         <th scope="row" className={`sticky-col ${mode === "ranked" ? "left-12" : "left-0"} min-w-[124px] max-w-[240px] py-1.5 pl-3 pr-3 text-left font-normal lg:min-w-[180px]`}>{countryCell(c)}</th>
-        {mode === "ranked" && <>
+        {mode === "ranked" && previous && <>
           <td className="hist-col px-2 py-1.5"><PreviousRank change={changes.get(c.country_id)} /></td>
           <td className="hist-col px-2 py-1.5"><Movement change={changes.get(c.country_id)} /></td>
         </>}
@@ -209,12 +209,11 @@ export function Rankings() {
 
   return (
     <section id="rankings" aria-labelledby="rankings-h" className="wrap scroll-mt-4">
-      <p className="eyebrow">Country rankings</p>
       <h2 id="rankings-h" tabIndex={-1} className="gra-h mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-ink outline-none">Every country, <span className="grad-text">every pillar</span></h2>
       <p className="mt-4 max-w-[64ch] text-body text-muted">
         Compare country performance across key assessment pillars, explore rankings and scores, and uncover the evidence behind each assessment.
       </p>
-      <p className="mt-2 text-small text-muted num">Scores range from {meta.score_min} to {meta.score_max} and are grouped into {WORDS[bands.length] ?? bands.length} readiness levels. Select a score to explore its rationale and sources.</p>
+      <p className="mt-2 text-small text-muted">Select a score to explore its rationale and sources.</p>
 
       {/* toolbar: browse mode · search · band · rank by · clear. Below lg a 20-column grid —
           toggle 40% + search 60%, then the two selects at 50% (their labels kept for screen
@@ -305,7 +304,7 @@ export function Rankings() {
                   </th>
                 )}
                 <th scope="col" className={`sticky-col ${mode === "ranked" ? "left-12" : "left-0"} pb-2 pl-3 text-left align-bottom text-caption font-semibold leading-tight text-ink-2`}>Country</th>
-                {mode === "ranked" && <>
+                {mode === "ranked" && previous && <>
                   <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2"><span className="th-label">Previous ranking</span></th>
                   <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2"><span className="th-label">Movement vs. previous</span></th>
                 </>}
@@ -362,7 +361,7 @@ export function Rankings() {
                   </div>
                   {open && (
                     <div className="pb-3 pl-10 pr-2">
-                      {mode === "ranked" && (
+                      {mode === "ranked" && previous && (
                         <dl className="grid">
                           <div className="flex items-center justify-between gap-3 border-t border-line py-1.5">
                             <dt className="text-small text-ink-2">Previous ranking</dt>
@@ -396,7 +395,7 @@ export function Rankings() {
 
       {/* what the previous-period columns compare with, and who isn't in the table */}
       <div className="mt-4 grid gap-1 text-caption leading-relaxed text-muted">
-        {mode === "ranked" && (
+        {mode === "ranked" && previous && (
           <p>{previous
             ? <>Previous ranking and movement compare {rankLabelInText} ranks with the {formatAsOf(previous.as_of)} assessment. Movement is shown only when the same countries were ranked in both.</>
             : <>Previous ranking and movement will appear once an earlier assessment period has been published.</>}</p>
@@ -408,7 +407,7 @@ export function Rankings() {
       {/* footer: how much is showing, and more */}
       {rows.length > 0 && (
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-small">
-          <p className="text-muted num">Showing {shown.length} of {rows.length} {rows.length === 1 ? "country" : "countries"}</p>
+          {rows.length > limit && <p className="text-muted num">Showing {shown.length} of {rows.length} {rows.length === 1 ? "country" : "countries"}</p>}
           {rows.length > limit && <>
             <button type="button" onClick={() => setLimit(limit + PAGE)} className="font-semibold text-link underline decoration-1 underline-offset-4">Show {Math.min(PAGE, rows.length - limit)} more</button>
             <button type="button" onClick={() => setLimit(rows.length)} className="font-semibold text-link underline decoration-1 underline-offset-4">Show all</button>

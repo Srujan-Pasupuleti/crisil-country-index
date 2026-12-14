@@ -76,7 +76,8 @@ export default async function MethodologyPage() {
         </p>
         <p className="mt-4 text-small text-muted num">
           {/* "Updated monthly" replaced the Updates & reporting period section (2026-11-26) */}
-          Reporting period {periodShort}<span aria-hidden> · </span>Updated monthly{lastUpdatedLine(meta) && <><span aria-hidden> · </span>{lastUpdatedLine(meta)}</>}<span aria-hidden> · </span>{pillars.length} pillars<span aria-hidden> · </span>Scale {meta.score_min}–{meta.score_max}
+          {/* the update dates are in "About the index" (2026-12-14: said once) */}
+          Reporting period {periodShort}<span aria-hidden> · </span>Updated monthly<span aria-hidden> · </span>{pillars.length} pillars<span aria-hidden> · </span>Scale {meta.score_min}–{meta.score_max}
           {sample && <><span aria-hidden> · </span>Sample data — not a Crisil assessment</>}
         </p>
       </div>
@@ -184,7 +185,8 @@ export default async function MethodologyPage() {
             const pct = (w: number) => (asShare ? `${Math.round(w * 1000) / 10}%` : String(w));
             return (
               <div className="flex flex-col gap-8">
-                <ScaleStrip steps={stripSteps(fw.scale.min, fw.scale.max, fw.levels)} inline />
+                {/* no note: "How scores are calculated" already says how the scale works (2026-12-14) */}
+                <ScaleStrip steps={stripSteps(fw.scale.min, fw.scale.max, fw.levels)} inline note={false} />
                 {fw.kpis.some((k) => k.by_route) && (
                   <p className="score-note !mt-0">
                     <Info size={20} className="shrink-0 text-muted" />

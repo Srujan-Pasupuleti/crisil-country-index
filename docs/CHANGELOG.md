@@ -10,6 +10,15 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-14 · Claude chat session
 
+- **Repetition removed** (user: "remove whatever is unnecessary and repeating"), on `preview`:
+  hero "Data as of" figure (the line above gives the dates); explorer eyebrow and the list's
+  "Country rankings" label (the heading says it); "Current rank" in the country card (the label
+  shows "#1 of 3"); the strongest / most-room card (the pillar cards show it); rankings eyebrow;
+  the scale sentence above the rankings (the legend shows the levels); "Showing 3 of 3
+  countries" unless the list is cut; the closing card's "How the index works" line; on
+  Methodology the update dates in the top line (kept in About) and the scale note under the
+  indicator anchors (How scores are calculated says it). Previous-ranking fields, columns and
+  notes now appear only once an earlier assessment period exists (they all said "Not ranked").
 - **Explorer and rankings as elevated cards, with load animations** (user feedback after the
   design refresh: "more modern and interactive", grey background, subtle elevated cards like the
   reference dashboards). The explorer is a bento grid on a grey band: the country list, a navy

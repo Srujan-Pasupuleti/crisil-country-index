@@ -99,7 +99,6 @@ export function CountryListView() {
       <p className="cl-lead">Choose a country to see its overall score, readiness level and how it performs on each pillar.</p>
       <div className="cl-bento">
         <nav aria-label="Assessed countries" className="cl-card cl-list" style={{ "--d": 0 } as React.CSSProperties}>
-          <p className="cl-label">Country rankings</p>
           <ul className="cl-opts">
             {list.map((x) => {
               const v = x.composite_score, b = v != null ? bandFor(v, meta.score_bands) : null, f = flagOf(x.iso_code), p = prevText(x.country_id);
@@ -108,7 +107,7 @@ export function CountryListView() {
                   <button type="button" className="cl-opt" aria-pressed={x.country_id === c.country_id} onClick={() => setChosen(x.country_id)}>
                     <span className="cl-rank num">{ranks.has(x.country_id) ? `#${ranks.get(x.country_id)}` : "—"}</span>
                     <span className="cl-opt-name">{f && <span aria-hidden>{f} </span>}{x.name}
-                      <span className="cl-opt-prev">Previous: {p ?? "Not ranked"}</span></span>
+                      {previous && <span className="cl-opt-prev">Previous: {p ?? "Not ranked"}</span>}</span>
                     {v != null && b && <span className="rank-score num" style={{ "--chip": b.fill, "--chip-ink": b.ink } as React.CSSProperties}
                       aria-label={`overall score ${fmtScore(v)}, ${b.label}`}>{fmtScore(v)}</span>}
                   </button>
@@ -116,7 +115,8 @@ export function CountryListView() {
               );
             })}
           </ul>
-          <p className="cl-foot">{previous ? `Previous ranking compares overall ranks with the ${formatAsOf(previous.as_of)} assessment.` : "Previous ranking will appear once an earlier assessment period has been published."}</p>
+          {/* only once there is an earlier period to compare with (2026-12-14: no repeated "not ranked" notes) */}
+          {previous && <p className="cl-foot">Previous ranking compares overall ranks with the {formatAsOf(previous.as_of)} assessment.</p>}
         </nav>
 
         <div className="cl-card cl-feature" aria-live="polite" style={{ "--d": 1 } as React.CSSProperties}>
@@ -125,10 +125,10 @@ export function CountryListView() {
             <div className="min-w-0">
               <p className="cl-label">{rank ? `#${rank} of ${n} · ` : ""}Overall Score</p>
               <h3 className="cl-name" key={c.country_id}>{flag && <span aria-hidden>{flag} </span>}{c.name}</h3>
-              <dl className="cl-prev">
-                <dt>Current rank</dt><dd className="num">{rank ? `${rank} of ${n}` : "Not ranked"}</dd>
+              {/* the rank is in the label above; the previous one only once an earlier period exists */}
+              {previous && <dl className="cl-prev">
                 <dt>Previous ranking</dt><dd className={prevText(c.country_id) ? "num" : "cl-none"}>{prevText(c.country_id) ?? "Not ranked"}</dd>
-              </dl>
+              </dl>}
               <Link href={`/country/${c.slug}`} className="cl-cta">Open the full profile <span aria-hidden>→</span></Link>
             </div>
             <ArcGauge key={`${c.country_id}-${run}`} value={armed ? meta.score_min : comp} bands={meta.score_bands} min={meta.score_min} max={meta.score_max}
@@ -155,12 +155,7 @@ export function CountryListView() {
           );
         })}
 
-        {best && worst && best !== worst && (
-          <dl className="cl-card cl-notes" style={{ "--d": 6 } as React.CSSProperties}>
-            <div><dt>Strongest pillar</dt><dd>{best.name}<span className="num">{fmtScore(c.scores[best.pillar_id])}</span></dd></div>
-            <div><dt>Most room to improve</dt><dd>{worst.name}<span className="num">{fmtScore(c.scores[worst.pillar_id])}</span></dd></div>
-          </dl>
-        )}
+        {/* strongest / most room to improve removed 2026-12-14: the pillar cards above show it */}
       </div>
     </div>
   );

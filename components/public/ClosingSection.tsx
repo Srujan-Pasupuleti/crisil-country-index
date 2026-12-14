@@ -22,8 +22,7 @@ export function ClosingSection({ home = false }: { home?: boolean }) {
         <div aria-hidden className="closing-glow" />
         <div className="wrap relative flex flex-col gap-6 py-[clamp(3rem,7vw,5.5rem)] md:flex-row md:items-center md:justify-between md:gap-10">
           <div className="min-w-0 max-w-[620px]">
-            <p className="text-small text-[var(--muted)]">How the index works</p>
-            <h2 id="method-h" className="gra-rule mt-1.5 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-white">How the scores are built</h2>
+            <h2 id="method-h" className="gra-rule text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-white">How the scores are built</h2>
             <p className="mt-2 text-body leading-relaxed text-[var(--ink-2)]">Understand the framework, scoring approach and evidence behind the Country Index.</p>
           </div>
           <Link href="/methodology" className="hero-btn hero-btn-primary closing-cta shrink-0 self-start !h-12 md:self-auto">Explore methodology<span className="box" aria-hidden><ArrowUpRight size={16} /></span></Link>

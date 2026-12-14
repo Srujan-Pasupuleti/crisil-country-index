@@ -21,7 +21,7 @@ const list = (xs: string[], last: string) => (xs.length <= 1 ? xs.join("") : `${
  *  indicator tables (`inline`: the line on the left, the strip on the right, stacked on narrow
  *  screens) and in each scoring-scale sheet (stacked). No hooks, so server and client
  *  components can both use it. */
-export function ScaleStrip({ steps, inline = false, className = "" }: { steps: StripStep[]; inline?: boolean; className?: string }) {
+export function ScaleStrip({ steps, inline = false, className = "", note = true }: { steps: StripStep[]; inline?: boolean; className?: string; note?: boolean }) {
   if (steps.length < 2) return null;
   const lo = steps[0].score, hi = steps[steps.length - 1].score;
   const named = steps.filter((s) => s.label).reverse();
@@ -36,7 +36,7 @@ export function ScaleStrip({ steps, inline = false, className = "" }: { steps: S
           </li>
         ))}
       </ol>
-      {between.length > 0 && named.length > 0 && (
+      {note && between.length > 0 && named.length > 0 && (
         <p className="scale-strip-note text-caption leading-[1.5] text-muted num">
           Scored in whole numbers from {lo} to {hi}. Descriptions are given for {list(named.map((s) => `${s.score} (${s.label})`), "and")}.
         </p>
