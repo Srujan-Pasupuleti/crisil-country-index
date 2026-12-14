@@ -14,7 +14,7 @@ load-bearing subset that must never be silently violated.
   Only when the user approves ("push it live", "merge it"), merge `preview` into `main`.
 - **After every change, also republish the Claude artifact preview** "Corporate Sourcing Index
   (preview)" (https://claude.ai/artifact/Extw6C3JvrR97Xh9RQ3NcA, slug
-  7114b6ea-a3a5-4466-8d2b-8fcab95283ab): `scripts/artifact-preview/build.sh <out>`, then publish
+  7114b6ea-a3a5-4466-8d2b-8fcab95283ab): `scripts/artifact-preview/build.sh <out>` (an out folder under /home/claude, not /tmp: publish_files does not attach /tmp files), then publish
   every file in `<out>` to it (publish_files, mode "replace"). The user reviews changes there.
 - `scripts/deploy-preview.sh` is no longer needed; Vercel builds from GitHub
   (`deploy-data/`, `scripts/vercel-prepare.mjs`).
