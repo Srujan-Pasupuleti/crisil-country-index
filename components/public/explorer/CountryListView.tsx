@@ -93,66 +93,74 @@ export function CountryListView() {
   const rank = ranks.get(c.country_id);
 
   return (
-    // design system v2 (2026-12-14): one framed instrument panel, as on sarvam.ai: the countries
-    // as a segmented row of tabs along the top, the chosen country's name, ranks and tick gauge,
-    // then one hairline row per pillar with a tick bar; numbers count up and the panel rises in
-    // when the section scrolls into view
+    // design refresh 2026-12-14 (user feedback): a grey band holding elevated white cards and one
+    // navy feature card, bento-style, with load animations when the section comes into view
     <div ref={rootRef} className="cl explore-reveal" data-view={view}>
       <p className="cl-lead">Choose a country to see its overall score, readiness level and how it performs on each pillar.</p>
-      <div className="ip cl-panel">
-        <nav aria-label="Assessed countries" className="cl-tabs">
-          {list.map((x) => {
-            const v = x.composite_score, b = v != null ? bandFor(v, meta.score_bands) : null, f = flagOf(x.iso_code);
-            return (
-              <button key={x.country_id} type="button" className="cl-tab" aria-pressed={x.country_id === c.country_id} onClick={() => setChosen(x.country_id)}
-                aria-label={`${x.name}${ranks.has(x.country_id) ? `, rank ${ranks.get(x.country_id)}` : ""}${v != null && b ? `, overall score ${fmtScore(v)}, ${b.label}` : ""}`}>
-                <span className="cl-tab-rank mono">{ranks.has(x.country_id) ? String(ranks.get(x.country_id)).padStart(2, "0") : "—"}</span>
-                <span className="cl-tab-name">{f && <span aria-hidden>{f} </span>}{x.name}</span>
-                {v != null && b && <span className="cl-tab-score num"><span aria-hidden className="cl-dot" style={{ background: b.fill }} />{fmtScore(v)}</span>}
-              </button>
-            );
-          })}
+      <div className="cl-bento">
+        <nav aria-label="Assessed countries" className="cl-card cl-list" style={{ "--d": 0 } as React.CSSProperties}>
+          <p className="cl-label">Country rankings</p>
+          <ul className="cl-opts">
+            {list.map((x) => {
+              const v = x.composite_score, b = v != null ? bandFor(v, meta.score_bands) : null, f = flagOf(x.iso_code), p = prevText(x.country_id);
+              return (
+                <li key={x.country_id}>
+                  <button type="button" className="cl-opt" aria-pressed={x.country_id === c.country_id} onClick={() => setChosen(x.country_id)}>
+                    <span className="cl-rank num">{ranks.has(x.country_id) ? `#${ranks.get(x.country_id)}` : "—"}</span>
+                    <span className="cl-opt-name">{f && <span aria-hidden>{f} </span>}{x.name}
+                      <span className="cl-opt-prev">Previous: {p ?? "Not ranked"}</span></span>
+                    {v != null && b && <span className="rank-score num" style={{ "--chip": b.fill, "--chip-ink": b.ink } as React.CSSProperties}
+                      aria-label={`overall score ${fmtScore(v)}, ${b.label}`}>{fmtScore(v)}</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="cl-foot">{previous ? `Previous ranking compares overall ranks with the ${formatAsOf(previous.as_of)} assessment.` : "Previous ranking will appear once an earlier assessment period has been published."}</p>
         </nav>
 
-        <div className="cl-body" aria-live="polite">
-          <div className="cl-summary">
-            <p className="cl-k mono">Overall score{rank ? ` · ${String(rank).padStart(2, "0")} of ${String(n).padStart(2, "0")}` : ""}</p>
-            <h3 className="cl-name" key={c.country_id}>{flag && <span aria-hidden>{flag} </span>}{c.name}</h3>
-            <dl className="cl-facts">
-              <div><dt className="mono">Current rank</dt><dd className="num">{rank ? `${rank} of ${n}` : "Not ranked"}</dd></div>
-              <div><dt className="mono">Previous ranking</dt><dd className="num">{prevText(c.country_id) ?? "Not ranked"}</dd></div>
-              {best && worst && best !== worst && <>
-                <div><dt className="mono">Strongest pillar</dt><dd>{best.name}</dd></div>
-                <div><dt className="mono">Most room to improve</dt><dd>{worst.name}</dd></div>
-              </>}
-            </dl>
-            <Link href={`/country/${c.slug}`} className="pill-btn">Open the {c.name} scorecard <span aria-hidden>→</span></Link>
+        <div className="cl-card cl-feature" aria-live="polite" style={{ "--d": 1 } as React.CSSProperties}>
+          <div aria-hidden className="cl-feature-bg" />
+          <div className="cl-head">
+            <div className="min-w-0">
+              <p className="cl-label">{rank ? `#${rank} of ${n} · ` : ""}Overall Score</p>
+              <h3 className="cl-name" key={c.country_id}>{flag && <span aria-hidden>{flag} </span>}{c.name}</h3>
+              <dl className="cl-prev">
+                <dt>Current rank</dt><dd className="num">{rank ? `${rank} of ${n}` : "Not ranked"}</dd>
+                <dt>Previous ranking</dt><dd className={prevText(c.country_id) ? "num" : "cl-none"}>{prevText(c.country_id) ?? "Not ranked"}</dd>
+              </dl>
+              <Link href={`/country/${c.slug}`} className="cl-cta">Open the full profile <span aria-hidden>→</span></Link>
+            </div>
+            <ArcGauge key={`${c.country_id}-${run}`} value={armed ? meta.score_min : comp} bands={meta.score_bands} min={meta.score_min} max={meta.score_max}
+              display={<CountUp value={comp} run={run} armed={armed} />}
+              label={comp != null && compBand ? `Overall score ${fmtScore(comp)} out of ${meta.score_max}, ${compBand.label}` : "No overall score"} />
           </div>
-          <ArcGauge key={`${c.country_id}-${run}`} value={armed ? meta.score_min : comp} bands={meta.score_bands} min={meta.score_min} max={meta.score_max}
-            display={<CountUp value={comp} run={run} armed={armed} />}
-            label={comp != null && compBand ? `Overall score ${fmtScore(comp)} out of ${meta.score_max}, ${compBand.label}` : "No overall score"} />
         </div>
 
-        <ol className="cl-pillars">
-          {ordered.map((p, i) => {
-            const v = c.scores[p.pillar_id], b = v != null ? bandFor(v, meta.score_bands) : null, w = fmtWeight(p.weight), md = medians.get(p.pillar_id) ?? null;
-            return (
-              <li key={p.pillar_id} className="cl-row" style={{ "--d": i } as React.CSSProperties}>
-                <div className="cl-row-name">
-                  <span aria-hidden className="cl-key" style={{ background: PILLAR_COLOURS[i % PILLAR_COLOURS.length] }} />
-                  <span>{p.name}<span className="cl-row-meta mono">{w ? `Weight ${w}` : ""}{md != null ? ` · Median ${fmtScore(md)}` : ""}</span></span>
-                </div>
-                <TickBar key={`${c.country_id}-${run}`} value={armed ? 0 : v} colour={b?.fill} marker={md} height={26} ticks={56} />
-                <div className="cl-row-score">
-                  <span className="num"><CountUp value={v} run={run} armed={armed} /></span>
-                  <span className="cl-level mono">{b && <span aria-hidden className="cl-dot" style={{ background: b.fill }} />}{b ? b.label : "No score"}</span>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-        <p className="cl-foot mono"><span aria-hidden className="cl-median-key" />Taller tick: index median.{" "}
-          {previous ? `Previous ranking compares overall ranks with the ${formatAsOf(previous.as_of)} assessment.` : "Previous ranking will appear once an earlier assessment period has been published."}</p>
+        {ordered.map((p, i) => {
+          const v = c.scores[p.pillar_id], b = v != null ? bandFor(v, meta.score_bands) : null, w = fmtWeight(p.weight), md = medians.get(p.pillar_id) ?? null;
+          return (
+            <div key={p.pillar_id} className="cl-card cl-tile" style={{ "--d": 2 + i } as React.CSSProperties}>
+              <p className="cl-tile-name"><span aria-hidden className="cl-key" style={{ background: PILLAR_COLOURS[i % PILLAR_COLOURS.length] }} />{p.name}</p>
+              <div className="cl-tile-row">
+                <p className="cl-tile-score num"><CountUp value={v} run={run} armed={armed} /><span>/{meta.score_max}</span></p>
+                <span className="cl-bar-level">{b && <span aria-hidden className="cl-band-dot" style={{ background: b.fill }} />}{b ? b.label : "No score"}</span>
+              </div>
+              <TickBar key={`${c.country_id}-${run}`} value={armed ? 0 : v} colour={b?.fill} marker={md} height={30} ticks={40} />
+              <div className="cl-bar-under">
+                <span className="cl-meta">{w ? `Weight ${w}` : ""}</span>
+                {md != null && <span className="cl-meta"><span aria-hidden className="cl-median-key" />Index median {fmtScore(md)}</span>}
+              </div>
+            </div>
+          );
+        })}
+
+        {best && worst && best !== worst && (
+          <dl className="cl-card cl-notes" style={{ "--d": 6 } as React.CSSProperties}>
+            <div><dt>Strongest pillar</dt><dd>{best.name}<span className="num">{fmtScore(c.scores[best.pillar_id])}</span></dd></div>
+            <div><dt>Most room to improve</dt><dd>{worst.name}<span className="num">{fmtScore(c.scores[worst.pillar_id])}</span></dd></div>
+          </dl>
+        )}
       </div>
     </div>
   );

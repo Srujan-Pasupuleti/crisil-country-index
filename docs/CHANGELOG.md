@@ -10,21 +10,6 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-14 · Claude chat session
 
-- **Design system v2** (user: "not AI-generic", references sarvam.ai, bequant.com, fluid.glass;
-  replaces the bento cards). Type: Jost (open stand-in for GRA's brand face Futura PT, per the
-  GRA guideline) for everything, medium weight, large and tightly tracked; Geist Mono for small
-  data labels and numbered section eyebrows ("01 — Explore the index"). Section headings GRA
-  navy, no lime rule. Canvas GRA grey #f9f9f9 below a white hero with a soft GRA-colour aurora;
-  pill buttons, fields and tabs. Explorer: one framed instrument panel (hairline edge, faint
-  halo): countries as a segmented control, the chosen country's name large with mono facts and
-  the tick gauge, then a hairline row per pillar (name, weight, median, tick bar, score, level);
-  the panel rises in, rows follow, numbers count up. Rankings: the same panel; scores shown as a
-  band dot and numeral instead of coloured blocks. Closing band: white pill. New
-  `HomeDock.tsx`: a floating glass dock (Overview, Countries, Rankings, Methodology) that appears
-  after the hero and marks the section in view. `app/layout.tsx` (fonts), `CountryListView.tsx`,
-  `ArcGauge.tsx`, eyebrows in `ExploreWorkspace`, `Rankings`, `ClosingSection`,
-  `PartnersSection`, `ContactStrip`; `app/globals.css` ("Design system v2");
-  `scripts/artifact-preview/build.sh` (local Jost and Geist Mono files).
 - **Explorer and rankings as elevated cards, with load animations** (user feedback after the
   design refresh: "more modern and interactive", grey background, subtle elevated cards like the
   reference dashboards). The explorer is a bento grid on a grey band: the country list, a navy
