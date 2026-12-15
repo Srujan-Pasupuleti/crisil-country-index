@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: no wind turbines on the hero globe** (branch `ideation-2`; user request). The
+  turbines and their code are removed from `TopoGlobe.tsx`; the contours, glow and dots stay.
 - **Ideation 2: rankings container spaced out** (branch `ideation-2`; user: too cluttered). More
   padding in the container, 16px between toolbar controls, 22px to the key, 36px to the table,
   taller rows (16px above and below), more room under the headers.

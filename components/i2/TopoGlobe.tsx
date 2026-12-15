@@ -14,11 +14,10 @@ import { loadTopo } from "@/components/public/geo";
  *    (every fourth line stronger, like a weather chart), fading at the limb; on the dark panel
  *    every eighth line glows, lit by slow sweeping bands of light (after bequant.com)
  *  - faint dotted land from the site's own world geometry, so it still reads as the Earth
- *  - tiny wind turbines standing on the land, blades turning (renewable energy)
  *  - schematic marks: a dashed outline and side ticks around the dome
- *  No country is singled out: turbines sit on evenly spread land points, not on assessed
- *  countries (the hero stays index-wide). Decorative (aria-hidden); drag turns it.
- *  Motion: GSAP intro (dome rises, contours fade in, turbines grow), slow rotation, pointer
+ *  No country is singled out (the hero stays index-wide); the wind turbines were removed at
+ *  the user's request (2026-12-15). Decorative (aria-hidden); drag turns it.
+ *  Motion: GSAP intro (dome rises, contours fade in), slow rotation, pointer
  *  tilt, scroll recede. Reduced motion: one still frame. Paused off screen / tab hidden. */
 
 const NAVY = new THREE.Color("#021f53");
@@ -118,30 +117,12 @@ const dotsFrag = /* glsl */ `
     gl_FragColor = vec4(uColor, smoothstep(0.5, 0.3, d) * vAlpha * uDotAlpha);
   }`;
 
-/** a tiny wind turbine, standing on +y, rotor facing +z; returns the group and its rotor */
-function makeTurbine(geo: Record<string, THREE.BufferGeometry>, mats: { body: THREE.Material; blade: THREE.Material }) {
-  const g = new THREE.Group();
-  const tower = new THREE.Mesh(geo.tower, mats.body);
-  const nacelle = new THREE.Mesh(geo.nacelle, mats.body);
-  nacelle.position.set(0, H, -0.002);
-  const rotor = new THREE.Group();
-  rotor.position.set(0, H, 0.003);
-  rotor.add(new THREE.Mesh(geo.hub, mats.body));
-  for (let k = 0; k < 3; k++) {
-    const b = new THREE.Mesh(geo.blade, mats.blade);
-    b.rotation.z = (k * Math.PI * 2) / 3;
-    rotor.add(b);
-  }
-  g.add(tower, nacelle, rotor);
-  return { g, rotor };
-}
-const H = 0.055; // tower height (globe radius 1)
 /** camera distance: the sphere's radius is then 0.424 of the canvas width (CSS places the dome
  *  from that: globals.css "hero", --dome) */
 const Z = 4.4;
 
 /** `dark`: drawn for the navy hero panel (2026-12-15): a deep-blue face, sky and lime contours,
- *  white dots and turbines. */
+ *  white dots. */
 export function TopoGlobe({ className = "", dark = false }: { className?: string; dark?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
 
@@ -193,7 +174,6 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
     scene.add(marks);
 
     const dotsU = { uReveal: { value: reduce ? 1 : 0 }, uSize: { value: 6 }, uDpr: { value: dpr }, uColor: { value: dark ? new THREE.Color("#ffffff") : NAVY }, uDotAlpha: { value: dark ? 0.3 : 0.38 } };
-    const turbines: { g: THREE.Group; rotor: THREE.Group; speed: number }[] = [];
 
     let disposed = false, running = false, raf = 0, last = performance.now();
     const cam = { intro: reduce ? 0 : 1.2, scroll: 0 };
@@ -239,7 +219,6 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
       topoU.uTime.value += dt;
       if (!dragging) { vel += (0.05 - vel) * Math.min(1, dt * 1.5); spin.rotation.y += vel * dt; }
       tilt.rotation.z += (-px * 0.06 - tilt.rotation.z) * Math.min(1, dt * 3);
-      for (const tb of turbines) tb.rotor.rotation.z -= tb.speed * dt;
       camera.position.set(0, 0, Z + cam.intro + cam.scroll);
       render();
       raf = requestAnimationFrame(frame);
@@ -269,7 +248,7 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
       const px = g.getImageData(0, 0, W, Hh).data;
 
       const N = window.innerWidth < 640 ? 24000 : 40000;
-      const pos: number[] = [], seed: number[] = [], land: [number, number][] = [];
+      const pos: number[] = [], seed: number[] = [];
       const golden = Math.PI * (3 - Math.sqrt(5));
       for (let i = 0; i < N; i++) {
         const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = golden * i;
@@ -278,7 +257,7 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
         const x = Math.min(W - 1, Math.floor(((lon + 180) / 360) * W)), yy = Math.min(Hh - 1, Math.floor(((90 - lat) / 180) * Hh));
         if (px[(yy * W + x) * 4] < 128) continue;
         const v = toVec(lon, lat, 1.002);
-        pos.push(v.x, v.y, v.z); seed.push(Math.random()); land.push([lon, lat]);
+        pos.push(v.x, v.y, v.z); seed.push(Math.random());
       }
       const dg = keep(new THREE.BufferGeometry());
       dg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -287,36 +266,6 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
       dots.renderOrder = 1;
       spin.add(dots);
 
-      // wind turbines on evenly spread land points (a fixed pseudo-random pick, no countries)
-      const geo = {
-        tower: keep(new THREE.CylinderGeometry(0.0008, 0.0017, H, 6).translate(0, H / 2, 0)),
-        nacelle: keep(new THREE.BoxGeometry(0.0026, 0.0026, 0.007)),
-        hub: keep(new THREE.SphereGeometry(0.0018, 8, 8)),
-        blade: keep(new THREE.BoxGeometry(0.0018, 0.027, 0.0004).translate(0, 0.0135, 0)),
-      };
-      const mats = { body: keep(new THREE.MeshBasicMaterial({ color: dark ? 0xffffff : NAVY })), blade: keep(new THREE.MeshBasicMaterial({ color: dark ? SKY : BLUE })) };
-      let s = 7;
-      const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-      const picked: THREE.Vector3[] = [];
-      for (let tries = 0; tries < 4000 && picked.length < 34; tries++) {
-        const [lon, lat] = land[Math.floor(rnd() * land.length)];
-        if (Math.abs(lat) > 62) continue;
-        const n = toVec(lon, lat);
-        if (picked.some((q) => q.angleTo(n) < 0.26)) continue;
-        picked.push(n);
-        const { g: tg, rotor } = makeTurbine(geo, mats);
-        tg.position.copy(n);
-        // stand on the surface with the rotor facing south (towards the viewer on the near
-        // side of the tilted dome), give or take a little, so the blades read as rotors
-        const north = new THREE.Vector3(0, 1, 0).addScaledVector(n, -n.y).normalize();
-        const fwd = north.clone().negate().applyAxisAngle(n, (rnd() - 0.5) * 0.9);
-        const right = new THREE.Vector3().crossVectors(n, fwd).normalize();
-        tg.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, n, fwd));
-        tg.scale.setScalar(reduce ? 1 : 0.001);
-        spin.add(tg);
-        turbines.push({ g: tg, rotor, speed: 1.6 + rnd() * 1.8 });
-      }
-
       spin.rotation.y = -1.6; // open on Africa / Europe / Asia: a broad, neutral view
       if (reduce) { markMat.opacity = 0.5; render(); return; }
       ctx.add(() => {
@@ -324,8 +273,7 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
         tl.to(cam, { intro: 0, duration: 2.6 }, 0)
           .to(dotsU.uReveal, { value: 1, duration: 2.4, ease: "power2.out" }, 0.2)
           .to(topoU.uReveal, { value: 1, duration: 2, ease: "power2.out" }, 0.5)
-          .to(markMat, { opacity: 0.5, duration: 1.2 }, 1)
-          .to(turbines.map((tb) => tb.g.scale), { x: 1, y: 1, z: 1, duration: 1.2, stagger: { each: 0.05, from: "random" }, ease: "back.out(2)" }, 1.2);
+          .to(markMat, { opacity: 0.5, duration: 1.2 }, 1);
         gsap.to(cam, { scroll: 0.6, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.8 } });
       });
       start();
