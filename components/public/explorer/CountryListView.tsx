@@ -1,4 +1,5 @@
 "use client";
+import { PillarIcon } from "@/components/i2/PillarIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { bandFor, fmtScore, formatAsOf } from "@/lib/bands";
@@ -141,7 +142,7 @@ export function CountryListView() {
           const v = c.scores[p.pillar_id], b = v != null ? bandFor(v, meta.score_bands) : null, w = fmtWeight(p.weight), md = medians.get(p.pillar_id) ?? null;
           return (
             <div key={p.pillar_id} className="cl-card cl-tile" style={{ "--d": 2 + i } as React.CSSProperties}>
-              <p className="cl-tile-name"><span aria-hidden className="cl-key" style={{ background: PILLAR_COLOURS[i % PILLAR_COLOURS.length] }} />{p.name}</p>
+              <p className="cl-tile-name"><PillarIcon name={p.name} colour={PILLAR_COLOURS[i % PILLAR_COLOURS.length]} />{p.name}</p>
               <div className="cl-tile-row">
                 <p className="cl-tile-score num"><CountUp value={v} run={run} armed={armed} /><span>/{meta.score_max}</span></p>
                 <span className="cl-bar-level">{b && <span aria-hidden className="cl-band-dot" style={{ background: b.fill }} />}{b ? b.label : "No score"}</span>

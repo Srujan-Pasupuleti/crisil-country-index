@@ -10,6 +10,11 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: pillar icons** (branch `ideation-2`; user request). The explorer's pillar cards
+  show an icon on a soft tint of the pillar colour instead of the colour square. New
+  `components/i2/PillarIcon.tsx`: Phosphor-style icons picked from words in the pillar's own name
+  (scales, rising chart, database, lightning), a neutral grid icon for any other pillar, so no
+  pillar is named in code.
 - **Ideation 2: rankings band and a new footer** (branch `ideation-2`; user: the scorecards and
   rankings did not read as separate sections; did not like the footer). Rankings is now a
   full-width white band meeting the navy band directly, with the gap above it closed. Contact Us
