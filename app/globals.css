@@ -2063,3 +2063,15 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
    --hc, then balanced); Rank in the same mono capitals as the rest (user 2026-12-15) */
 .i2 .rank-table .th-label { display: inline-block; flex: none; max-width: none; width: calc(var(--hc, 12) * 0.68em); text-wrap: balance; }
 .i2 .rank-table thead :is(th, .rank-sort, .sort-btn) { font-family: var(--i2-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.45; }
+
+/* rankings container: more air (user 2026-12-15) — wider padding, clear gaps between toolbar,
+   key and table, taller rows */
+.i2 .i2-rank-panel { padding: clamp(24px, 3.2vw, 44px); }
+@media (min-width: 1024px) { .i2 .i2-rank-panel .rank-toolbar { column-gap: 16px; } }
+.i2 .i2-rank-panel .rank-legend { margin-top: 22px; column-gap: 20px; }
+.i2 .i2-rank-panel .rank-scroll { margin-top: 36px; }
+.i2 .i2-rank-panel .rank-table thead th { padding-bottom: 16px; }
+.i2 .i2-rank-panel .rank-table tbody :is(td, th) { padding-top: 16px; padding-bottom: 16px; }
+.i2 .i2-rank-panel .rank-table tbody tr > :is(td, th):first-child { padding-left: 4px; }
+.i2 .i2-rank-panel > div:not(.rank-toolbar):not(.rank-scroll) { margin-top: 20px; }
+.i2 .rank-toolbar *, .i2 .rank-toolbar { border-radius: 0 !important; } /* the search box too */

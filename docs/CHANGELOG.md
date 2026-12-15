@@ -10,6 +10,9 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: rankings container spaced out** (branch `ideation-2`; user: too cluttered). More
+  padding in the container, 16px between toolbar controls, 22px to the key, 36px to the table,
+  taller rows (16px above and below), more room under the headers.
 - **Ideation 2: rankings headers all two lines** (branch `ideation-2`; user request). Each
   column header's width is set from its own label's best two-line split at a word break
   (`twoLineWidth` in `Rankings.tsx`), so every header takes exactly two lines, whatever the pillar
