@@ -4,7 +4,7 @@ import { lastUpdatedLine } from "@/lib/updates";
 import { ExploreCta, MethodologyCta } from "@/components/public/hero/HeroActions";
 import { HeroLogos } from "@/components/public/hero/HeroLogos";
 import { HERO_TOPIC } from "@/components/public/hero/topic";
-import { TopoGlobe } from "./TopoGlobe";
+import { HeroVisual } from "./HeroVisual";
 import { HeroI2Motion, HeroI2Stat } from "./HeroI2Motion";
 
 /** Ideation 2 hero (2026-12-14, second pass at the user's request): centred, with a smaller
@@ -33,7 +33,8 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
       <div className="i2-hero-panel">
       <div aria-hidden className="i2-hero-grid" />
       <div aria-hidden className="i2-hero-glow" />
-      <TopoGlobe dark className="i2-hero-globe" />
+      {/* version 1 globe / version 2 landscape, switchable for review (HeroVisual) */}
+      <HeroVisual />
       <div className="wrap i2-hero-inner">
         <div data-i2-intro><HeroLogos light className="i2-logos" /></div>
         {/* shorter copy, same meaning (user request 2026-12-15), two-tone like the reference:

@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: second hero version, a contour landscape with wind turbines, switchable** (branch
+  `ideation-2`; user request). New `components/i2/TopoTerrain.tsx` (three.js height field drawn as
+  slowly moving contour lines, low hills, five turning turbines) and `HeroVisual.tsx` (a review switcher
+  at the bottom of the screen, V1 Globe / V2 Landscape, kept in `?hero=` and the browser).
 - **Ideation 2: previous ranking back in the country feature card** (branch `ideation-2`; user request).
   Always shown under the name in `CountryListView.tsx`: the rank as published, or "—" (with the reason
   for screen readers) until an earlier assessment period exists. Label styled like the card's other labels.
