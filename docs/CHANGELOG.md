@@ -10,6 +10,12 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: Partners and Contact Us as their own sections** (branch `ideation-2`; user: the
+  boxes felt like containers dropped on the page, and there were gaps). Each is now a full-width
+  band (Partners on white, Contact Us on light grey) with the heading on the left and ruled rows
+  on the right: one row per partner role with its logos (placeholders as dashed outlines), one
+  row per organisation with role, logo and name beside email and website. The cards are gone;
+  the empty space above the first country in the explorer list is removed.
 - **Ideation 2: no corner marks on cards** (branch `ideation-2`; user request). The corner ticks
   are removed from every card (explorer, rankings, partners, contact); plain hairline cards.
 - **Ideation 2: Partners and Contact Us restructured; heading numbers removed** (branch
