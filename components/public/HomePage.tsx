@@ -35,9 +35,8 @@ export async function HomePage({ hero = "original", explorer = "list" }: { hero?
         : <HeroEdition summary={summary} sample={sample} dark={hero === "edition-dark"} />}
 
       {/* Ideation 2: the explorer and the rankings share one light stage (sky to cream, after
-          sharplink.com) with a fine grid in the margins round the two containers */}
+          sharplink.com) */}
       <div className="i2-stage">
-        <div aria-hidden className="i2-gridfield" />
         <ExploreWorkspace layout={explorer} />
         <div className="section-pad"><Rankings /></div>
       </div>

@@ -24,7 +24,6 @@ const CONTACTS: Contact[] = [
 export function ContactStrip() {
   return (
     <section aria-labelledby="contact-h" className="i2-footer">
-      <div aria-hidden className="i2-gridfield is-dark" />
       <div className="wrap">
         <div className="i2-foot-top">
           <h2 id="contact-h" className="i2-foot-h">Contact Us</h2>

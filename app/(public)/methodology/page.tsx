@@ -17,15 +17,22 @@ import { Bank, Caret, ChevronRight, Database, Leaf, FadersHorizontal, FileCheck,
 /* The page's sections, in order (Figma: Crisil, node 16:72019). The left-hand tabs and the
  * sections below are both built from this list, so they can't drift apart. */
 const SECTIONS = [
-  { id: "corporate-sourcing", label: "Corporate Sourcing" },
-  { id: "about", label: "About the index" },
-  { id: "scoring", label: "How scores are calculated" },
-  { id: "bands", label: "Readiness bands" },
-  { id: "kpis", label: "Indicators & scoring anchors" },
-  { id: "sources", label: "Data sources" },
-  { id: "assumptions", label: "Assumptions & limitations" },
-  { id: "disclaimer", label: "Disclaimer" },
+  { id: "corporate-sourcing", label: "Corporate Sourcing", key: "Sourcing" },
+  { id: "about", label: "About the index", key: "index" },
+  { id: "scoring", label: "How scores are calculated", key: "scores" },
+  { id: "bands", label: "Readiness bands", key: "bands" },
+  { id: "kpis", label: "Indicators & scoring anchors", key: "Indicators" },
+  { id: "sources", label: "Data sources", key: "sources" },
+  { id: "assumptions", label: "Assumptions & limitations", key: "limitations" },
+  { id: "disclaimer", label: "Disclaimer", key: "" },
 ] as const;
+
+/** Ideation 2 (2026-12-15): section headings are regular weight in navy with one key word in the
+ *  brand blue (`key`, a word of the label; empty = none). */
+function withKey(label: string, key: string): ReactNode {
+  const i = key ? label.indexOf(key) : -1;
+  return i < 0 ? label : <>{label.slice(0, i)}<span className="i2-kw">{key}</span>{label.slice(i + key.length)}</>;
+}
 type SectionId = (typeof SECTIONS)[number]["id"];
 
 /* Methodology. The narrative comes from the published snapshot (meta.methodology.framework,
@@ -309,7 +316,8 @@ export default async function MethodologyPage() {
  *  heading takes focus when its tab is clicked (tabIndex -1), so keyboard and screen-reader
  *  users land where the page scrolled to. */
 function Section({ id, children }: { id: SectionId; children: ReactNode }) {
-  const title = SECTIONS.find((s) => s.id === id)!.label;
+  const sec = SECTIONS.find((s) => s.id === id)!;
+  const title = withKey(sec.label, sec.key);
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="method-section py-10 first:pt-0">
       {/* GRA's section heading: bold blue with a short lime rule under it (globals.css .gra-h), in

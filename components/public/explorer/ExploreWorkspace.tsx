@@ -251,7 +251,7 @@ export function ExploreWorkspace({ layout = "list" }: { layout?: "list" | "map" 
       <div className="wrap relative pt-8 lg:pt-6">
       <div id="explore-head" className="explore-reveal relative z-[2]">
         <h2 id="explore-h" tabIndex={-1} className="gra-h mt-3 text-heading-m font-bold leading-tight tracking-tight text-ink outline-none sm:text-heading-l">
-          {layout === "list" ? "Country rankings and performance scores" : <>{nCountries(countries.length)}, <span className="grad-text">one map</span></>}
+          {layout === "list" ? <>Country rankings and <span className="i2-kw">performance scores</span></> : <>{nCountries(countries.length)}, <span className="grad-text">one map</span></>}
         </h2>
       </div>
 

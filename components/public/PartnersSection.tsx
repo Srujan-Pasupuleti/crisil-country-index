@@ -10,7 +10,6 @@ import { OWNER, PARTNER_GROUPS, PRODUCER } from "@/lib/partners";
 export function PartnersSection() {
   return (
     <section aria-labelledby="partners-h" className="wrap pb-[clamp(2rem,4vw,3rem)]">
-      <div aria-hidden className="i2-gridfield" />
       <div className="partners-box">
         {/* Ideation 2: heading and its line side by side, then the groups as cards */}
         <div className="i2-sec-head">

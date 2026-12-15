@@ -26,7 +26,7 @@ export function HeroI2Motion() {
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.registerPlugin(ScrollTrigger);
       const tl = gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "+=55%", scrub: 0.7, pin: true, anticipatePin: 1 } });
-      tl.fromTo(".i2-hero-panel", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(3% 3.5% 5% 3.5% round 28px)", ease: "none" }, 0)
+      tl.fromTo(".i2-hero-panel", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(3% 3.5% 5% 3.5%)", ease: "none" }, 0)
         .to(".i2-hero-inner", { y: -30, ease: "none" }, 0);
     });
     return () => { ctx.revert(); mm.revert(); };

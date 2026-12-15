@@ -10,6 +10,17 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2, fifth pass: one calm system** (branch `ideation-2`; user: background too
+  cluttered, square corners on every card, headings regular weight in a dark shade with only the
+  key word in the brand colour, font and spacing to feel like one family; reference
+  bequant.com/advanced-network-analytics). Removed the grid patterns, colour washes and the
+  closing band's streaks; only the sky fade under the hero remains (home page only). Square
+  corners on all cards, containers, buttons and controls; the hero card draws in without rounding.
+  Containers are plain white with one hairline. One heading style everywhere (regular, navy, key
+  word in GRA blue; sky on navy bands) with key words marked in the explorer, closing band and
+  methodology headings; one body style under headings; 112px section rhythm (72px on phones), 48px
+  from heading block to content. Files: globals.css "fifth pass", `ExploreWorkspace.tsx`,
+  `ClosingSection.tsx`, methodology `page.tsx` (`withKey`), `HeroI2Motion.tsx`.
 - **Ideation 2, fourth pass** (branch `ideation-2`; user: lines must not overlap text; put each
   data block in one container; a better line motif such as a grid; make some hero contours glow
   like bequant.com). The flowing lines (`FlowLines.tsx`) and the vertical guide lines are

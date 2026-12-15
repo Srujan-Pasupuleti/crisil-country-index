@@ -1997,3 +1997,52 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 @media (min-width: 1024px) { .i2 .i2-stage .cl-bento > .cl-card.cl-list { border-right: 1px solid var(--i2-line); } }
 .i2 .i2-rank-panel > div:empty { display: none; }
 .i2 .i2-rank-panel > :last-child { margin-bottom: 0; }
+
+/* ══ Ideation 2, fifth pass (user 2026-12-15, reference bequant.com/advanced-network-analytics):
+ * a calm page and one system. No background patterns; square corners on every card, container
+ * and control; one heading style (regular weight, navy, the key word in brand blue); one body
+ * style; one rhythm of section spacing. These rules come last and win over the earlier passes. */
+/* calm background: only the sky fade under the hero */
+.i2-gridfield { display: none; }
+.i2-stage::before { background: linear-gradient(180deg, var(--i2-sky-bg) 0, #f9f9f9 520px, #f9f9f9 100%); }
+.i2 .i2-stage :is(.cl-bento, .i2-panel)::before { content: none; }
+
+/* square corners everywhere */
+.i2 :is(.cl-bento, .i2-panel, .cl-card, .cl-feature, .cl-list .cl-opt, .cl-cta, .hero-btn, .hero-btn .box, .i2-totop, .i2-pill, .contact-role,
+  .partner-tile .logo-dummy, .i2-foot-logo, .closing-cta, .rank-legend .legend-chip, .seg-toggle, .cl-bar-level) { border-radius: 0 !important; }
+.i2 .rank-toolbar :is(button, input, [role="radiogroup"], [role="radiogroup"] *, .seg-toggle *) { border-radius: 0 !important; }
+.i2-pillar-icon { border-radius: 2px; }
+@media (max-width: 1023px) { .i2-hero-panel { clip-path: none; } }
+
+/* containers: white, one hairline, no shadow or blur */
+.i2 .i2-stage :is(.cl-bento, .i2-panel) { background: #ffffff; border: 1px solid var(--i2-line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.i2 .i2-stage .cl-bento > .cl-list { border-radius: 0; }
+.i2 .i2-stage .cl-bento > .cl-feature, .i2 .i2-stage .cl-bento > .cl-card.cl-feature { margin: 0; box-shadow: none; }
+@media (min-width: 1024px) { .i2 .i2-stage .cl-bento > .cl-feature { margin: 0; } }
+
+/* one heading style: regular weight, navy, key word in brand blue (sky on the navy bands) */
+.i2 :is(main h2.gra-h, main h1.gra-h, #explore-h, #rankings-h, #partners-h, #method-h, #contact-h, .closing h2, .i2-foot-h) {
+  font-size: clamp(1.9rem, 3vw, 2.6rem) !important; font-weight: 400 !important; line-height: 1.12 !important; letter-spacing: -0.03em !important; color: #030749 !important; }
+.i2 :is(.closing h2, #method-h, .i2-foot-h, #contact-h) { color: #ffffff !important; }
+.i2 :is(main h2, main h1, .closing h2) :is(.i2-kw, .grad-text) { color: #0069b3; background: none; -webkit-text-fill-color: currentColor; }
+.i2 :is(.closing h2, .i2-footer h2) .i2-kw { color: #00bcf3; }
+/* the hero headline in the same voice: regular weight, white, the index name in sky */
+.i2-hero-title { font-weight: 400; letter-spacing: -0.035em; }
+.i2-hero-title .is-muted { color: inherit; }
+/* one body style for the lines under headings */
+.i2 :is(#map, #rankings, .partners-box) :is(h2 + p, .i2-sec-head p, .explore-reveal > p) { font-size: 1.0625rem; line-height: 1.6; color: #54595f; max-width: 62ch; }
+.i2 #rankings h2 + p { margin-top: 16px; }
+
+/* one rhythm: every section 112px top and bottom on desktop (72px on phones), 48px from the
+   heading block to its content */
+.i2 #map { padding-top: clamp(72px, 8vw, 112px); padding-bottom: clamp(36px, 4vw, 56px); }
+.i2 .i2-stage .section-pad:has(#rankings) { padding-top: clamp(36px, 4vw, 56px); padding-bottom: clamp(72px, 8vw, 112px); }
+.i2 .cl-bento { margin-top: 48px; }
+.i2 .i2-rank-panel { margin-top: 40px; }
+.i2 section:has(> .partners-box) { padding-block: clamp(72px, 8vw, 112px); }
+.i2-footer { padding-top: clamp(72px, 8vw, 112px); }
+.i2 .closing { padding-block: clamp(72px, 8vw, 112px); }
+/* the closing band: no streaks across its heading (user 2026-12-15: nothing crosses text) */
+.i2 .closing .i2-streaks { display: none; }
+/* the sky fade belongs to the home page's hero transition; other pages sit on the plain ground */
+.i2:not(:has(#hero)) { background: #f9f9f9; }
