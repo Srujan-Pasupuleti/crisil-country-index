@@ -15,10 +15,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 const REVEAL_HEAD = ".i2 main h2";
 const REVEAL_ITEMS = [
   ".i2 .cl-card", ".i2 .rank-toolbar", ".i2 .rank-scroll", ".i2 .rank-legend", ".i2 .i2-card", ".i2 main section p.text-lead",
-  ".i2 .partner-group", ".i2 .contact-item", ".i2 .closing .wrap > *",
+  ".i2 .partner-group", ".i2 .i2-foot-item", ".i2 .closing .wrap > *",
   ".i2 [data-i2-reveal]", ".i2 main .score-step", ".i2 main details", ".i2 main li.kpi-row",
 ].join(",");
-const MAGNETIC = ".i2 .hero-btn, .i2 .cl-cta, .i2 .closing-cta, .i2 .i2-pill";
+const MAGNETIC = ".i2 .hero-btn, .i2 .cl-cta, .i2 .closing-cta, .i2 .i2-pill, .i2 .i2-totop";
 
 export function I2Motion() {
   const path = usePathname();
@@ -40,7 +40,7 @@ export function I2Motion() {
       const items = gsap.utils.toArray<HTMLElement>(REVEAL_ITEMS).filter(below);
       gsap.set(items, { autoAlpha: 0, y: 36 });
       ScrollTrigger.batch(items, {
-        start: "top 92%", once: true,
+        start: "top 97%", once: true, // late enough that items at the very bottom of a page still come in
         onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08, clearProps: "transform,visibility,opacity" }),
       });
       // rankings: rows wipe in once the table arrives

@@ -10,6 +10,13 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: rankings band and a new footer** (branch `ideation-2`; user: the scorecards and
+  rankings did not read as separate sections; did not like the footer). Rankings is now a
+  full-width white band meeting the navy band directly, with the gap above it closed. Contact Us
+  is rebuilt as the page's footer: a navy band with the heading and a "Back to top" link, the two
+  organisations in two columns (role, logo on a white chip, name, email and website rows), and
+  the index name as a large faint wordmark along the bottom edge. Files: `ContactStrip.tsx`,
+  `I2Motion.tsx`, globals.css "Ideation 2".
 - **Ideation 2: Partners and Contact Us as their own sections** (branch `ideation-2`; user: the
   boxes felt like containers dropped on the page, and there were gaps). Each is now a full-width
   band (Partners on white, Contact Us on light grey) with the heading on the left and ruled rows
