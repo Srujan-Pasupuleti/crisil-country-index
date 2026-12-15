@@ -155,7 +155,7 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
     // an opaque inner sphere in the page's tone hides the far side
     const occ = new THREE.Mesh(keep(new THREE.SphereGeometry(0.992, 96, 64)), keep(new THREE.MeshBasicMaterial(dark ? { colorWrite: false } : { color: "#f4f7fb" })));
     spin.add(occ);
-    const topoU = { uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uLine: { value: dark ? new THREE.Color("#3aa0e6") : SKY }, uIndex: { value: dark ? new THREE.Color("#b5dc55") : BLUE }, uRim: { value: new THREE.Color(dark ? "#00bcf3" : "#7fc4ef") }, uGlow: { value: dark ? 1 : 0 }, uGlowCol: { value: new THREE.Color("#c9f3ff") } };
+    const topoU = { uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uLine: { value: dark ? new THREE.Color("#ffffff") : SKY }, uIndex: { value: dark ? new THREE.Color("#ffffff") : BLUE }, uRim: { value: new THREE.Color(dark ? "#ffffff" : "#7fc4ef") }, uGlow: { value: dark ? 1 : 0 }, uGlowCol: { value: new THREE.Color(dark ? "#ffffff" : "#c9f3ff") } };
     const topo = new THREE.Mesh(keep(new THREE.SphereGeometry(1, 160, 120)),
       keep(new THREE.ShaderMaterial({ vertexShader: surfVert, fragmentShader: topoFrag, uniforms: topoU, transparent: true, depthWrite: false })));
     topo.renderOrder = 2;
@@ -173,7 +173,7 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
     }
     scene.add(marks);
 
-    const dotsU = { uReveal: { value: reduce ? 1 : 0 }, uSize: { value: 6 }, uDpr: { value: dpr }, uColor: { value: dark ? new THREE.Color("#ffffff") : NAVY }, uDotAlpha: { value: dark ? 0.3 : 0.38 } };
+    const dotsU = { uReveal: { value: reduce ? 1 : 0 }, uSize: { value: 6 }, uDpr: { value: dpr }, uColor: { value: dark ? new THREE.Color("#ffffff") : NAVY }, uDotAlpha: { value: dark ? 0.55 : 0.38 } };
 
     let disposed = false, running = false, raf = 0, last = performance.now();
     const cam = { intro: reduce ? 0 : 1.2, scroll: 0 };

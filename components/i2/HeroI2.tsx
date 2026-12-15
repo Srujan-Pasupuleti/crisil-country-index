@@ -35,7 +35,7 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
       <div aria-hidden className="i2-hero-glow" />
       <TopoGlobe dark className="i2-hero-globe" />
       <div className="wrap i2-hero-inner">
-        <div data-i2-intro><HeroLogos className="i2-logos" /></div>
+        <div data-i2-intro><HeroLogos light className="i2-logos" /></div>
         {/* shorter copy, same meaning (user request 2026-12-15), two-tone like the reference:
             the key words dark, the connecting words grey, the index name in GRA blue */}
         <h1 id="hero-h" className="i2-hero-title">

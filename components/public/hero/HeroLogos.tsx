@@ -10,10 +10,13 @@ import Image from "next/image";
  *  "hero partner lock-up"), served resized by next/image, and multiplied onto light grounds so
  *  its white disappears. Its lettering is dark, so on the dark heroes the pair sits on a white
  *  plate (CSS, by hero and theme). */
-export function HeroLogos({ className = "" }: { className?: string }) {
+/** `light`: the white, transparent version of the GRA logo (public/logos/gra-logo-white.png, made
+ *  from the supplied PNG: white, with the artwork's darkness as its opacity) for dark grounds,
+ *  with no plate (Ideation 2 hero, user request 2026-12-15). */
+export function HeroLogos({ className = "", light = false }: { className?: string; light?: boolean }) {
   return (
     <div className={`hero-logos ${className}`}>
-      <Image src="/logos/gra-logo.png" alt="Global Renewables Alliance" width={126} height={48} loading="eager" className="hero-logo-gra" />
+      <Image src={light ? "/logos/gra-logo-white.png" : "/logos/gra-logo.png"} alt="Global Renewables Alliance" width={126} height={48} loading="eager" className={`hero-logo-gra ${light ? "is-light" : ""}`} />
       {/* the Crisil logo was removed everywhere (client request 2026-12-11) */}
     </div>
   );

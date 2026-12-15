@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: finer hero grid, white globe, white GRA logo** (branch `ideation-2`; user request).
+  Grid 64px at 4% white; the globe's contours, glow, rim and dots are white; new
+  `public/logos/gra-logo-white.png` (white, the original's darkness as opacity) shown on the hero
+  with no plate via `HeroLogos light`.
 - **Ideation 2: hero gradient after the user's reference** (branch `ideation-2`). Deep navy at the
   top easing through indigo and slate to a pale sky at the foot (into the light page), a wide
   faint 140px grid, no glows; the globe's face no longer paints (it still hides the far side), so

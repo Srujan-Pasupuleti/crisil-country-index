@@ -2087,3 +2087,9 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2-hero-glow { display: none; }
 /* the figure tags sit over the lighter lower half: darker glass keeps them legible */
 .i2-pill { background: rgb(3 7 73 / .55); border-color: rgb(255 255 255 / .28); }
+
+/* hero, user 2026-12-15: a finer, fainter grid; the white GRA logo on no plate */
+.i2-hero .i2-hero-grid { background-image: linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px);
+  background-size: 64px 64px; }
+.i2-hero .hero-logos { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+.hero-logo-gra.is-light { mix-blend-mode: normal; }
