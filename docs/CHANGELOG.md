@@ -10,6 +10,9 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: the hero chip becomes a small one-line capsule** (branch `ideation-2`; user request).
+  Figures + "Updated monthly" only, rounded, fixed at the foot of the screen until the page scrolls;
+  shorter labels on phones. The dated "Last updated on …" line (client wording) is back under the buttons.
 - **Ideation 2: hero figures and update line in one chip at the foot of the hero; switcher to the top**
   (branch `ideation-2`; user request, both hero versions). The two floating figure pills and the update
   line under the buttons become one dark chip (`HeroI2.tsx`, `HeroI2Stat inline`); the V1/V2 switcher

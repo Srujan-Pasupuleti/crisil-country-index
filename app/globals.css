@@ -2154,3 +2154,27 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
   .i2-vswitch { right: 50%; translate: 50% 0; top: 10px; }
   :root[data-i2-hero] .i2-hero-inner { padding-top: 64px; }
 }
+/* the hero chip as a small capsule on one line (user request 2026-12-15) */
+.i2-hero-chip { flex-wrap: nowrap; flex-direction: row; width: auto; border-radius: 999px; padding: 0 6px; font-size: 10px; letter-spacing: .07em; }
+.i2-hero-chip .i2-chip-stats { border: 0; }
+.i2-hero-chip .i2-chip-stat { flex: none; padding: 7px 12px; gap: 7px; border-right: 1px solid rgb(255 255 255 / .14); }
+.i2-hero-chip .i2-chip-stat:last-child { border-right: 1px solid rgb(255 255 255 / .14); }
+.i2-hero-chip .i2-chip-stat .i2-pill-value { font-size: 13px; }
+.i2-hero-chip .i2-pill-link { gap: 6px; }
+.i2-hero-chip .i2-pill-dot { width: 6px; height: 6px; box-shadow: none; }
+.i2-hero-chip .i2-chip-updated { padding: 7px 12px; gap: 8px; font-size: 10px; line-height: 1; align-items: center; white-space: nowrap; }
+.i2-hero-chip .i2-live { width: 6px; height: 6px; }
+@media (max-width: 479px) {
+  .i2-hero-chip { font-size: 9px; padding: 0 2px; }
+  .i2-hero-chip .i2-chip-stat, .i2-hero-chip .i2-chip-updated { padding: 7px 8px; font-size: 9px; }
+  .i2-hero-chip .i2-chip-stat .i2-pill-value { font-size: 12px; }
+}
+.i2-hero-updated--plain { margin-top: 16px; display: block; text-align: center; }
+/* the capsule sits at the foot of the screen while the hero is in view (on phones the hero is
+   taller than the screen), then fades away on scroll */
+.i2-hero-chipwrap { position: fixed; z-index: 50; bottom: clamp(16px, 3.5vh, 32px); }
+.i2-lbl-short { display: none; }
+@media (max-width: 479px) {
+  .i2-lbl-long { display: none; } .i2-lbl-short { display: inline; }
+  .i2-hero-chip { width: auto; }
+}

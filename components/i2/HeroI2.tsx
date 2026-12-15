@@ -50,21 +50,21 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
           <ExploreCta />
           <MethodologyCta />
         </div>
+        {updated && <p className="i2-mono i2-hero-updated i2-hero-updated--plain" data-i2-intro>{updated}</p>}
         {sample && <p className="i2-hero-sample" data-i2-intro>Sample data — not a Crisil assessment</p>}
       </div>
 
-      {/* the two index-wide figures and the update line, in one chip at the foot of the hero
-          (user request 2026-12-15); it fades away once the page scrolls (HeroVisual) */}
+      {/* the two index-wide figures and "Updated monthly" in one small capsule at the foot of the hero
+          (user requests 2026-12-15); the dated line stays under the buttons, in the client's wording.
+          The capsule fades away once the page scrolls (HeroVisual) */}
       <div className="i2-hero-chipwrap i2-hide-on-scroll">
         <div className="i2-hero-chip" data-i2-intro>
           <dl className="i2-chip-stats">
-            <HeroI2Stat inline value={count} label={count === 1 ? "Country assessed" : "Countries assessed"} tone="lime" href="#map"
+            <HeroI2Stat inline short={count === 1 ? "Country" : "Countries"} value={count} label={count === 1 ? "Country assessed" : "Countries assessed"} tone="lime" href="#map"
               aria={`${count} ${count === 1 ? "country" : "countries"} assessed. Explore them`} />
-            <HeroI2Stat inline value={pillars} label="Assessment pillars" tone="sky" href="/methodology" aria={`${pillars} assessment pillars. Read the methodology`} />
+            <HeroI2Stat inline short="Pillars" value={pillars} label="Assessment pillars" tone="sky" href="/methodology" aria={`${pillars} assessment pillars. Read the methodology`} />
           </dl>
-          <p className="i2-chip-updated">
-            <span aria-hidden className="i2-live" /><span>Updated monthly{updated && <><span aria-hidden> · </span>{updated}</>}</span>
-          </p>
+          <p className="i2-chip-updated"><span aria-hidden className="i2-live" />Updated monthly</p>
         </div>
       </div>
       </div>
