@@ -2098,3 +2098,8 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .6) 25%, rgb(0 0 0 / .2) 50%, transparent 72%);
           mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .6) 25%, rgb(0 0 0 / .2) 50%, transparent 72%);
 }
+/* Ideation 2 · previous ranking back in the country feature card (user request 2026-12-15) */
+.i2 .cl-feature .cl-prev { margin-top: 12px; font-size: var(--fs-small, 13px); }
+.i2 .cl-feature .cl-prev dt { color: rgb(255 255 255 / .62); font-weight: 400; text-transform: uppercase; letter-spacing: .08em; font-family: var(--i2-mono); font-size: 11px; font-weight: 500; }
+.i2 .cl-feature .cl-prev dd { color: #fff; font-weight: 600; }
+.i2 .cl-feature .cl-prev .cl-none { color: rgb(255 255 255 / .62); font-weight: 400; }

@@ -126,10 +126,14 @@ export function CountryListView() {
             <div className="min-w-0">
               <p className="cl-label">{rank ? `#${rank} of ${n} · ` : ""}Overall Score</p>
               <h3 className="cl-name" key={c.country_id}>{flag && <span aria-hidden>{flag} </span>}{c.name}</h3>
-              {/* the rank is in the label above; the previous one only once an earlier period exists */}
-              {previous && <dl className="cl-prev">
-                <dt>Previous ranking</dt><dd className={prevText(c.country_id) ? "num" : "cl-none"}>{prevText(c.country_id) ?? "Not ranked"}</dd>
-              </dl>}
+              {/* the rank is in the label above; the previous one always (user request 2026-12-15):
+                  as published, or "—" until an earlier assessment period exists */}
+              <dl className="cl-prev">
+                <dt>Previous ranking</dt>
+                <dd className={prevText(c.country_id) ? "num" : "cl-none"} title={previous ? undefined : "No earlier assessment period has been published yet."}>
+                  {prevText(c.country_id) ?? (previous ? "Not ranked" : <><span aria-hidden>—</span><span className="sr-only">Not available: no earlier assessment period has been published yet.</span></>)}
+                </dd>
+              </dl>
               <Link href={`/country/${c.slug}`} className="cl-cta">Open the full profile <span aria-hidden>→</span></Link>
             </div>
             <ArcGauge key={`${c.country_id}-${run}`} value={armed ? meta.score_min : comp} bands={meta.score_bands} min={meta.score_min} max={meta.score_max}

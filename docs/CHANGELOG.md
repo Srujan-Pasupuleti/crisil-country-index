@@ -10,6 +10,9 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: previous ranking back in the country feature card** (branch `ideation-2`; user request).
+  Always shown under the name in `CountryListView.tsx`: the rank as published, or "—" (with the reason
+  for screen readers) until an earlier assessment period exists. Label styled like the card's other labels.
 - **Ideation 2: hero grid fades out from the top; buttons no longer move on hover** (branch `ideation-2`;
   user request). Mask gradient on `.i2-hero-grid`; the magnetic pull removed from `I2Motion.tsx`.
 - **Ideation 2: finer hero grid, white globe, white GRA logo** (branch `ideation-2`; user request).
