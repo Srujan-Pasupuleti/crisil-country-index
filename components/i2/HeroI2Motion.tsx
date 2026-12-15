@@ -37,7 +37,7 @@ export function HeroI2Motion() {
 /** One hero figure as a small floating pill: a coloured dot, the number (counting up) and a
  *  mono label, linking to where it is explained. Each pill bobs gently (CSS `translate`, so it
  *  never fights GSAP's transforms). */
-export function HeroI2Stat({ value, label, tone, href, aria }: { value: number; label: string; tone: "lime" | "sky"; href: string; aria: string }) {
+export function HeroI2Stat({ value, label, tone, href, aria, inline = false }: { value: number; label: string; tone: "lime" | "sky"; href: string; aria: string; inline?: boolean }) {
   const wrap = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
   // counts up as the figures come in; in this component's own effect, so it never touches
@@ -57,7 +57,7 @@ export function HeroI2Stat({ value, label, tone, href, aria }: { value: number; 
     </>
   );
   return (
-    <div ref={wrap} className={`i2-pill is-${tone}`} data-i2-intro>
+    <div ref={wrap} className={inline ? `i2-chip-stat is-${tone}` : `i2-pill is-${tone}`} {...(inline ? {} : { "data-i2-intro": "" })}>
       <dt className="i2-mono i2-pill-label">{label}</dt>
       <dd>
         {href.startsWith("#")

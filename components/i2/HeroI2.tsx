@@ -50,18 +50,23 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
           <ExploreCta />
           <MethodologyCta />
         </div>
-        <p className="i2-mono i2-hero-updated" data-i2-intro>
-          <span aria-hidden className="i2-live" /><span>Updated monthly{updated && <><span aria-hidden> · </span>{updated}</>}</span>
-        </p>
         {sample && <p className="i2-hero-sample" data-i2-intro>Sample data — not a Crisil assessment</p>}
       </div>
 
-      {/* the two index-wide figures, floating over the dome */}
-      <dl className="i2-pills">
-        <HeroI2Stat value={count} label={count === 1 ? "Country assessed" : "Countries assessed"} tone="lime" href="#map"
-          aria={`${count} ${count === 1 ? "country" : "countries"} assessed. Explore them`} />
-        <HeroI2Stat value={pillars} label="Assessment pillars" tone="sky" href="/methodology" aria={`${pillars} assessment pillars. Read the methodology`} />
-      </dl>
+      {/* the two index-wide figures and the update line, in one chip at the foot of the hero
+          (user request 2026-12-15); it fades away once the page scrolls (HeroVisual) */}
+      <div className="i2-hero-chipwrap i2-hide-on-scroll">
+        <div className="i2-hero-chip" data-i2-intro>
+          <dl className="i2-chip-stats">
+            <HeroI2Stat inline value={count} label={count === 1 ? "Country assessed" : "Countries assessed"} tone="lime" href="#map"
+              aria={`${count} ${count === 1 ? "country" : "countries"} assessed. Explore them`} />
+            <HeroI2Stat inline value={pillars} label="Assessment pillars" tone="sky" href="/methodology" aria={`${pillars} assessment pillars. Read the methodology`} />
+          </dl>
+          <p className="i2-chip-updated">
+            <span aria-hidden className="i2-live" /><span>Updated monthly{updated && <><span aria-hidden> · </span>{updated}</>}</span>
+          </p>
+        </div>
+      </div>
       </div>
       <HeroI2Motion />
     </section>

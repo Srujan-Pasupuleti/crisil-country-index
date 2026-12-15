@@ -24,6 +24,14 @@ function initial(): V {
 export function HeroVisual() {
   const [v, setV] = useState<V | null>(null);
   useEffect(() => { setV(initial()); }, []);
+  // the hero's chips (this switcher and the figures chip) go once the page scrolls
+  useEffect(() => {
+    const root = document.documentElement;
+    const on = () => root.classList.toggle("i2-scrolled", window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { window.removeEventListener("scroll", on); root.classList.remove("i2-scrolled"); };
+  }, []);
   useEffect(() => {
     if (!v) return;
     document.documentElement.dataset.i2Hero = v;
@@ -36,7 +44,7 @@ export function HeroVisual() {
       {v === "1" && <TopoGlobe dark className="i2-hero-globe" />}
       {v === "2" && <TopoTerrain className="i2-hero-terrain" />}
       {v && (
-        <div className="i2-vswitch" role="group" aria-label="Hero version (for review)">
+        <div className="i2-vswitch i2-hide-on-scroll" role="group" aria-label="Hero version (for review)">
           <span className="i2-vswitch-label">Hero</span>
           {(["1", "2"] as const).map((x) => (
             <button key={x} type="button" aria-pressed={v === x} onClick={() => setV(x)}>

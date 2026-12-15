@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: hero figures and update line in one chip at the foot of the hero; switcher to the top**
+  (branch `ideation-2`; user request, both hero versions). The two floating figure pills and the update
+  line under the buttons become one dark chip (`HeroI2.tsx`, `HeroI2Stat inline`); the V1/V2 switcher
+  moves to the top right (top centre on phones); both fade away once the page scrolls (`HeroVisual.tsx`).
 - **Ideation 2: second hero version, a contour landscape with wind turbines, switchable** (branch
   `ideation-2`; user request). New `components/i2/TopoTerrain.tsx` (three.js height field drawn as
   slowly moving contour lines, low hills, five turning turbines) and `HeroVisual.tsx` (a review switcher
