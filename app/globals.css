@@ -2093,3 +2093,8 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
   background-size: 64px 64px; }
 .i2-hero .hero-logos { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
 .hero-logo-gra.is-light { mix-blend-mode: normal; }
+/* Ideation 2 · hero grid fades out progressively from the top (user request 2026-12-15) */
+.i2-hero .i2-hero-grid {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .6) 25%, rgb(0 0 0 / .2) 50%, transparent 72%);
+          mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .6) 25%, rgb(0 0 0 / .2) 50%, transparent 72%);
+}

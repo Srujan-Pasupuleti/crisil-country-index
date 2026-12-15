@@ -11,14 +11,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  *    - section headings rise out of a clip, their number label draws its rule
  *    - cards, figures and table rows come in, staggered, as they scroll into view
  *    - a thin scroll-progress line along the top of the page
- *    - buttons and calls to action pull gently toward a fine pointer (magnetic) */
+ */
 const REVEAL_HEAD = ".i2 main h2";
 const REVEAL_ITEMS = [
   ".i2 .cl-card", ".i2 .rank-toolbar", ".i2 .rank-scroll", ".i2 .rank-legend", ".i2 .i2-card", ".i2 main section p.text-lead",
   ".i2 .partner-group", ".i2 .i2-foot-item", ".i2 .closing .wrap > *",
   ".i2 [data-i2-reveal]", ".i2 main .score-step", ".i2 main details", ".i2 main li.kpi-row",
 ].join(",");
-const MAGNETIC = ".i2 .hero-btn, .i2 .cl-cta, .i2 .closing-cta, .i2 .i2-pill, .i2 .i2-totop";
 
 export function I2Motion() {
   const path = usePathname();
@@ -50,18 +49,6 @@ export function I2Motion() {
         ScrollTrigger.batch(rows, { start: "top 95%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, duration: 0.6, stagger: 0.06, ease: "power2.out", clearProps: "opacity" }) });
       }
 
-      // magnetic calls to action
-      const cleanups: (() => void)[] = [];
-      if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        gsap.utils.toArray<HTMLElement>(MAGNETIC).forEach((el) => {
-          const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" }), yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });
-          const move = (e: PointerEvent) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.22); yTo((e.clientY - r.top - r.height / 2) * 0.3); };
-          const leave = () => { xTo(0); yTo(0); };
-          el.addEventListener("pointermove", move); el.addEventListener("pointerleave", leave);
-          cleanups.push(() => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); });
-        });
-      }
-      return () => cleanups.forEach((c) => c());
     });
 
     // scroll progress (also under reduced motion: it only follows the scroll)

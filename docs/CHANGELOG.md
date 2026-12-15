@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: hero grid fades out from the top; buttons no longer move on hover** (branch `ideation-2`;
+  user request). Mask gradient on `.i2-hero-grid`; the magnetic pull removed from `I2Motion.tsx`.
 - **Ideation 2: finer hero grid, white globe, white GRA logo** (branch `ideation-2`; user request).
   Grid 64px at 4% white; the globe's contours, glow, rim and dots are white; new
   `public/logos/gra-logo-white.png` (white, the original's darkness as opacity) shown on the hero
