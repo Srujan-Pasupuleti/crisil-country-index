@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: compact closing band, clearer section breaks** (branch `ideation-2`; user request).
+  The navy "How the scores are built" band had its padding twice; it is now a compact band
+  (40–60px) without the curved lines. Rankings sits on a shade darker (#f2f2f2) with a hairline
+  above it; Partners is on white; the navy bands separate the rest.
 - **Ideation 2, fifth pass: one calm system** (branch `ideation-2`; user: background too
   cluttered, square corners on every card, headings regular weight in a dark shade with only the
   key word in the brand colour, font and spacing to feel like one family; reference

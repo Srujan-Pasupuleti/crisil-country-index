@@ -2046,3 +2046,15 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2 .closing .i2-streaks { display: none; }
 /* the sky fade belongs to the home page's hero transition; other pages sit on the plain ground */
 .i2:not(:has(#hero)) { background: #f9f9f9; }
+
+/* ── section demarcation and a compact closing band (user 2026-12-15) ──
+   Each section has its own ground, a shade apart, with a hairline where they meet:
+   scorecards on the light page → rankings a shade darker (#f2f2f2) → the navy band →
+   partners on white → the navy footer. */
+.i2 .closing { padding-block: 0; }
+.i2 .closing > .wrap { padding-block: clamp(40px, 4.5vw, 60px) !important; }
+.i2 .closing .closing-grid { display: none; }
+.i2 .i2-stage .section-pad:has(#rankings) { background: #f2f2f2; box-shadow: 0 0 0 100vmax #f2f2f2; clip-path: inset(0 -100vmax);
+  border-top: 1px solid #d1d1d1; padding-top: clamp(72px, 8vw, 112px); }
+.i2 #map { padding-bottom: clamp(72px, 8vw, 112px); }
+.i2 section:has(> .partners-box) { background: #ffffff; box-shadow: 0 0 0 100vmax #ffffff; clip-path: inset(0 -100vmax); }
