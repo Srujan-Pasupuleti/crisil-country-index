@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: more space under the hero** (branch `ideation-2`; user request): the explorer's
+  heading now sits about 130px below the hero on desktop (was 76px), less on phones.
 - **Ideation 2: pillar icons** (branch `ideation-2`; user request). The explorer's pillar cards
   show an icon on a soft tint of the pillar colour instead of the colour square. New
   `components/i2/PillarIcon.tsx`: Phosphor-style icons picked from words in the pillar's own name
