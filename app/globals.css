@@ -2199,3 +2199,6 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 @media (min-width: 1024px) {
   .i2 .i2-stage .cl-bento > .cl-card.cl-list { border-bottom: 0 !important; border-right: 1px solid #d1d5de !important; }
 }
+/* footer: the white, transparent GRA logo on the navy, no plate (user request 2026-12-15) */
+.i2-foot-logo { background: transparent; padding: 0; }
+.i2-foot-logo .hero-logo-gra { height: 32px; }

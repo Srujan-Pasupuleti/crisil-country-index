@@ -35,7 +35,7 @@ export function ContactStrip() {
               <div className="i2-foot-who">
                 <span className="i2-foot-role">{c.role}</span>
                 {/* decorative: the name follows as text. GRA's only (no Crisil logo, 2026-12-11) */}
-                {c.id === "gra" && <span className="i2-foot-logo"><Image src="/logos/gra-logo.png" alt="" width={105} height={40} className="hero-logo-gra" /></span>}
+                {c.id === "gra" && <span className="i2-foot-logo"><Image src="/logos/gra-logo-white.png" alt="" width={105} height={40} className="hero-logo-gra is-light" /></span>}
               </div>
               <p className="i2-foot-name">{c.name}</p>
               <dl className="i2-foot-rows">

@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: white GRA logo in the footer's Contact Us** (branch `ideation-2`; user request). The
+  white transparent logo, no white plate, 32px tall. `ContactStrip.tsx`, `app/globals.css`.
 - **Ideation 2: every green is GRA's official green #95C11F** (branch `ideation-2`; client request via the
   user; read from globalrenewablesalliance.org, Elementor accent colour). #8cc63f (High band, accents,
   pill dot, link hover) and #18ad2b (live dot, third pillar, methodology leaf) → #95c11f; the pillar's
