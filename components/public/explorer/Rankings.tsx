@@ -215,6 +215,8 @@ export function Rankings() {
       </p>
       <p className="mt-2 text-small text-muted">Select a score to explore its rationale and sources.</p>
 
+      {/* Ideation 2 (2026-12-15): the toolbar, key, table and notes in one container */}
+      <div className="i2-panel i2-rank-panel">
       {/* toolbar: browse mode · search · band · rank by · clear. Below lg a 20-column grid —
           toggle 40% + search 60%, then the two selects at 50% (their labels kept for screen
           readers only), then the count; under 360px search takes its own row. From lg the
@@ -417,6 +419,7 @@ export function Rankings() {
           )}
         </div>
       )}
+      </div>
     </section>
   );
 }

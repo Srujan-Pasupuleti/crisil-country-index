@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { HERO_TOPIC } from "./hero/topic";
-import { FlowLines } from "@/components/i2/FlowLines";
 
 /** Contact details for the index's two partners, at the end of the home page, after the
  *  closing card (user request 2026-11-27: option 1 of the placements suggested; all five
@@ -25,7 +24,7 @@ const CONTACTS: Contact[] = [
 export function ContactStrip() {
   return (
     <section aria-labelledby="contact-h" className="i2-footer">
-      <FlowLines variant={2} count={12} className="i2-flow-f" />
+      <div aria-hidden className="i2-gridfield is-dark" />
       <div className="wrap">
         <div className="i2-foot-top">
           <h2 id="contact-h" className="i2-foot-h">Contact Us</h2>

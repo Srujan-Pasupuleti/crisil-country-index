@@ -10,6 +10,14 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2, fourth pass** (branch `ideation-2`; user: lines must not overlap text; put each
+  data block in one container; a better line motif such as a grid; make some hero contours glow
+  like bequant.com). The flowing lines (`FlowLines.tsx`) and the vertical guide lines are
+  removed; a fine square grid now shows only in the page's side margins (stage, Partners,
+  footer) and framing each container's sides and foot, never behind text. The explorer (list,
+  country card, four pillars) is one glass container with hairline dividers, the country card
+  inset in it; the rankings toolbar, key, table and notes are a second glass container. On the
+  hero globe every eighth contour glows, lit by slow sweeping bands of light (`TopoGlobe.tsx`).
 - **Ideation 2, third pass: dark hero over a light page, lines and glass** (branch `ideation-2`;
   client feedback: a dark hero is fine if it is not a static block, subtle abstract/geometric lines
   throughout, a touch of glassmorphism, fewer boxes; reference sharplink.com). The hero is a dark

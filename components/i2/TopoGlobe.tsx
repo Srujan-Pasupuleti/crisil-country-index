@@ -11,7 +11,8 @@ import { loadTopo } from "@/components/public/geo";
 
 /** Ideation 2 hero globe, as a dome rising from the bottom of the hero (three.js, light theme).
  *  - moving topography: contour lines of a slowly drifting noise field drawn over the sphere
- *    (every fourth line stronger, like a weather chart), fading at the limb
+ *    (every fourth line stronger, like a weather chart), fading at the limb; on the dark panel
+ *    every eighth line glows, lit by slow sweeping bands of light (after bequant.com)
  *  - faint dotted land from the site's own world geometry, so it still reads as the Earth
  *  - tiny wind turbines standing on the land, blades turning (renewable energy)
  *  - schematic marks: a dashed outline and side ticks around the dome
@@ -66,7 +67,7 @@ const surfVert = /* glsl */ `
   }`;
 const topoFrag = /* glsl */ `
   ${NOISE}
-  uniform float uTime, uReveal; uniform vec3 uLine, uIndex, uRim;
+  uniform float uTime, uReveal, uGlow; uniform vec3 uLine, uIndex, uRim, uGlowCol;
   varying vec3 vPos; varying vec3 vN; varying vec3 vV;
   void main() {
     vec3 p = normalize(vPos);
@@ -83,6 +84,16 @@ const topoFrag = /* glsl */ `
     float a = line * mix(0.26, 0.62, isIndex) * fade * uReveal;
     float rim = pow(1.0 - facing, 3.0) * 0.5 * uReveal;
     vec3 c = mix(uLine, uIndex, isIndex);
+    // glowing contours (after bequant.com's light streaks): every eighth level carries a soft
+    // halo, lit by bands of light that sweep slowly across the globe
+    float dl = 0.5 - d;                                   // 0 on a line
+    float halo = exp(-pow(dl / max(w * 4.5, 1e-4), 2.0));
+    float core = exp(-pow(dl / max(w * 1.1, 1e-4), 2.0));
+    float glowLv = 1.0 - step(0.5, abs(mod(floor(lv + 0.5), 8.0)));
+    float sweep = pow(0.5 + 0.5 * sin(dot(p, vec3(0.9, 0.35, 0.55)) * 5.0 - t * 0.9), 4.0);
+    float g = glowLv * (halo * 0.55 + core * 0.9) * (0.25 + 0.75 * sweep) * fade * uReveal * uGlow;
+    c = mix(c, uGlowCol, clamp(g, 0.0, 1.0));
+    a = max(a, g);
     float A = clamp(a + rim, 0.0, 1.0);
     gl_FragColor = vec4(mix(uRim, c, a / max(A, 0.001)), A);
   }`;
@@ -163,7 +174,7 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
     // an opaque inner sphere in the page's tone hides the far side
     const occ = new THREE.Mesh(keep(new THREE.SphereGeometry(0.992, 96, 64)), keep(new THREE.MeshBasicMaterial({ color: dark ? "#082a66" : "#f4f7fb" })));
     spin.add(occ);
-    const topoU = { uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uLine: { value: dark ? new THREE.Color("#3aa0e6") : SKY }, uIndex: { value: dark ? new THREE.Color("#b5dc55") : BLUE }, uRim: { value: new THREE.Color(dark ? "#00bcf3" : "#7fc4ef") } };
+    const topoU = { uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uLine: { value: dark ? new THREE.Color("#3aa0e6") : SKY }, uIndex: { value: dark ? new THREE.Color("#b5dc55") : BLUE }, uRim: { value: new THREE.Color(dark ? "#00bcf3" : "#7fc4ef") }, uGlow: { value: dark ? 1 : 0 }, uGlowCol: { value: new THREE.Color("#c9f3ff") } };
     const topo = new THREE.Mesh(keep(new THREE.SphereGeometry(1, 160, 120)),
       keep(new THREE.ShaderMaterial({ vertexShader: surfVert, fragmentShader: topoFrag, uniforms: topoU, transparent: true, depthWrite: false })));
     topo.renderOrder = 2;

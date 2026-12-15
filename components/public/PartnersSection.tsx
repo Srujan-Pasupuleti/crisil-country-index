@@ -1,6 +1,5 @@
 import { HERO_TOPIC } from "./hero/topic";
 import { PartnerLogoImage } from "./PartnerLogoImage";
-import { FlowLines } from "@/components/i2/FlowLines";
 import { OWNER, PARTNER_GROUPS, PRODUCER } from "@/lib/partners";
 
 /** Partners, near the end of the home page (user requests 2026-12-02, after Energy Institute's
@@ -11,7 +10,7 @@ import { OWNER, PARTNER_GROUPS, PRODUCER } from "@/lib/partners";
 export function PartnersSection() {
   return (
     <section aria-labelledby="partners-h" className="wrap pb-[clamp(2rem,4vw,3rem)]">
-      <FlowLines variant={1} count={10} className="i2-flow-p" />
+      <div aria-hidden className="i2-gridfield" />
       <div className="partners-box">
         {/* Ideation 2: heading and its line side by side, then the groups as cards */}
         <div className="i2-sec-head">

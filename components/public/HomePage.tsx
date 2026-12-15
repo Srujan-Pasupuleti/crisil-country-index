@@ -14,7 +14,6 @@ import { ClosingSection } from "@/components/public/ClosingSection";
 import { ContactStrip } from "@/components/public/ContactStrip";
 import { PartnersSection } from "@/components/public/PartnersSection";
 import { HeroI2 } from "@/components/i2/HeroI2";
-import { FlowLines } from "@/components/i2/FlowLines";
 
 /** The home page: a hero, then the explorer, rankings and distribution. `hero` picks the
  *  hero; only "original" is used on the real site — the others exist for the hero
@@ -36,10 +35,9 @@ export async function HomePage({ hero = "original", explorer = "list" }: { hero?
         : <HeroEdition summary={summary} sample={sample} dark={hero === "edition-dark"} />}
 
       {/* Ideation 2: the explorer and the rankings share one light stage (sky to cream, after
-          sharplink.com) with flowing lines drawn as the page scrolls */}
+          sharplink.com) with a fine grid in the margins round the two containers */}
       <div className="i2-stage">
-        <FlowLines variant={0} className="i2-flow-a" />
-        <FlowLines variant={2} className="i2-flow-b" />
+        <div aria-hidden className="i2-gridfield" />
         <ExploreWorkspace layout={explorer} />
         <div className="section-pad"><Rankings /></div>
       </div>
