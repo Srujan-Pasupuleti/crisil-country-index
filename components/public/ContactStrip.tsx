@@ -20,31 +20,35 @@ export function ContactStrip() {
   return (
     <section aria-labelledby="contact-h" className="wrap pb-[clamp(2rem,4vw,3rem)]">
       <div className="contact-box">
-      <h2 id="contact-h" className="gra-h text-heading-s font-bold leading-tight tracking-tight">Contact Us</h2>
-      <ul className="contact-list mt-6 grid md:grid-cols-2">
+      <div className="i2-sec-head">
+        <h2 id="contact-h" className="gra-h text-heading-s font-bold leading-tight tracking-tight">Contact Us</h2>
+      </div>
+      {/* Ideation 2: each partner as a card — role tag and logo, the name, then email and
+          website as ruled rows */}
+      <ul className="contact-list grid md:grid-cols-2">
         {CONTACTS.map((c) => (
           <li key={c.id} className="contact-item">
-            {/* the logo is decorative here: the name follows as text */}
-            {/* GRA's logo only (no Crisil logo, 2026-12-11); an empty slot keeps the names level */}
-            <div className="contact-logo" style={{ minHeight: 40 }}>
-              {c.id === "gra" && <Image src="/logos/gra-logo.png" alt="" width={105} height={40} className="hero-logo-gra" />}
+            <div className="contact-top">
+              <span className="contact-role">{c.role}</span>
+              {/* the logo is decorative here: the name follows as text. GRA's only (no Crisil
+                  logo, 2026-12-11) */}
+              {c.id === "gra" && <span className="contact-logo"><Image src="/logos/gra-logo.png" alt="" width={105} height={40} className="hero-logo-gra" /></span>}
             </div>
-            <p className="mt-4 text-body font-semibold leading-snug text-ink">{c.name}</p>
-            <p className="mt-0.5 text-small text-muted">{c.role}</p>
-            <dl className="mt-3 grid gap-2 text-small leading-[1.5]">
-              <div className="flex gap-3">
-                <dt className="w-16 shrink-0 text-muted">Email</dt>
-                <dd className="min-w-0 break-words">
+            <p className="contact-name">{c.name}</p>
+            <dl className="contact-rows">
+              <div className="contact-row">
+                <dt>Email</dt>
+                <dd>
                   {c.email
-                    ? <a href={`mailto:${c.email}`} className="text-link underline decoration-1 underline-offset-4">{c.email}</a>
+                    ? <a href={`mailto:${c.email}`} className="contact-link">{c.email}</a>
                     : <span className="italic text-muted">To be confirmed</span>}
                 </dd>
               </div>
-              <div className="flex gap-3">
-                <dt className="w-16 shrink-0 text-muted">Website</dt>
-                <dd className="min-w-0 break-words">
-                  <a href={c.site.href} target="_blank" rel="noopener noreferrer" className="text-link underline decoration-1 underline-offset-4">
-                    {c.site.label}<ArrowUpRight size={12} className="ml-1 inline-block align-[-1px]" /><span className="sr-only"> (opens in a new tab)</span>
+              <div className="contact-row">
+                <dt>Website</dt>
+                <dd>
+                  <a href={c.site.href} target="_blank" rel="noopener noreferrer" className="contact-link">
+                    {c.site.label}<ArrowUpRight size={13} className="contact-arrow" /><span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </dd>
               </div>

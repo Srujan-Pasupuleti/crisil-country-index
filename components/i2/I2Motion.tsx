@@ -15,7 +15,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 const REVEAL_HEAD = ".i2 main h2";
 const REVEAL_ITEMS = [
   ".i2 .cl-card", ".i2 .rank-toolbar", ".i2 .rank-scroll", ".i2 .rank-legend", ".i2 .i2-card", ".i2 main section p.text-lead",
-  ".i2 .partners-grid > *", ".i2 .contact-item", ".i2 .closing .wrap > *",
+  ".i2 .partner-group", ".i2 .contact-item", ".i2 .closing .wrap > *",
   ".i2 [data-i2-reveal]", ".i2 main .score-step", ".i2 main details", ".i2 main li.kpi-row",
 ].join(",");
 const MAGNETIC = ".i2 .hero-btn, .i2 .cl-cta, .i2 .closing-cta, .i2 .i2-pill";

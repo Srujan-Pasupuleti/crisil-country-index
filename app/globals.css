@@ -1743,11 +1743,9 @@ html.i2-motion:not(.i2-hero-done) .i2-hero [data-i2-word] { transform: translate
 @media (max-width: 639px) { .i2 .hero-ctas .hero-btn { flex: 1 1 100%; max-width: none; height: 48px; } .i2 .hero-ctas .hero-btn-primary { justify-content: space-between; padding: 0 6px 0 18px; } .i2 .hero-ctas .hero-btn-primary .box { width: 36px; height: 36px; display: grid; background: var(--i2-lime); } }
 
 /* ── section headings: numbered, light, very large ── */
-.i2 main { counter-reset: i2sec; }
 .i2 main h2.gra-h { font-size: clamp(2.1rem, 3.9vw, 3.6rem); font-weight: 300 !important; line-height: 1.04; letter-spacing: -0.04em !important; } /* !important: the GRA look sets these by id */
-.i2 main h2.gra-h::before { counter-increment: i2sec; content: counter(i2sec, decimal-leading-zero) " /"; content: counter(i2sec, decimal-leading-zero) " /" / "";
-  display: block; margin-bottom: 18px; font-family: var(--i2-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--i2-blue); }
-.i2 :is(.gra-h, .gra-rule, #explore-h, #rankings-h, #dist-h, #method-h, #contact-h)::after { content: none !important; } /* the number label replaces the lime rule */
+/* no number labels above headings (removed at the user's request 2026-12-15) */
+.i2 :is(.gra-h, .gra-rule, #explore-h, #rankings-h, #dist-h, #method-h, #contact-h)::after { content: none !important; } /* no lime rule under headings */
 .i2 main h1.gra-h { font-size: clamp(2.6rem, 5.4vw, 4.8rem); font-weight: 300; letter-spacing: -0.045em; line-height: 1; color: var(--i2-ink); }
 .i2 .eyebrow, .i2 .cl-label, .i2 .cl-meta, .i2 .partner-role, .i2 .rank-table thead th, .i2 .rank-table thead .th-label {
   font-family: var(--i2-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
@@ -1808,10 +1806,53 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2 .closing .hero-btn-primary { background: #ffffff; color: var(--i2-ink); }
 .i2 .closing .hero-btn-primary:hover { background: var(--i2-lime); }
 
-/* ── partners and contact: open sections on a hairline, headings in line with the rest ── */
-.i2 .partners-box, .i2 .contact-box { border-top-color: var(--i2-line); }
+/* ── partners and contact: a header row, then cards ── */
 .i2 .section-pad:has(#rankings) { padding-bottom: clamp(3rem, 7vh, 5rem); }
-.i2 .partner-tile { border-radius: 3px; }
+.i2 .partners-box, .i2 .contact-box { border-top: 0; padding-top: clamp(3rem, 6vw, 4.5rem); }
+.i2 .i2-sec-head { display: grid; gap: 14px 48px; align-items: end; margin-bottom: clamp(24px, 3.5vw, 40px); }
+.i2 .i2-sec-head p { margin: 0; max-width: 520px; color: var(--i2-muted); }
+@media (min-width: 1024px) { .i2 .i2-sec-head:has(p) { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); } }
+/* shared card: white, hairline, corner ticks, lift on hover (as the explorer's cards) */
+.i2 :is(.partner-group, .contact-item) {
+  position: relative; border: 1px solid var(--i2-line); border-radius: 4px; --tick: var(--i2-ink);
+  background:
+    linear-gradient(var(--tick), var(--tick)) top left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) top right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top right / 1px 10px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) bottom left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom left / 1px 10px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) bottom right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom right / 1px 10px no-repeat,
+    #ffffff;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s, box-shadow .35s; }
+.i2 :is(.partner-group, .contact-item):hover { transform: translateY(-3px); border-color: var(--i2-line-strong); box-shadow: 0 24px 48px -32px rgb(3 7 73 / .3); }
+/* partners: 2 × 2 cards, role label top left, logos in framed tiles at the foot */
+.i2 .partners-grid { gap: 16px; margin-top: 0; }
+.i2 .partner-group { display: flex; flex-direction: column; gap: 20px; padding: 20px; text-align: left; }
+@media (min-width: 768px) { .i2 .partner-group { gap: 28px; min-height: 220px; padding: 24px; } }
+.i2 .partner-role { display: inline-flex; align-items: center; gap: 10px; color: var(--i2-ink); }
+.i2 .partner-role::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--i2-lime); }
+.i2 .partner-logos { justify-content: flex-start; gap: 12px; margin-top: auto; }
+.i2 .partner-tile { flex: 0 1 200px; min-width: 0; min-height: 96px; padding: 16px 24px; border: 1px solid var(--i2-line); border-radius: 4px; background: #f9f9f9; }
+.i2 .partner-tile .hero-logo-gra { height: 56px; }
+.i2 .partner-tile .logo-dummy { height: auto; padding: 0; border: 0; background: transparent; font-family: var(--i2-mono); font-size: 11px; letter-spacing: .08em; color: var(--i2-muted); }
+.i2 .partner-link { display: grid; place-items: center; border-radius: 3px; }
+/* contact: two cards */
+.i2 .contact-list { gap: 16px; }
+.i2 .contact-item, .i2 .contact-item + .contact-item { margin: 0; padding: 24px 24px 8px; border-left: 1px solid var(--i2-line); border-top: 1px solid var(--i2-line); }
+.i2 .contact-item:hover { border-color: var(--i2-line-strong); }
+.i2 .contact-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; }
+.i2 .contact-role { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid var(--i2-line-strong); border-radius: 999px;
+  font-family: var(--i2-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--i2-ink); }
+.i2 .contact-logo .hero-logo-gra { height: 36px; }
+.i2 .contact-name { margin-top: 28px; font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--i2-ink); }
+.i2 .contact-rows { margin-top: 20px; }
+.i2 .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--i2-line); }
+.i2 .contact-row dt { font-family: var(--i2-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--i2-muted); }
+.i2 .contact-row dd { min-width: 0; text-align: right; }
+@media (max-width: 479px) { .i2 .contact-row { flex-direction: column; align-items: flex-start; gap: 4px; } .i2 .contact-row dd { text-align: left; } }
+.i2 .contact-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--i2-ink); border-radius: 3px; }
+.i2 .contact-link:hover { color: var(--i2-blue); text-decoration: underline; text-underline-offset: 4px; }
+.i2 .contact-arrow { transition: transform .25s; }
+.i2 .contact-link:hover .contact-arrow { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) { .i2 :is(.partner-group, .contact-item), .i2 :is(.partner-group, .contact-item):hover { transition: none; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .i2-live::after, .i2 .cl-feature::after, .i2-pill { animation: none; }

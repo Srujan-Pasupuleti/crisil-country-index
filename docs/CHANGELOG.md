@@ -10,6 +10,13 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: Partners and Contact Us restructured; heading numbers removed** (branch
+  `ideation-2`; user: the sections read as text written on the page, no structure; drop the
+  "01 /" labels). Both sections open with a header row (heading left, Partners' line right);
+  partner groups are four cards (role label, logos in framed tiles); each contact is a card
+  (role tag and logo, the name large, email and website as ruled rows). The number labels above
+  section headings are gone everywhere. Files: `PartnersSection.tsx`, `ContactStrip.tsx`,
+  globals.css "Ideation 2".
 - **Ideation 2: stays light** (branch `ideation-2`; user saw the home page turn dark after going
   back from a country page). The pre-paint script in `app/layout.tsx` now also watches
   `data-theme` and puts it back to light if anything sets it to dark later (a saved preference,
