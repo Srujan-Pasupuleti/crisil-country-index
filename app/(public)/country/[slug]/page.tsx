@@ -184,7 +184,7 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
                 </div>
                 <div className="score-block-stat">
                   <dt>Global rank:</dt>
-                  <dd><Link href="/#rankings" className="tap transition-colors hover:text-[#8cc63f]"><span className="font-semibold text-white">#{me.rank}</span> of {composites.length}</Link></dd>
+                  <dd><Link href="/#rankings" className="tap transition-colors hover:text-[#95c11f]"><span className="font-semibold text-white">#{me.rank}</span> of {composites.length}</Link></dd>
                 </div>
                 {compositeMedian != null && (
                   <div className="score-block-stat">

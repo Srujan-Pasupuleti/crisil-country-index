@@ -7,11 +7,11 @@
  *  reserved for the readiness bands (lib/bands.ts), so a pillar is never mistaken for a level.
  *  (Charcoal is left out: it disappears on the dark theme's navy.) */
 // GRA secondary colours, user's choice 2026-12-14: blue, orange, green, cyan (yellow for a fifth)
-export const PILLAR_COLOURS = ["#0069b3", "#ff6300", "#18ad2b", "#00bcf3", "#f2c900"];
+export const PILLAR_COLOURS = ["#0069b3", "#ff6300", "#95c11f", "#00bcf3", "#f2c900"];
 /** The same colours for large text on light backgrounds (the hero's 24px bold weights): the
  *  light ones darkened so each clears 3:1 on white, the large-text contrast floor
- *  (orange → #c24a00, green → #12841f, cyan → #00789f, yellow → #9a7f00). */
-export const PILLAR_INK = ["#0069b3", "#c24a00", "#12841f", "#00789f", "#9a7f00"];
+ *  (orange → #c24a00, green → #4f6e00, cyan → #00789f, yellow → #9a7f00). */
+export const PILLAR_INK = ["#0069b3", "#c24a00", "#4f6e00", "#00789f", "#9a7f00"];
 export const pillarInk = (index: number) => PILLAR_INK[((index % PILLAR_INK.length) + PILLAR_INK.length) % PILLAR_INK.length];
 export const pillarColour = (index: number) => PILLAR_COLOURS[((index % PILLAR_COLOURS.length) + PILLAR_COLOURS.length) % PILLAR_COLOURS.length];
 

@@ -581,7 +581,7 @@ html.tx-ready:has(.hero[data-map="regional"]) .explorer-viewer::before { opacity
 .hero[data-look="gra"] .hero-grid { background-image: url(/hero/gra-lines.svg); background-size: cover; background-position: center; }
 .hero[data-look="gra"] .hero-title { font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
 .hero[data-look="gra"] .hero-title::after { content: ""; display: block; width: 72px; height: 3px; margin: 24px auto 0; border-radius: 2px; background: #95c11f; }
-.hero[data-look="gra"] .hero-accent { background: none; color: #8cc63f; }
+.hero[data-look="gra"] .hero-accent { background: none; color: #95c11f; }
 .hero[data-look="gra"] .hero-btn { border-radius: 15px; }
 .hero[data-look="gra"] .hero-btn-primary { background: #95c11f; color: #353535; }
 .hero[data-look="gra"] .hero-btn-primary:hover { background: #a6d12f; }
@@ -634,7 +634,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
    step keeps 3:1 against white. Every chip, bar, legend, map and globe fill follows, as they
    read --band-N. The pillar chips and legend keys take more of the colour too (65%, was 45%;
    dark ink ≥5:1 on every tint). */
-:root:has(.hero[data-look="gra"]) { --band-1: #f79424; --band-2: #f5ae12; --band-3: #f2c900; --band-4: #bfc831; --band-5: #8cc63f; }
+:root:has(.hero[data-look="gra"]) { --band-1: #f79424; --band-2: #f5ae12; --band-3: #f2c900; --band-4: #bfc831; --band-5: #95c11f; }
 :root:not([data-theme="dark"]):has(.hero[data-look="gra"]) :is(.rank-score:not(.is-composite), .legend-chip) { --chip-mix: 100%; }
 /* section labels and headings */
 :root:has(.hero[data-look="gra"]) .eyebrow { color: var(--brand-ink); }
@@ -692,7 +692,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
 }
 :root { --btn-bg: #95c11f; --btn-ink: #030749; --btn-box: rgb(3 7 73 / 0.08);
   /* readiness bands: greens only (pillars never use green), light → deep */
-  --band-1: #f79424; --band-2: #f5ae12; --band-3: #f2c900; --band-4: #bfc831; --band-5: #8cc63f; }
+  --band-1: #f79424; --band-2: #f5ae12; --band-3: #f2c900; --band-4: #bfc831; --band-5: #95c11f; }
 :root:not([data-theme="dark"]) :is(.rank-score:not(.is-composite), .legend-chip) { --chip-mix: 65%; }
 .btn:hover { background: #a6d12f; }
 /* section labels and headings: GRA blue, one colour (no gradient word) */
@@ -703,7 +703,7 @@ html.tx-ready .tx-backdrop[data-look="gra"]::after { background: radial-gradient
 /* dark surfaces in GRA's deep navy: hero, closing card, country header */
 .hero { --h-bg: #030749; --h-bg-2: #030749; --h-muted: #b6bfd8; --h-teal: #00bcf3; --focus: #00bcf3;
   background: radial-gradient(120% 70% at 50% 100%, #021f53 0%, transparent 60%), linear-gradient(180deg, var(--h-bg) 0%, var(--h-bg-2) 100%); }
-.hero .hero-accent { background: none; color: #8cc63f; }
+.hero .hero-accent { background: none; color: #95c11f; }
 .hero .hero-btn-primary { background: #95c11f; color: #030749; }
 .hero .hero-btn-primary:hover { background: #a6d12f; }
 .hero .hero-btn-ghost:hover { border-color: #fff; background: #fff; color: #030749; }
@@ -1704,8 +1704,8 @@ html.i2-motion .i2 main { animation: i2-in .8s ease-out; }
 .i2-hero-lead { margin-top: 16px; max-width: 520px; font-size: 1rem; line-height: 1.65; color: var(--i2-muted); }
 .i2-hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
 .i2-hero-updated { margin-top: 18px; font-size: 10.5px; color: var(--i2-muted); display: inline-flex; align-items: baseline; gap: 10px; max-width: 760px; text-align: left; }
-.i2-live { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #18ad2b; translate: 0 -1px; }
-.i2-live::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #18ad2b; animation: i2-ping 2.2s ease-out infinite; }
+.i2-live { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #95c11f; translate: 0 -1px; }
+.i2-live::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #95c11f; animation: i2-ping 2.2s ease-out infinite; }
 @keyframes i2-ping { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
 .i2-hero-sample { margin-top: 6px; font-size: var(--fs-caption); color: var(--i2-muted); }
 /* floating pills over the dome (like the reference's "SCALE FASTER" tags) */
@@ -1719,7 +1719,7 @@ html.i2-motion .i2 main { animation: i2-in .8s ease-out; }
 .i2-pill dt { order: 2; }
 .i2-pill-link { display: inline-flex; align-items: center; gap: 8px; color: var(--i2-ink); border-radius: 999px; }
 .i2-pill-dot { width: 7px; height: 7px; border-radius: 50%; margin-left: 6px; }
-.is-lime .i2-pill-dot { background: #8cc63f; box-shadow: 0 0 0 4px rgb(140 198 63 / .18); }
+.is-lime .i2-pill-dot { background: #95c11f; box-shadow: 0 0 0 4px rgb(149 193 31 / .18); }
 .is-sky .i2-pill-dot { background: #00bcf3; box-shadow: 0 0 0 4px rgb(0 188 243 / .18); }
 .i2-pill-value { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
 .i2-pill-label { color: var(--i2-ink-2); }
@@ -1861,7 +1861,7 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2-foot-row dd { min-width: 0; text-align: right; }
 @media (max-width: 479px) { .i2-foot-row { flex-direction: column; align-items: flex-start; gap: 4px; } .i2-foot-row dd { text-align: left; } }
 .i2-foot-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: #ffffff; border-radius: 3px; }
-.i2-foot-link:hover { color: #b5dc55; text-decoration: underline; text-underline-offset: 4px; }
+.i2-foot-link:hover { color: #95c11f; text-decoration: underline; text-underline-offset: 4px; }
 .i2-foot-arrow { transition: transform .25s; }
 .i2-foot-link:hover .i2-foot-arrow { transform: translate(2px, -2px); }
 .i2-footer :focus-visible { outline: 2px solid #00bcf3; outline-offset: 3px; }

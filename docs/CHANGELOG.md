@@ -10,6 +10,11 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: every green is GRA's official green #95C11F** (branch `ideation-2`; client request via the
+  user; read from globalrenewablesalliance.org, Elementor accent colour). #8cc63f (High band, accents,
+  pill dot, link hover) and #18ad2b (live dot, third pillar, methodology leaf) → #95c11f; the pillar's
+  large-text ink → #4f6e00. Darker text-contrast variants and the movement colours unchanged.
+  `app/globals.css`, `lib/bands.ts`, `components/ui/WeightPie.tsx`, methodology and country pages.
 - **Ideation 2: rule between the country list and its detail; hero rounds its corners on scroll** (branch
   `ideation-2`; user request). Hairline right of `.cl-list` (under it when stacked); the hero panel's
   scroll clip-path now also rounds to 20px (`HeroI2Motion.tsx`).
