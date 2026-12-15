@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: no corner marks on cards** (branch `ideation-2`; user request). The corner ticks
+  are removed from every card (explorer, rankings, partners, contact); plain hairline cards.
 - **Ideation 2: Partners and Contact Us restructured; heading numbers removed** (branch
   `ideation-2`; user: the sections read as text written on the page, no structure; drop the
   "01 /" labels). Both sections open with a header row (heading left, Partners' line right);

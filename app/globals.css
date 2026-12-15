@@ -1657,7 +1657,7 @@ body:has(.closing-outer[data-home]) .closing-outer:not([data-home]) { display: n
 /* ══ Ideation 2 (branch ideation-2, 2026-12-14) ════════════════════════════════════════════
  * Same content and flows as the preview; a light, Bequant-inspired UI in the GRA palette:
  * very large light-weight headlines with tight tracking, small monospace uppercase labels,
- * numbered sections ("01 /"), thin-bordered square cards with corner ticks, a three.js dotted
+ * numbered sections ("01 /"), thin-bordered square cards (no corner marks, user 2026-12-15), a three.js dotted
  * globe in the hero (components/i2/TopoGlobe.tsx: moving contour lines and tiny wind turbines) and light streaks on the closing band
  * (Streaks.tsx), and GSAP motion (HeroI2Motion.tsx, I2Motion.tsx). Scoped to .i2 (the public
  * layout). Reduced motion: everything still, nothing hidden. */
@@ -1756,17 +1756,8 @@ html.i2-motion:not(.i2-hero-done) .i2-hero [data-i2-word] { transform: translate
 .i2 #map { border-bottom: 1px solid var(--i2-line); }
 html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 
-/* ── cards: white, square, hairline border, corner ticks; lift on hover ── */
-.i2 .cl-card, .i2 #rankings .rank-scroll {
-  border-radius: 4px; border: 1px solid var(--i2-line); box-shadow: none;
-  --tick: var(--i2-ink);
-  background:
-    linear-gradient(var(--tick), var(--tick)) top left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top left / 1px 10px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) top right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top right / 1px 10px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) bottom left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom left / 1px 10px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) bottom right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom right / 1px 10px no-repeat,
-    #ffffff;
-}
+/* ── cards: white, square, hairline border; lift on hover ── */
+.i2 .cl-card, .i2 #rankings .rank-scroll { border-radius: 4px; border: 1px solid var(--i2-line); box-shadow: none; background: #ffffff; }
 .i2 .cl-card { transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s, box-shadow .35s; }
 .i2 .cl-card:hover { transform: translateY(-4px); border-color: var(--i2-line-strong); box-shadow: 0 24px 48px -32px rgb(3 7 73 / .35); }
 /* GSAP owns the explorer's entrance here, not the CSS keyframes */
@@ -1780,10 +1771,8 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2 .cl-tile-score span { font-family: var(--i2-mono); font-size: 11px; font-weight: 500; }
 .i2 .cl-bar-level { border-radius: 3px; font-family: var(--i2-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
 /* the navy feature card keeps its colour; square, with a moving sheen */
-.i2 .cl-feature { --tick: rgb(255 255 255 / .55); border-color: transparent;
+.i2 .cl-feature { border-color: transparent;
   background:
-    linear-gradient(var(--tick), var(--tick)) top left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top left / 1px 10px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) bottom right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom right / 1px 10px no-repeat,
     radial-gradient(60% 120% at 90% 0%, rgb(0 188 243 / .3), transparent 60%), radial-gradient(50% 90% at 0% 100%, rgb(149 193 31 / .18), transparent 60%), #030749; }
 .i2 .cl-feature::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .07) 50%, transparent 65%) 0 0 / 250% 100%; animation: i2-sheen 7s ease-in-out infinite; }
@@ -1812,15 +1801,9 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2 .i2-sec-head { display: grid; gap: 14px 48px; align-items: end; margin-bottom: clamp(24px, 3.5vw, 40px); }
 .i2 .i2-sec-head p { margin: 0; max-width: 520px; color: var(--i2-muted); }
 @media (min-width: 1024px) { .i2 .i2-sec-head:has(p) { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); } }
-/* shared card: white, hairline, corner ticks, lift on hover (as the explorer's cards) */
+/* shared card: white, hairline, lift on hover (as the explorer's cards) */
 .i2 :is(.partner-group, .contact-item) {
-  position: relative; border: 1px solid var(--i2-line); border-radius: 4px; --tick: var(--i2-ink);
-  background:
-    linear-gradient(var(--tick), var(--tick)) top left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top left / 1px 10px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) top right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) top right / 1px 10px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) bottom left / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom left / 1px 10px no-repeat,
-    linear-gradient(var(--tick), var(--tick)) bottom right / 10px 1px no-repeat, linear-gradient(var(--tick), var(--tick)) bottom right / 1px 10px no-repeat,
-    #ffffff;
+  position: relative; border: 1px solid var(--i2-line); border-radius: 4px; background: #ffffff;
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .35s, box-shadow .35s; }
 .i2 :is(.partner-group, .contact-item):hover { transform: translateY(-3px); border-color: var(--i2-line-strong); box-shadow: 0 24px 48px -32px rgb(3 7 73 / .3); }
 /* partners: 2 × 2 cards, role label top left, logos in framed tiles at the foot */
