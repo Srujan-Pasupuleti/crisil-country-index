@@ -2193,3 +2193,9 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2-upd:hover .i2-upd-tip, .i2-upd:focus-within .i2-upd-tip { opacity: 1; visibility: visible; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { .i2-upd-tip { transition: none; } }
 @media (max-width: 479px) { .i2-lbl-short.sr-only { display: inline; } .i2-upd-tip { right: -8px; } }
+/* a thin vertical rule between the country list and the country detail (user request 2026-12-15);
+   stacked below lg it becomes a rule under the list */
+.i2 .i2-stage .cl-bento > .cl-card.cl-list { border-bottom: 1px solid #d1d5de !important; }
+@media (min-width: 1024px) {
+  .i2 .i2-stage .cl-bento > .cl-card.cl-list { border-bottom: 0 !important; border-right: 1px solid #d1d5de !important; }
+}

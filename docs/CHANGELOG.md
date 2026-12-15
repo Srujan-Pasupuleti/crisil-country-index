@@ -10,6 +10,9 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: rule between the country list and its detail; hero rounds its corners on scroll** (branch
+  `ideation-2`; user request). Hairline right of `.cl-list` (under it when stacked); the hero panel's
+  scroll clip-path now also rounds to 20px (`HeroI2Motion.tsx`).
 - **Ideation 2: capsule shows the last-update date with an info tooltip** (branch `ideation-2`; user
   request). "Last updated on <date>" (date only on phones) plus an info button whose tooltip (hover, focus,
   tap) holds the client's monthly-update note and the full dated line; that line no longer sits under the buttons.
