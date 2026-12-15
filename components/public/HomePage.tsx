@@ -14,6 +14,7 @@ import { ClosingSection } from "@/components/public/ClosingSection";
 import { ContactStrip } from "@/components/public/ContactStrip";
 import { PartnersSection } from "@/components/public/PartnersSection";
 import { HeroI2 } from "@/components/i2/HeroI2";
+import { FlowLines } from "@/components/i2/FlowLines";
 
 /** The home page: a hero, then the explorer, rankings and distribution. `hero` picks the
  *  hero; only "original" is used on the real site — the others exist for the hero
@@ -34,9 +35,14 @@ export async function HomePage({ hero = "original", explorer = "list" }: { hero?
         : hero === "measure" ? <HeroMeasure summary={summary} sample={sample} />
         : <HeroEdition summary={summary} sample={sample} dark={hero === "edition-dark"} />}
 
-      <ExploreWorkspace layout={explorer} />
-
-      <div className="section-pad"><Rankings /></div>
+      {/* Ideation 2: the explorer and the rankings share one light stage (sky to cream, after
+          sharplink.com) with flowing lines drawn as the page scrolls */}
+      <div className="i2-stage">
+        <FlowLines variant={0} className="i2-flow-a" />
+        <FlowLines variant={2} className="i2-flow-b" />
+        <ExploreWorkspace layout={explorer} />
+        <div className="section-pad"><Rankings /></div>
+      </div>
 
       {/* "Where countries stand" (ScoreDistribution) removed at the client's request, 2026-12-11 */}
 

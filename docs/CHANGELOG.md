@@ -10,6 +10,17 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2, third pass: dark hero over a light page, lines and glass** (branch `ideation-2`;
+  client feedback: a dark hero is fine if it is not a static block, subtle abstract/geometric lines
+  throughout, a touch of glassmorphism, fewer boxes; reference sharplink.com). The hero is a dark
+  panel (navy deepening to blue, fine grid, drifting glow, the globe in a night palette) on a light
+  sky-to-cream page; on desktop it is held briefly while it draws in to a rounded card (GSAP pin
+  and clip-path), on phones it ends in rounded corners. New `components/i2/FlowLines.tsx`: bundles
+  of fine curves that draw with the scroll, in the explorer/rankings stage, Partners and the
+  footer; faint vertical guide lines at the content edges. The scorecards are frosted glass on
+  soft colour; the rankings table has no box or band, only dividers on the page. Files:
+  `HeroI2.tsx`, `HeroI2Motion.tsx`, `TopoGlobe.tsx` (`dark`), `FlowLines.tsx`, `HomePage.tsx`,
+  `PartnersSection.tsx`, `ContactStrip.tsx`, globals.css "Ideation 2, third pass".
 - **Ideation 2: more space under the hero** (branch `ideation-2`; user request): the explorer's
   heading now sits about 130px below the hero on desktop (was 76px), less on phones.
 - **Ideation 2: pillar icons** (branch `ideation-2`; user request). The explorer's pillar cards

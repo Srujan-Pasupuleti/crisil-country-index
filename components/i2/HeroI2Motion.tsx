@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { enterExplorer } from "@/components/public/hero/enter-explorer";
 
 /** The hero's GSAP intro: the headline's words rise out of their lines, then the logo, the
@@ -19,7 +20,16 @@ export function HeroI2Motion() {
       tl.fromTo("[data-i2-word]", { yPercent: 110, y: 0, rotate: 4 }, { yPercent: 0, y: 0, rotate: 0, duration: 1.3, stagger: 0.045 }, 0.1)
         .fromTo("[data-i2-intro]", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09 }, 0.55);
     });
-    return () => ctx.revert();
+    // desktop: hold the hero for a short scroll while its dark panel draws in to a rounded card,
+    // uncovering the light page behind it (after sharplink.com, at the user's request)
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.registerPlugin(ScrollTrigger);
+      const tl = gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "+=55%", scrub: 0.7, pin: true, anticipatePin: 1 } });
+      tl.fromTo(".i2-hero-panel", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(3% 3.5% 5% 3.5% round 28px)", ease: "none" }, 0)
+        .to(".i2-hero-inner", { y: -30, ease: "none" }, 0);
+    });
+    return () => { ctx.revert(); mm.revert(); };
   }, []);
   return null;
 }

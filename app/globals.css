@@ -1831,7 +1831,7 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 
 /* ── rankings: its own full-width white band, so it reads apart from the grey scorecards above
    (user 2026-12-15) ── */
-.i2 #map { border-bottom: 0; padding-bottom: clamp(48px, 6vw, 80px); }
+.i2 #map { border-bottom: 0; padding-bottom: clamp(32px, 4vw, 56px); }
 .i2 .section-pad:has(#rankings) { padding-block: clamp(56px, 7vw, 96px); background: #ffffff; box-shadow: 0 0 0 100vmax #ffffff; clip-path: inset(0 -100vmax);
   border-block: 1px solid var(--i2-line); }
 .i2 #rankings::before { display: none; }
@@ -1880,3 +1880,79 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
   background: color-mix(in srgb, var(--c) 13%, #ffffff); color: color-mix(in srgb, var(--c) 82%, #030749);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent); }
 .i2 #map { padding-top: clamp(24px, 3.8vw, 56px); } /* more room between the hero and the explorer's heading (user 2026-12-15) */
+
+
+/* ══ Ideation 2, third pass (client feedback 2026-12-15, reference sharplink.com) ═════════════
+ * A dark hero over a light page that draws in to a card on scroll; the page itself a soft
+ * sky-to-cream gradient with faint vertical guide lines and flowing line bundles; glass on the
+ * scorecards; no box round the rankings table (spacing, dividers and background instead). */
+:root { --i2-sky-bg: #cfdcec; }
+/* the light page: sky at the top fading to cream (Sharplink's radial), plus guide lines at the
+   content column's edges and quarter points */
+.i2 { background: radial-gradient(100% 70vh at 50% 0%, var(--i2-sky-bg) 0%, #f9f9f9 100%) no-repeat, #f9f9f9; }
+.i2 main { position: relative; }
+.i2 main::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  --gw: min(1280px, 100vw - 32px);
+  background:
+    linear-gradient(rgb(3 7 73 / .07), rgb(3 7 73 / .07)) calc(50% - var(--gw) / 2) 0 / 1px 100% no-repeat,
+    linear-gradient(rgb(3 7 73 / .07), rgb(3 7 73 / .07)) calc(50% + var(--gw) / 2) 0 / 1px 100% no-repeat; }
+@media (max-width: 767px) { .i2 main::after { display: none; } }
+
+/* hero: the section is the light page; the panel inside it is dark */
+.i2-hero { background: linear-gradient(180deg, #e3ebf4 0%, var(--i2-sky-bg) 100%); }
+.i2-hero::after { display: none; }
+.i2-hero-panel { position: absolute; inset: 0; z-index: 0; overflow: hidden; isolation: isolate; clip-path: inset(0% 0% 0% 0% round 0px); will-change: clip-path;
+  background: linear-gradient(180deg, #030749 0%, #051a5e 48%, #0a3f8f 82%, #1a62b0 100%); }
+.i2-hero > .i2-hero-panel { position: relative; min-height: inherit; display: flex; flex-direction: column; }
+.i2-hero .i2-hero-grid { background-image: linear-gradient(rgb(255 255 255 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .07) 1px, transparent 1px); opacity: .7; }
+.i2-hero-glow { position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(40% 35% at 18% 20%, rgb(0 188 243 / .16), transparent 70%), radial-gradient(35% 30% at 85% 30%, rgb(149 193 31 / .1), transparent 70%); }
+@media (prefers-reduced-motion: no-preference) { .i2-hero-glow { animation: i2-glow 14s ease-in-out infinite alternate; } }
+@keyframes i2-glow { to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+/* text on the dark panel */
+.i2-hero-title { color: #ffffff; }
+.i2-hero-title .is-muted { color: rgb(255 255 255 / .62); }
+.i2-hero-topic { color: #00bcf3; }
+.i2-hero-lead { color: rgb(255 255 255 / .78); }
+.i2-hero-updated { color: rgb(255 255 255 / .7); }
+.i2-hero-sample { color: rgb(255 255 255 / .7); }
+.i2-hero .hero-btn-primary { background: #ffffff; color: var(--i2-ink); }
+.i2-hero .hero-btn-primary:hover { background: #e9f6ff; }
+.i2-hero .hero-btn-ghost { color: #ffffff; border-color: rgb(255 255 255 / .35); background: rgb(255 255 255 / .06); }
+.i2-hero .hero-btn-ghost:hover { background: #ffffff; color: var(--i2-ink); border-color: #ffffff; }
+.i2-hero :focus-visible { outline-color: #00bcf3; }
+/* glass pills on the dark */
+.i2-pill { border-color: rgb(255 255 255 / .22); background: rgb(255 255 255 / .1); box-shadow: 0 10px 30px -18px rgb(0 0 0 / .6), inset 0 1px 0 rgb(255 255 255 / .15); }
+.i2-pill-link { color: #ffffff; }
+.i2-pill-label { color: rgb(255 255 255 / .8); }
+
+/* the shared light stage under the hero (explorer + rankings), lines drawn as it scrolls */
+.i2-stage { position: relative; isolation: isolate; }
+.i2-stage::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -2; pointer-events: none;
+  background: radial-gradient(90% 55% at 50% 0%, var(--i2-sky-bg) 0%, rgb(207 220 236 / 0) 70%), radial-gradient(38% 22% at 88% 22%, rgb(0 188 243 / .2), transparent 70%),
+    radial-gradient(32% 20% at 8% 38%, rgb(149 193 31 / .16), transparent 70%), radial-gradient(30% 18% at 60% 30%, rgb(255 99 0 / .06), transparent 70%), #f9f9f9; }
+.i2 .i2-stage #map::before { display: none; }
+.i2-flow { position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; pointer-events: none; }
+.i2-flow-a { top: 2%; height: 38%; }
+.i2-flow-b { top: 56%; height: 30%; opacity: .6; }
+/* rankings: no box and no white band — dividers and space on the stage */
+.i2 .i2-stage .section-pad:has(#rankings) { background: transparent; box-shadow: none; clip-path: none; border-block: 0; padding-top: clamp(24px, 4vw, 56px); }
+@media (min-width: 1024px) { .i2 .i2-stage #rankings .rank-table :is(th, td) { background-color: transparent; } .i2 .i2-stage #rankings .rank-table .composite-col { background-color: rgb(255 255 255 / .55); } .i2 .i2-stage #rankings thead { background-color: transparent; } }
+.i2 .i2-stage #rankings .rank-scroll { border: 0; border-radius: 0; background: transparent; padding: 0; box-shadow: none; }
+.i2 #rankings .rank-table thead th { border-bottom: 1px solid var(--i2-line-strong); }
+.i2 #rankings .rank-table tbody tr { border-bottom: 1px solid var(--i2-line); }
+.i2 #rankings .rank-table tbody tr:hover { background-color: rgb(255 255 255 / .55); }
+/* glass on the scorecards */
+.i2 .i2-stage .cl-card:not(.cl-feature) { background: rgb(255 255 255 / .58); border: 1px solid rgb(255 255 255 / .85);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 18px 40px -28px rgb(3 7 73 / .35), inset 0 1px 0 rgb(255 255 255 / .9); }
+.i2 .i2-stage .cl-card:not(.cl-feature):hover { border-color: #ffffff; box-shadow: 0 26px 50px -28px rgb(3 7 73 / .4), inset 0 1px 0 #ffffff; }
+.i2 .i2-stage .cl-feature { box-shadow: 0 30px 60px -30px rgb(3 7 73 / .6); }
+/* partners and the footer get their own line bundles */
+.i2 section:has(> .partners-box) { isolation: isolate; overflow: clip; }
+.i2-flow-p { top: 10%; height: 80%; opacity: .7; }
+.i2-footer { isolation: isolate; }
+.i2-flow-f { top: 0; height: 70%; z-index: 0; opacity: .9; }
+.i2-footer > .wrap, .i2-footer .i2-wordmark { position: relative; z-index: 1; }
+/* phones and tablets: no scroll shrink, so the dark panel ends in rounded corners over the light page */
+@media (max-width: 1023px) { .i2-hero-panel { clip-path: inset(0 0 0 0 round 0 0 28px 28px); } }

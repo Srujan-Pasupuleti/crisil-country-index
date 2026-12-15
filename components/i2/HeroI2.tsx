@@ -27,8 +27,13 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
       {/* keeps the live home page's GRA-look rules (globals.css "Version 5", scoped with
           :root:has(.hero[data-look="gra"])) for the rest of the page */}
       <span hidden className="hero" data-look="gra" />
+      {/* the dark panel (client feedback 2026-12-15: a dark hero over a light page, not a static
+          block): navy deepening to blue, fine grid, the globe; on desktop it draws in to a
+          rounded card as the page scrolls, uncovering the light page behind (HeroI2Motion) */}
+      <div className="i2-hero-panel">
       <div aria-hidden className="i2-hero-grid" />
-      <TopoGlobe className="i2-hero-globe" />
+      <div aria-hidden className="i2-hero-glow" />
+      <TopoGlobe dark className="i2-hero-globe" />
       <div className="wrap i2-hero-inner">
         <div data-i2-intro><HeroLogos className="i2-logos" /></div>
         {/* shorter copy, same meaning (user request 2026-12-15), two-tone like the reference:
@@ -56,6 +61,7 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
           aria={`${count} ${count === 1 ? "country" : "countries"} assessed. Explore them`} />
         <HeroI2Stat value={pillars} label="Assessment pillars" tone="sky" href="/methodology" aria={`${pillars} assessment pillars. Read the methodology`} />
       </dl>
+      </div>
       <HeroI2Motion />
     </section>
   );

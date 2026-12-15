@@ -100,11 +100,11 @@ const dotsVert = /* glsl */ `
     gl_Position = projectionMatrix * mv;
   }`;
 const dotsFrag = /* glsl */ `
-  uniform vec3 uColor; varying float vAlpha;
+  uniform vec3 uColor; uniform float uDotAlpha; varying float vAlpha;
   void main() {
     float d = length(gl_PointCoord - 0.5);
     if (d > 0.5) discard;
-    gl_FragColor = vec4(uColor, smoothstep(0.5, 0.3, d) * vAlpha * 0.38);
+    gl_FragColor = vec4(uColor, smoothstep(0.5, 0.3, d) * vAlpha * uDotAlpha);
   }`;
 
 /** a tiny wind turbine, standing on +y, rotor facing +z; returns the group and its rotor */
@@ -129,7 +129,9 @@ const H = 0.055; // tower height (globe radius 1)
  *  from that: globals.css "hero", --dome) */
 const Z = 4.4;
 
-export function TopoGlobe({ className = "" }: { className?: string }) {
+/** `dark`: drawn for the navy hero panel (2026-12-15): a deep-blue face, sky and lime contours,
+ *  white dots and turbines. */
+export function TopoGlobe({ className = "", dark = false }: { className?: string; dark?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -159,9 +161,9 @@ export function TopoGlobe({ className = "" }: { className?: string }) {
     const keep = <T extends { dispose(): void }>(x: T) => (disposables.push(x), x);
 
     // an opaque inner sphere in the page's tone hides the far side
-    const occ = new THREE.Mesh(keep(new THREE.SphereGeometry(0.992, 96, 64)), keep(new THREE.MeshBasicMaterial({ color: "#f4f7fb" })));
+    const occ = new THREE.Mesh(keep(new THREE.SphereGeometry(0.992, 96, 64)), keep(new THREE.MeshBasicMaterial({ color: dark ? "#082a66" : "#f4f7fb" })));
     spin.add(occ);
-    const topoU = { uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uLine: { value: SKY }, uIndex: { value: BLUE }, uRim: { value: new THREE.Color("#7fc4ef") } };
+    const topoU = { uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uLine: { value: dark ? new THREE.Color("#3aa0e6") : SKY }, uIndex: { value: dark ? new THREE.Color("#b5dc55") : BLUE }, uRim: { value: new THREE.Color(dark ? "#00bcf3" : "#7fc4ef") } };
     const topo = new THREE.Mesh(keep(new THREE.SphereGeometry(1, 160, 120)),
       keep(new THREE.ShaderMaterial({ vertexShader: surfVert, fragmentShader: topoFrag, uniforms: topoU, transparent: true, depthWrite: false })));
     topo.renderOrder = 2;
@@ -169,9 +171,9 @@ export function TopoGlobe({ className = "" }: { className?: string }) {
 
     // schematic marks, fixed to the view: the outline and four cardinal ticks
     const marks = new THREE.Group();
-    const markMat = keep(new THREE.LineBasicMaterial({ color: NAVY, transparent: true, opacity: 0 }));
+    const markMat = keep(new THREE.LineBasicMaterial({ color: dark ? 0xffffff : NAVY, transparent: true, opacity: 0 }));
     const outline = Array.from({ length: 257 }, (_, i) => { const a = (i / 256) * Math.PI * 2; return new THREE.Vector3(Math.cos(a) * 1.035, Math.sin(a) * 1.035, 0); });
-    marks.add(new THREE.Line(keep(new THREE.BufferGeometry().setFromPoints(outline)), keep(new THREE.LineDashedMaterial({ color: NAVY, transparent: true, opacity: 0.18, dashSize: 0.012, gapSize: 0.02 }))));
+    marks.add(new THREE.Line(keep(new THREE.BufferGeometry().setFromPoints(outline)), keep(new THREE.LineDashedMaterial({ color: dark ? 0xffffff : NAVY, transparent: true, opacity: dark ? 0.25 : 0.18, dashSize: 0.012, gapSize: 0.02 }))));
     (marks.children[0] as THREE.Line).computeLineDistances();
     for (const a of [0, Math.PI]) { // side ticks only: the top one would run into the text
       const c = Math.cos(a), s = Math.sin(a);
@@ -179,7 +181,7 @@ export function TopoGlobe({ className = "" }: { className?: string }) {
     }
     scene.add(marks);
 
-    const dotsU = { uReveal: { value: reduce ? 1 : 0 }, uSize: { value: 6 }, uDpr: { value: dpr }, uColor: { value: NAVY } };
+    const dotsU = { uReveal: { value: reduce ? 1 : 0 }, uSize: { value: 6 }, uDpr: { value: dpr }, uColor: { value: dark ? new THREE.Color("#ffffff") : NAVY }, uDotAlpha: { value: dark ? 0.3 : 0.38 } };
     const turbines: { g: THREE.Group; rotor: THREE.Group; speed: number }[] = [];
 
     let disposed = false, running = false, raf = 0, last = performance.now();
@@ -281,7 +283,7 @@ export function TopoGlobe({ className = "" }: { className?: string }) {
         hub: keep(new THREE.SphereGeometry(0.0018, 8, 8)),
         blade: keep(new THREE.BoxGeometry(0.0018, 0.027, 0.0004).translate(0, 0.0135, 0)),
       };
-      const mats = { body: keep(new THREE.MeshBasicMaterial({ color: NAVY })), blade: keep(new THREE.MeshBasicMaterial({ color: BLUE })) };
+      const mats = { body: keep(new THREE.MeshBasicMaterial({ color: dark ? 0xffffff : NAVY })), blade: keep(new THREE.MeshBasicMaterial({ color: dark ? SKY : BLUE })) };
       let s = 7;
       const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
       const picked: THREE.Vector3[] = [];
@@ -334,7 +336,7 @@ export function TopoGlobe({ className = "" }: { className?: string }) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
+  }, [dark]);
 
   return <div ref={host} aria-hidden className={`i2-globe ${className}`} />;
 }
