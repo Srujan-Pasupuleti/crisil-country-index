@@ -153,7 +153,7 @@ export function TopoGlobe({ className = "", dark = false }: { className?: string
     const keep = <T extends { dispose(): void }>(x: T) => (disposables.push(x), x);
 
     // an opaque inner sphere in the page's tone hides the far side
-    const occ = new THREE.Mesh(keep(new THREE.SphereGeometry(0.992, 96, 64)), keep(new THREE.MeshBasicMaterial({ color: dark ? "#082a66" : "#f4f7fb" })));
+    const occ = new THREE.Mesh(keep(new THREE.SphereGeometry(0.992, 96, 64)), keep(new THREE.MeshBasicMaterial(dark ? { colorWrite: false } : { color: "#f4f7fb" })));
     spin.add(occ);
     const topoU = { uTime: { value: 0 }, uReveal: { value: reduce ? 1 : 0 }, uLine: { value: dark ? new THREE.Color("#3aa0e6") : SKY }, uIndex: { value: dark ? new THREE.Color("#b5dc55") : BLUE }, uRim: { value: new THREE.Color(dark ? "#00bcf3" : "#7fc4ef") }, uGlow: { value: dark ? 1 : 0 }, uGlowCol: { value: new THREE.Color("#c9f3ff") } };
     const topo = new THREE.Mesh(keep(new THREE.SphereGeometry(1, 160, 120)),

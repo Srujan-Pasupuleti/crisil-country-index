@@ -2075,3 +2075,15 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2 .i2-rank-panel .rank-table tbody tr > :is(td, th):first-child { padding-left: 4px; }
 .i2 .i2-rank-panel > div:not(.rank-toolbar):not(.rank-scroll) { margin-top: 20px; }
 .i2 .rank-toolbar *, .i2 .rank-toolbar { border-radius: 0 !important; } /* the search box too */
+
+/* hero gradient after the user's reference (2026-12-15): deep navy at the top easing through
+   indigo and slate to a pale sky at the foot, which runs on into the light page; a wide faint
+   grid; the globe's face is see-through so the gradient shows behind its contours */
+.i2-hero-panel { background:
+  radial-gradient(120% 55% at 50% 112%, #c4d9e2 0%, #a3bfcc 28%, rgb(150 175 195 / 0) 62%),
+  linear-gradient(180deg, #01042a 0%, #070a33 16%, #15183f 32%, #2a2c55 48%, #4a5478 62%, #7389a5 76%, #9db7c6 89%, #bdd3dd 100%); }
+.i2-hero .i2-hero-grid { background-image: linear-gradient(rgb(255 255 255 / .06) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .06) 1px, transparent 1px);
+  background-size: 140px 140px; background-position: center top; opacity: 1; -webkit-mask-image: none; mask-image: none; }
+.i2-hero-glow { display: none; }
+/* the figure tags sit over the lighter lower half: darker glass keeps them legible */
+.i2-pill { background: rgb(3 7 73 / .55); border-color: rgb(255 255 255 / .28); }

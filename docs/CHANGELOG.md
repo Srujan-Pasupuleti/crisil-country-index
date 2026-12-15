@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: hero gradient after the user's reference** (branch `ideation-2`). Deep navy at the
+  top easing through indigo and slate to a pale sky at the foot (into the light page), a wide
+  faint 140px grid, no glows; the globe's face no longer paints (it still hides the far side), so
+  the gradient shows behind its contours; the figure tags use a darker glass to stay legible.
 - **Ideation 2: no wind turbines on the hero globe** (branch `ideation-2`; user request). The
   turbines and their code are removed from `TopoGlobe.tsx`; the contours, glow and dots stay.
 - **Ideation 2: rankings container spaced out** (branch `ideation-2`; user: too cluttered). More
