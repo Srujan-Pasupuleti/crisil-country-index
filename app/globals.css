@@ -1829,7 +1829,7 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 @media (min-width: 768px) { .i2 .partner-group { gap: 28px; min-height: 220px; padding: 24px; } }
 .i2 .partner-role { display: inline-flex; align-items: center; gap: 10px; color: var(--i2-ink); }
 .i2 .partner-role::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--i2-lime); }
-.i2 .partner-logos { justify-content: flex-start; gap: 12px; margin-top: auto; }
+.i2 .partner-logos { justify-content: flex-start; flex-wrap: nowrap; gap: 12px; margin-top: auto; }
 .i2 .partner-tile { flex: 0 1 200px; min-width: 0; min-height: 96px; padding: 16px 24px; border: 1px solid var(--i2-line); border-radius: 4px; background: #f9f9f9; }
 .i2 .partner-tile .hero-logo-gra { height: 56px; }
 .i2 .partner-tile .logo-dummy { height: auto; padding: 0; border: 0; background: transparent; font-family: var(--i2-mono); font-size: 11px; letter-spacing: .08em; color: var(--i2-muted); }
