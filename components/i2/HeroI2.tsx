@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { IndexSummary } from "@/lib/types";
-import { lastUpdatedLine } from "@/lib/updates";
+import { fmtDay, lastUpdatedLine, UPDATE_NOTE } from "@/lib/updates";
+import { Info } from "@/components/ui/icons";
 import { ExploreCta, MethodologyCta } from "@/components/public/hero/HeroActions";
 import { HeroLogos } from "@/components/public/hero/HeroLogos";
 import { HERO_TOPIC } from "@/components/public/hero/topic";
@@ -50,7 +51,6 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
           <ExploreCta />
           <MethodologyCta />
         </div>
-        {updated && <p className="i2-mono i2-hero-updated i2-hero-updated--plain" data-i2-intro>{updated}</p>}
         {sample && <p className="i2-hero-sample" data-i2-intro>Sample data — not a Crisil assessment</p>}
       </div>
 
@@ -64,7 +64,20 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
               aria={`${count} ${count === 1 ? "country" : "countries"} assessed. Explore them`} />
             <HeroI2Stat inline short="Pillars" value={pillars} label="Assessment pillars" tone="sky" href="/methodology" aria={`${pillars} assessment pillars. Read the methodology`} />
           </dl>
-          <p className="i2-chip-updated"><span aria-hidden className="i2-live" />Updated monthly</p>
+          {/* the last-update date, with the client's notes (monthly updates, the data cut-off) behind
+              an info button: on hover, on keyboard focus and on tap (user request 2026-12-15) */}
+          <div className="i2-chip-updated">
+            <span aria-hidden className="i2-live" />
+            {meta.last_updated
+              ? <span><span className="i2-lbl-long">Last updated on </span><span className="i2-lbl-short sr-only">Last updated on </span>{fmtDay(meta.last_updated)}</span>
+              : <span>Updated monthly</span>}
+            <span className="i2-upd">
+              <button type="button" className="i2-upd-btn" aria-label="About updates" aria-describedby="i2-upd-tip"><Info size={13} /></button>
+              <span role="tooltip" id="i2-upd-tip" className="i2-upd-tip">
+                {UPDATE_NOTE}{updated && <><br /><span className="i2-upd-line">{updated}.</span></>}
+              </span>
+            </span>
+          </div>
         </div>
       </div>
       </div>

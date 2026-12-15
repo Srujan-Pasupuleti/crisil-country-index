@@ -10,6 +10,9 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: capsule shows the last-update date with an info tooltip** (branch `ideation-2`; user
+  request). "Last updated on <date>" (date only on phones) plus an info button whose tooltip (hover, focus,
+  tap) holds the client's monthly-update note and the full dated line; that line no longer sits under the buttons.
 - **Ideation 2: the hero chip becomes a small one-line capsule** (branch `ideation-2`; user request).
   Figures + "Updated monthly" only, rounded, fixed at the foot of the screen until the page scrolls;
   shorter labels on phones. The dated "Last updated on …" line (client wording) is back under the buttons.

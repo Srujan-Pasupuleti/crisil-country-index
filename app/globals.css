@@ -2178,3 +2178,18 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
   .i2-lbl-long { display: none; } .i2-lbl-short { display: inline; }
   .i2-hero-chip { width: auto; }
 }
+/* the capsule's last-update date and its info tooltip (user request 2026-12-15) */
+.i2-hero-chip .i2-chip-updated { gap: 7px; }
+.i2-upd { position: relative; display: inline-flex; }
+.i2-upd-btn { display: inline-grid; place-items: center; width: 20px; height: 20px; margin: -4px -6px -4px -2px; border-radius: 50%; color: rgb(255 255 255 / .75); }
+.i2-upd-btn:hover, .i2-upd-btn:focus-visible { color: #fff; background: rgb(255 255 255 / .1); }
+.i2-upd-btn:focus-visible { outline: 2px solid #00bcf3; outline-offset: 1px; }
+.i2-upd-tip { position: absolute; z-index: 5; right: -14px; bottom: calc(100% + 16px); width: min(300px, 80vw); padding: 12px 14px;
+  background: #fff; color: #03072a; border-radius: 8px; box-shadow: 0 16px 40px -14px rgb(3 7 42 / .55);
+  font-family: var(--font-sans, system-ui), sans-serif; font-size: 12.5px; line-height: 1.5; letter-spacing: 0; text-transform: none; white-space: normal; text-align: left;
+  opacity: 0; visibility: hidden; translate: 0 4px; transition: opacity .18s ease, translate .18s ease, visibility .18s; pointer-events: none; }
+.i2-upd-tip::after { content: ""; position: absolute; right: 19px; top: 100%; border: 6px solid transparent; border-top-color: #fff; }
+.i2-upd-line { display: block; margin-top: 6px; color: #4a5266; }
+.i2-upd:hover .i2-upd-tip, .i2-upd:focus-within .i2-upd-tip { opacity: 1; visibility: visible; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .i2-upd-tip { transition: none; } }
+@media (max-width: 479px) { .i2-lbl-short.sr-only { display: inline; } .i2-upd-tip { right: -8px; } }
