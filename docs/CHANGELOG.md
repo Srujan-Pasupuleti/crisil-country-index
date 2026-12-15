@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-15 · Claude chat session
 
+- **Ideation 2: rankings headers all two lines** (branch `ideation-2`; user request). Each
+  column header's width is set from its own label's best two-line split at a word break
+  (`twoLineWidth` in `Rankings.tsx`), so every header takes exactly two lines, whatever the pillar
+  names; Rank now uses the same mono capitals as the other headers.
 - **Ideation 2: compact closing band, clearer section breaks** (branch `ideation-2`; user request).
   The navy "How the scores are built" band had its padding twice; it is now a compact band
   (40–60px) without the curved lines. Rankings sits on a shade darker (#f2f2f2) with a hairline

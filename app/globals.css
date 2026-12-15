@@ -2058,3 +2058,8 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
   border-top: 1px solid #d1d1d1; padding-top: clamp(72px, 8vw, 112px); }
 .i2 #map { padding-bottom: clamp(72px, 8vw, 112px); }
 .i2 section:has(> .partners-box) { background: #ffffff; box-shadow: 0 0 0 100vmax #ffffff; clip-path: inset(0 -100vmax); }
+
+/* rankings headers: every pillar header in two lines (its width set to about half its label,
+   --hc, then balanced); Rank in the same mono capitals as the rest (user 2026-12-15) */
+.i2 .rank-table .th-label { display: inline-block; flex: none; max-width: none; width: calc(var(--hc, 12) * 0.68em); text-wrap: balance; }
+.i2 .rank-table thead :is(th, .rank-sort, .sort-btn) { font-family: var(--i2-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.45; }
