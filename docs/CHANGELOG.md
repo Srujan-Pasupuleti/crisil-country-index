@@ -8,6 +8,11 @@ To catch edits nobody has logged yet: `scripts/changes.sh` lists files changed s
 log was last brought up to date (`scripts/changes.sh diff` for the full diff). After
 logging them, run `scripts/changes.sh mark`.
 
+## 2026-12-16 · Claude chat session
+
+- **Ideation 2 goes live** (user request: "update in the main site"). `ideation-2` fast-forwarded into
+  `preview` and `main`; both Vercel projects rebuild from `main`. CLAUDE.md notes the change.
+
 ## 2026-12-15 · Claude chat session
 
 - **Ideation 2: white GRA logo in the footer's Contact Us** (branch `ideation-2`; user request). The

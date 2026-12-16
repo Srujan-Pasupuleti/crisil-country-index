@@ -24,6 +24,10 @@ load-bearing subset that must never be silently violated.
 - A separate design exploration: same content and flows, a light Bequant-style UI with GSAP and
   three.js (`components/i2/`, CSS "Ideation 2" in globals.css). Work on it stays on `ideation-2`;
   never merge it into `preview` or `main` unless the user picks it.
+- **2026-12-16: the user picked it.** Ideation 2 was merged into `preview` and `main` and is the live
+  site. New work now goes on `preview` again (then `main` on approval); `ideation-2` is kept as history.
+  The hero still carries the V1 Globe / V2 Landscape review switcher (`components/i2/HeroVisual.tsx`)
+  until the user picks one.
 - Its own Claude artifact: "Corporate Sourcing Index (Ideation 2)"
   (https://claude.ai/artifact/ABYGEqF1f4phYUredfTWNp, slug 4a5af3b5-2d21-4422-b1bb-0320fa4bf7b5).
   After each change on this branch: `scripts/artifact-preview/build.sh <out>` (a new folder under
