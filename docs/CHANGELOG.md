@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Hero: soft fade at the bottom edge** — the dark panel's last 56–96px fade into the page's sky colour, so the globe no longer ends on a hard line; the band is short so little of the globe is covered. `app/globals.css` (`.i2-hero-panel::after`).
+
 - **Methodology: opening a pillar's rationale no longer pushes the donut and list down** — the rationale wraps to the list's width instead of widening it (which made the row wrap under the text). `app/globals.css`.
 
 - **Methodology "About the index": text wider again, points closer to the pillar names** (user: text too narrow, gap too big). The pillar list is only as wide as its longest name (names on one line from 1024px, 24px before the points); the text takes the rest; gaps trimmed (56→40px, donut 28→20px). `app/(public)/methodology/page.tsx`, `app/globals.css`.
