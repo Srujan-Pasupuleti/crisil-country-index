@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **"Change vs. previous" moved to right after Country**, where the rank-movement column used to sit (user's choice). `components/public/explorer/Rankings.tsx`, `app/globals.css`.
+
 - **Score change is now a column, "Change vs. previous"** (user: "keep it as a column but for score"), replacing the arrows beside every score: the last column of the comparison table (and a row in the phone list) shows the sorted measure's change in points since the previous published period, in the old movement chip (▲ +n green, ▼ −n orange, 0 unchanged), with a note under the table. Appears only when a comparable earlier period exists. `components/public/explorer/Rankings.tsx`, `app/globals.css`.
 
 - **Footer: removed the faint "Corporate Sourcing Index" wordmark** along the bottom of the Contact Us band, at the user's request; the band gets its own bottom padding instead. `components/public/ContactStrip.tsx`, `app/globals.css`.

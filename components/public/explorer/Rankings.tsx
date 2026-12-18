@@ -205,12 +205,12 @@ export function Rankings() {
           <td className="hist-col px-2 py-1.5"><PreviousRank change={changes.get(c.country_id)} /></td>
           <td className="hist-col px-2 py-1.5"><Movement change={changes.get(c.country_id)} /></td>
         </>}
+        {previous && <td className="hist-col change-col px-2 py-1.5"><ScoreDelta delta={deltaOf(c, measure)} since={formatAsOf(previous.as_of)} /></td>}
         {columns.map((col) => (
           <td key={col.key} className={`px-1 py-1 ${col.key === COMPOSITE ? "composite-col" : ""} ${sortedCol === col.key ? "is-sorted" : ""}`}>
             {scoreCell(c, col.key, col.label, col.key === COMPOSITE)}
           </td>
         ))}
-        {previous && <td className="hist-col change-col px-2 py-1.5"><ScoreDelta delta={deltaOf(c, measure)} since={formatAsOf(previous.as_of)} /></td>}
       </tr>
     );
   };
@@ -327,6 +327,11 @@ export function Rankings() {
                   <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2"><span className="th-label">Previous ranking</span></th>
                   <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2"><span className="th-label">Movement vs. previous</span></th>
                 </>}
+                {previous && (
+                  <th scope="col" className="hist-col change-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2">
+                    <span className="th-label">Change vs. previous</span><span className="sr-only">: {rankLabelInText}</span>
+                  </th>
+                )}
                 {columns.map((col) => (
                   <th key={col.key} scope="col" aria-sort={ariaSort(col.key)} className={`px-1 pb-2 text-left align-bottom ${col.key === COMPOSITE ? "composite-col" : ""}`}>
                     <button type="button" onClick={() => sortBy(col.key)} className={`sort-btn group/s inline-flex items-end gap-1 pl-1 text-left text-caption leading-tight ${sortedCol === col.key ? "is-sorted font-semibold text-ink" : "font-semibold text-ink-2 hover:text-ink"}`}>
@@ -337,11 +342,6 @@ export function Rankings() {
                     </button>
                   </th>
                 ))}
-                {previous && (
-                  <th scope="col" className="hist-col change-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2">
-                    <span className="th-label">Change vs. previous</span><span className="sr-only">: {rankLabelInText}</span>
-                  </th>
-                )}
               </tr>
             </thead>
             <tbody>

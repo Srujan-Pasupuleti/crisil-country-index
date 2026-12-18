@@ -2220,5 +2220,5 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .tickbar--scaled { container-type: inline-size; }
 .tickbar--scaled i { flex: 0 0 calc(100cqw / var(--tb-n, 40) * .4); }
 .tickbar--scaled i.mark { flex-basis: max(2px, calc(100cqw / var(--tb-n, 40) * .25)); }
-/* "Change vs. previous" score column (2026-12-18): set off from the scores like the overall column */
-.rank-table .change-col { border-left: 1px solid var(--line); }
+/* "Change vs. previous" score column (2026-12-18): after Country, where rank movement used to be */
+.rank-table .change-col { border-right: 1px solid var(--line); }
