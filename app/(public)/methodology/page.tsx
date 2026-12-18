@@ -10,6 +10,7 @@ import { allBands, formatAsOfShort, countWord, dashRanges } from "@/lib/bands";
 import { Prose } from "@/components/public/Prose";
 import { NotPublished } from "@/components/public/NotPublished";
 import { SectionNav } from "@/components/public/methodology/SectionNav";
+import { HERO_TOPIC } from "@/components/public/hero/topic";
 import { CountryStickyBar } from "@/components/public/country/CountryStickyBar";
 import { ScaleStrip, stripSteps } from "@/components/public/ScaleStrip";
 import { Bank, Caret, ChevronRight, Database, Leaf, FadersHorizontal, FileCheck, Files, GlobeGrid, Info, Scales, Search, Stack } from "@/components/ui/icons";
@@ -65,14 +66,14 @@ export default async function MethodologyPage() {
     <article className="pb-16">
       {/* Same header as the country pages (user request 2026-12-18): the dark hero with its grid,
        * then the compact navy bar pinned at the top once the title has scrolled away. */}
-      <CountryStickyBar name="Methodology" flag={null} titleId="method-title" crumb={{ href: "/", label: meta.index_name }}
+      <CountryStickyBar name="Methodology" flag={null} titleId="method-title" crumb={{ href: "/", label: HERO_TOPIC }}
         meta={[`Reporting period ${periodShort}`, "Updated monthly", ...(sample ? ["Sample data — not a Crisil assessment"] : [])]} />
       <header className="country-hero">
         <div aria-hidden className="country-hero-grid" />
         <div className="wrap relative py-8 lg:py-10">
           <nav aria-label="Breadcrumb" className="text-small">
             <ol className="flex flex-wrap items-center gap-2 text-[rgb(255_255_255/0.6)]">
-              <li><Link href="/" className="tap transition-colors hover:text-white">{meta.index_name}</Link></li>
+              <li><Link href="/" className="tap transition-colors hover:text-white">{HERO_TOPIC}</Link></li>
               <li aria-hidden>/</li>
               <li aria-current="page" className="text-[rgb(255_255_255/0.9)]">Methodology</li>
             </ol>
