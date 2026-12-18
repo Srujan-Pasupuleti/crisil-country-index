@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Country feature card: "Previous score" in place of "Previous ranking"** (artifact comment): the
+  previous comparable period's overall score, or "—" until one exists. `CountryListView.tsx` (local batch).
 - **Scorecards heading: "Country profiles and performance scores"** (was "rankings"; artifact comment).
   `ExploreWorkspace.tsx` (local batch).
 - **Hero lead text replaced** with the wording given in an artifact comment ("Explore how effectively

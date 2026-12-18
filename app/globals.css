@@ -2209,3 +2209,4 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .policy-card { min-height: 180px; background: #eef1f5; }
 /* hero: the index name bolder than the rest of the headline (user request 2026-12-18) */
 .i2-hero-topic, .i2-hero-topic * { font-weight: 600; }
+.i2 .cl-feature .cl-prev .cl-prev-of { font-weight: 400; color: rgb(255 255 255 / .62); }
