@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Partners: collaborator logos in aligned columns** — two columns from 1280px (Equatorise and TransitionZero start on the same line), one column below that. `app/globals.css`.
+
 - **Partners: real "In collaboration with" logos** — EnergyTag, Equatorise, IEEFA and TransitionZero (supplied by the user) replace the two placeholder boxes. White backgrounds made transparent and trimmed into `public/logos/*.png`; a new optional `h` on `PartnerLogo` sizes each by area so they look evenly weighted. `lib/partners.ts`, `components/public/PartnerLogoImage.tsx`, `app/globals.css`.
 
 - **Methodology: one pillar rationale open at a time** — opening another closes the previous (the `<details>` share a `name`). `app/(public)/methodology/page.tsx`.

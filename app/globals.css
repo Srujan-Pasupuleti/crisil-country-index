@@ -2240,3 +2240,7 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .weight-caret { transition: none; } }
 /* Partners: real collaborator logos (2026-12-18) are sized by their own `h`, so lift the shared cap */
 .i2 .partner-tile .partner-logo { max-width: 260px; max-height: 60px; }
+/* Partners: real logos in columns, so a second row's logos line up under the first — two
+   columns where they fit, one below that (2026-12-18) */
+.i2 .partner-group:has(.partner-logo) .partner-logos { display: grid; grid-template-columns: max-content; align-items: center; gap: 20px 48px; }
+@media (min-width: 1280px) { .i2 .partner-group:has(.partner-logo) .partner-logos { grid-template-columns: repeat(2, max-content); } }
