@@ -3,9 +3,9 @@ import { PartnerLogoImage } from "./PartnerLogoImage";
 import { OWNER, PARTNER_GROUPS, PRODUCER } from "@/lib/partners";
 
 /** Partners, near the end of the home page (user requests 2026-12-02, after Energy Institute's
- *  Statistical Review credits): one line saying whose tracker it is, then four groups in a
- *  2 × 2 grid — Produced by (GRA), In partnership with, In collaboration with (strategic
- *  stakeholders), Data compilation by (Crisil) — each a centred heading over its logos
+ *  Statistical Review credits): one line saying whose tracker it is, then three groups —
+ *  Produced by (GRA), In collaboration with (strategic stakeholders), Data compilation by
+ *  (Crisil); "In partnership with" was removed 2026-12-18 — each a centred heading over its logos
  *  (lib/partners.ts). Logos sit on white tiles in the dark theme, so dark lettering reads. */
 export function PartnersSection() {
   return (

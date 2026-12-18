@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Partners: three groups only** — Produced by (GRA), In collaboration with, Data compilation by; the "In partnership with" row and its placeholder logo were removed at the user's request. `lib/partners.ts`, `components/public/PartnersSection.tsx`.
+
 - **"Change vs. previous" moved to right after Country**, where the rank-movement column used to sit (user's choice). `components/public/explorer/Rankings.tsx`, `app/globals.css`.
 
 - **Score change is now a column, "Change vs. previous"** (user: "keep it as a column but for score"), replacing the arrows beside every score: the last column of the comparison table (and a row in the phone list) shows the sorted measure's change in points since the previous published period, in the old movement chip (▲ +n green, ▼ −n orange, 0 unchanged), with a note under the table. Appears only when a comparable earlier period exists. `components/public/explorer/Rankings.tsx`, `app/globals.css`.

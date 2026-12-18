@@ -1,7 +1,7 @@
 /** Who stands behind the tracker (user requests 2026-12-02): the Global Renewables Alliance
  *  produces and owns it; Crisil compiles the data; strategic stakeholders join as partners and
  *  collaborators. One list, used by the hero lock-up, the Partners section and Contact Us.
- *  The four roles use the wording of Energy Institute's Statistical Review credits.
+ *  The roles use the wording of Energy Institute's Statistical Review credits.
  *
  *  Logos: put the file in public/logos/ (SVG or a transparent PNG, about 4:1), set `src` and
  *  drop `dummy`. A dummy with no `src` draws a grey box with `label` in it (PartnerLogoImage).
@@ -20,10 +20,10 @@ export const CRISIL_LOGO: PartnerLogo = { name: "Crisil", dummy: true, label: "C
 export const OWNER = { name: GRA_LOGO.name, role: "Produced by" } as const;
 export const PRODUCER = { name: CRISIL_LOGO.name, role: "Data compilation by" } as const;
 
-/** In display order: left column then right, row by row (2 × 2 from md). */
+/** In display order. Three groups since 2026-12-18 (user: keep only Produced by, In collaboration
+ *  with and Data compilation by; "In partnership with" removed). */
 export const PARTNER_GROUPS: PartnerGroup[] = [
   { role: OWNER.role, logos: [GRA_LOGO] },
-  { role: "In partnership with", logos: [{ name: "Partner", dummy: true, label: "PARTNER LOGO" }] },
   { role: "In collaboration with", logos: [
     { name: "Collaborator 1", dummy: true, label: "COLLABORATOR LOGO" },
     { name: "Collaborator 2", dummy: true, label: "COLLABORATOR LOGO" },
