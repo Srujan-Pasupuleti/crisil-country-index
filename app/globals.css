@@ -2228,7 +2228,7 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .weight-item[open] .weight-caret { transform: rotate(90deg); }
 @media (hover: hover) { .weight-item > summary:hover .weight-name { text-decoration: underline; text-underline-offset: 4px; } }
 .weight-list:has(details) .weight-row:not(summary) { padding-left: 24px; } /* line up with rows that have a caret */
-.weight-why { margin: -4px 0 14px 50px; }
+.weight-why { margin: -4px 0 14px 50px; width: 0; min-width: calc(100% - 50px); } /* wraps to the row's width and never widens the list, so opening one moves nothing (2026-12-18) */
 @media (prefers-reduced-motion: reduce) { .weight-caret { transition: none; } }
 /* Partners: real collaborator logos (2026-12-18) are sized by their own `h`, so lift the shared cap */
 .i2 .partner-tile .partner-logo { max-width: 260px; max-height: 60px; }
