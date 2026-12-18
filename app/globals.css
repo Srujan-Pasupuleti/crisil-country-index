@@ -2251,3 +2251,9 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
   -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--clip-b, 0%) - var(--fade)), transparent calc(100% - var(--clip-b, 0%)));
   mask-image: linear-gradient(180deg, #000 calc(100% - var(--clip-b, 0%) - var(--fade)), transparent calc(100% - var(--clip-b, 0%))); }
 .i2-hero-bg .i2-globe { pointer-events: auto; }
+/* hero: no ground of its own, so the page's sky behind it runs on unbroken below the panel's
+   fade — no edge where the hero ends (2026-12-18) */
+.i2 .i2-hero { background: transparent; }
+/* …and that sky is one gradient from the top of the hero to the section after it, which starts
+   on the same sky colour: no step anywhere, held or not, desktop or phone */
+.i2 .i2-hero-pinwrap { background: linear-gradient(180deg, #e3ebf4 0%, var(--i2-sky-bg) 100%); }

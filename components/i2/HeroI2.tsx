@@ -62,6 +62,8 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
         {sample && <p className="i2-hero-sample" data-i2-intro>Sample data — not a Crisil assessment</p>}
       </div>
 
+      </div>
+      {/* outside the panel, so the panel's scroll clip never cuts it (2026-12-18) */}
       {/* the two index-wide figures and "Updated monthly" in one small capsule at the foot of the hero
           (user requests 2026-12-15); the dated line stays under the buttons, in the client's wording.
           The capsule fades away once the page scrolls (HeroVisual) */}
@@ -87,7 +89,6 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
             </span>
           </div>
         </div>
-      </div>
       </div>
       <HeroI2Motion />
     </section>
