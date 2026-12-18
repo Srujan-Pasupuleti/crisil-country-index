@@ -14,7 +14,7 @@ export function TickBar({ value, min = 0, max = 100, colour, ticks = 44, marker 
   const on = value == null ? 0 : Math.round(frac(value) * ticks);
   const m = marker == null ? -1 : Math.min(ticks - 1, Math.round(frac(marker) * ticks));
   return (
-    <span aria-hidden className={`tickbar ${className}`} style={{ "--tb": colour ?? "var(--indicator)", "--tb-h": `${height}px` } as CSSProperties}>
+    <span aria-hidden className={`tickbar ${className}`} style={{ "--tb": colour ?? "var(--indicator)", "--tb-h": `${height}px`, "--tb-n": ticks } as CSSProperties}>
       {Array.from({ length: ticks }, (_, i) => (
         <i key={i} className={`${i < on ? "on" : ""}${i === on - 1 ? " cap" : ""}${i === m ? " mark" : ""}`} style={{ "--i": i } as CSSProperties} />
       ))}

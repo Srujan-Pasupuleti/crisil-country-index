@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Country page: the chosen pillar's bar has strips as thick (relative to spacing) as the pillar list's
+  bars** (user request). `.tickbar--scaled` (container units), `TickBar` passes `--tb-n` (local batch).
 - **Small uppercase labels in Open Sans** (were the system monospace; user request): `--i2-mono`
   now points at Open Sans, with tabular figures. `globals.css` (local batch).
 - **Pillar icons removed** from the country feature card's pillar tiles (artifact comment);
