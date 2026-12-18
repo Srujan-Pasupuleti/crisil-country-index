@@ -63,7 +63,10 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
       </div>
 
       </div>
-      {/* outside the panel, so the panel's scroll clip never cuts it (2026-12-18) */}
+      <HeroI2Motion />
+    </section>
+      {/* outside the hero section (its own stacking context), so neither the panel's scroll clip
+          nor the next section sliding up can cover it before it fades (2026-12-18) */}
       {/* the two index-wide figures and "Updated monthly" in one small capsule at the foot of the hero
           (user requests 2026-12-15); the dated line stays under the buttons, in the client's wording.
           The capsule fades away once the page scrolls (HeroVisual) */}
@@ -90,8 +93,6 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
           </div>
         </div>
       </div>
-      <HeroI2Motion />
-    </section>
     </div>
   );
 }

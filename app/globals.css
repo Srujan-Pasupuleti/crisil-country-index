@@ -1729,7 +1729,7 @@ html.i2-motion .i2 main { animation: i2-in .8s ease-out; }
 @keyframes i2-bob { 50% { translate: 0 -10px; } }
 @media (max-width: 639px) { .i2-pill.is-lime { left: 16px; top: 22%; } .i2-pill.is-sky { right: 16px; top: 48%; } }
 /* the intro starts hidden only while html.i2-motion is set (see app/layout.tsx) */
-html.i2-motion:not(.i2-hero-done) .i2-hero [data-i2-intro] { visibility: hidden; }
+html.i2-motion:not(.i2-hero-done) :is(.i2-hero, .i2-hero-chipwrap) [data-i2-intro] { visibility: hidden; }
 html.i2-motion:not(.i2-hero-done) .i2-hero [data-i2-word] { transform: translateY(110%); }
 
 /* ── buttons: square-ish, mono labels; navy primary, outlined secondary ── */

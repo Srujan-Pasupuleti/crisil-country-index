@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Hero capsule moved outside the hero section** (user: still cut while scrolling — the section after the hero slid over it, because the hero section is its own stacking context). It now sits beside the section in the wrapper, so nothing covers it before it fades. `components/i2/HeroI2.tsx`, `app/globals.css`.
+
 - **Hero: no edge while scrolling, capsule never cut** (user: an edge appeared briefly and cut the capsule). The capsule moved outside the panel, so the panel's scroll clip can't cut it; the hero has no ground of its own and the wrapper behind it is one gradient ending on the sky colour the next section starts with, so the fade has nothing to meet with a step. `components/i2/HeroI2.tsx`, `app/globals.css`.
 
 - **Hero: the capsule sits over the bottom fade** (user: it was being faded out). The panel's backdrop (colour, grid, globe) moved into its own layer `.i2-hero-bg`, and only that layer is masked; the text and the capsule stay solid. `components/i2/HeroI2.tsx`, `app/globals.css`.
