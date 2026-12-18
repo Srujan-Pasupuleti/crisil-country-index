@@ -10,6 +10,7 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Pushed live** (user: "push it"): `preview` merged into `main` (full-width intro text).
 - **Section intro text runs the full content width** (branch `preview`; user request). Removed the
   64ch/60ch caps on the scorecards intro (`.cl-lead`), the rankings intro (`Rankings.tsx`), the methodology
   intro (`methodology/page.tsx`, `loading.tsx`) and the country header summary (`country/[slug]/page.tsx`,
