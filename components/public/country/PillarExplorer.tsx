@@ -200,13 +200,16 @@ function Detail({ r, max, kpiScale, colour, compact = false }: { r: PillarRow; m
 
 function Legend({ bands }: { bands: Band[] }) {
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 px-5 text-caption text-muted">
+    // the median marker on its own line, the readiness bands together on the next (user request 2026-12-18)
+    <div className="mt-4 grid gap-y-1.5 px-5 text-caption text-muted">
       <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-3 w-0.5 bg-ink" />Index median</span>
-      {bands.map((b) => (
-        <span key={b.label} className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="band-dot" style={{ "--chip": b.fill } as React.CSSProperties} />{b.label}
-        </span>
-      ))}
+      <span className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
+        {bands.map((b) => (
+          <span key={b.label} className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="band-dot" style={{ "--chip": b.fill } as React.CSSProperties} />{b.label}
+          </span>
+        ))}
+      </span>
     </div>
   );
 }
