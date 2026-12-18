@@ -10,6 +10,7 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Hero: "Corporate Sourcing Index" semibold (600)**, the rest of the headline stays regular (local batch).
 - **Hero: the globe version only** (user's pick; local batch, not pushed). `HeroVisual.tsx` renders the
   contour globe; the V2 landscape (`TopoTerrain.tsx`, deleted) and the V1/V2 switcher and its CSS removed.
 - **Pushed live** (user: "push"): `preview` → `main` (Policy recommendations placeholder, cards in one row).
