@@ -10,6 +10,7 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Route tables: "Finding" column now "Assessment"** (artifact comment). `RouteTable.tsx` (local batch).
 - **Country page indicators: larger heading type** (user request): name 17px (was 13px), weight line
   14px (was 12px), pie 16px. Every indicator in every pillar. `KpiBreakdown.tsx` (local batch).
 - **Country page legend:** "Index median" on its own line, Low/Moderate/High together on the next (user

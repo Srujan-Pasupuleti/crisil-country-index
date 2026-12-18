@@ -33,7 +33,7 @@ export function RouteTable({ name, routes, references = [] }: { name: string; ro
     <div className="route-wrap mt-3" style={{ borderLeft: "3px solid var(--tint, var(--indicator))", paddingLeft: 20 }}>
     <table className="route-table w-full text-small" style={{ borderLeft: 0 }}>
       <caption className="sr-only">{name}: score by procurement route{any ? ", with each route's rationale" : ""}</caption>
-      <thead><tr><th scope="col" style={{ paddingLeft: 0 }}>Route</th><th scope="col">Score</th><th scope="col">Finding</th></tr></thead>
+      <thead><tr><th scope="col" style={{ paddingLeft: 0 }}>Route</th><th scope="col">Score</th><th scope="col">Assessment</th></tr></thead>
       {routes.map((r) => {
         const refs = refsOf(r);
         const has = !!r.rationale || refs.length > 0;
