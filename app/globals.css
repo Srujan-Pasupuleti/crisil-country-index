@@ -2239,10 +2239,15 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 /* methodology pillar list: names on one line where there is room (2026-12-18) */
 @media (min-width: 1024px) { .weight-list .weight-name { white-space: nowrap; } }
 .weight-row > .num { margin-left: 24px; }
-/* hero: the panel's bottom edge fades out into whatever is behind it, over a short band so little
-   of the globe is covered (user request 2026-12-18). A mask rather than a colour overlay, so it
-   matches the page at every size; --clip-b keeps the fade on the visible edge as the panel's clip
-   shrinks on scroll (HeroI2Motion). */
-.i2-hero-panel { --fade: clamp(56px, 9vh, 96px);
+/* hero: the panel's backdrop fades out at the foot into whatever is behind it, over a short band so
+   little of the globe is covered (user request 2026-12-18). A mask, so it matches the page at every
+   size; only the backdrop layer (.i2-hero-bg) is masked, so the text and capsule stay solid;
+   --clip-b keeps the fade on the visible edge as the panel's clip shrinks on scroll (HeroI2Motion). */
+.i2-hero-panel { --fade: clamp(56px, 9vh, 96px); background: none; }
+.i2-hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; isolation: isolate; pointer-events: none;
+  background:
+    radial-gradient(120% 55% at 50% 112%, #c4d9e2 0%, #a3bfcc 28%, rgb(150 175 195 / 0) 62%),
+    linear-gradient(180deg, #01042a 0%, #070a33 16%, #15183f 32%, #2a2c55 48%, #4a5478 62%, #7389a5 76%, #9db7c6 89%, #bdd3dd 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--clip-b, 0%) - var(--fade)), transparent calc(100% - var(--clip-b, 0%)));
   mask-image: linear-gradient(180deg, #000 calc(100% - var(--clip-b, 0%) - var(--fade)), transparent calc(100% - var(--clip-b, 0%))); }
+.i2-hero-bg .i2-globe { pointer-events: auto; }

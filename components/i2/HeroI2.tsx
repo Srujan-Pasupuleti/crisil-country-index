@@ -36,10 +36,13 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
           block): navy deepening to blue, fine grid, the globe; on desktop it draws in to a
           rounded card as the page scrolls, uncovering the light page behind (HeroI2Motion) */}
       <div className="i2-hero-panel">
-      <div aria-hidden className="i2-hero-grid" />
-      <div aria-hidden className="i2-hero-glow" />
-      {/* version 1 globe / version 2 landscape, switchable for review (HeroVisual) */}
-      <HeroVisual />
+      {/* the panel's backdrop (colour, grid, globe) in one layer, so only it fades out at the foot
+          while the text and the capsule stay solid over it (2026-12-18) */}
+      <div className="i2-hero-bg">
+        <div aria-hidden className="i2-hero-grid" />
+        <div aria-hidden className="i2-hero-glow" />
+        <HeroVisual />
+      </div>
       <div className="wrap i2-hero-inner">
         <div data-i2-intro><HeroLogos light className="i2-logos" /></div>
         {/* shorter copy, same meaning (user request 2026-12-15), two-tone like the reference:
