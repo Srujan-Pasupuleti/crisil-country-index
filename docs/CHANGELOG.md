@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Scorecards heading: "Country profiles and performance scores"** (was "rankings"; artifact comment).
+  `ExploreWorkspace.tsx` (local batch).
 - **Hero lead text replaced** with the wording given in an artifact comment ("Explore how effectively
   countries enable businesses to procure renewable power…"). `HeroI2.tsx` (local batch).
 - **Hero: "Corporate Sourcing Index" semibold (600)**, the rest of the headline stays regular (local batch).
