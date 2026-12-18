@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Comparison table: pillar columns equally wide** (user: they weren't evenly spaced; widths followed the label lengths). Each pillar column takes an equal share of the room, with a floor of the widest pillar label so they stay equal when narrow; headings keep their two-line wrap. `components/public/explorer/Rankings.tsx`.
+
 - **Comparison table: removed the vertical divider** after the "Change vs. previous" column (user request). `app/globals.css`.
 
 - **Design preview: compare with the previous (placeholder) month** (user request). `DESIGN_COMPARE_WITH_SAMPLE` in `lib/admin/history.ts` lets the current real period be compared with the earlier placeholder period, so "Change vs. previous" and the feature card's "Previous score" show values. Turn it off before launch. CLAUDE.md notes it.

@@ -149,6 +149,8 @@ export function Rankings() {
   const clearAll = () => { setSel([]); setBands(null); };
   const singleBand = filterBand?.size === 1 ? [...filterBand][0] : null;
   const bandCounts = bands.map((b) => searched.filter((c) => { const v = valueOf(c); return v != null && bandFor(v, meta.score_bands).index === b.index; }).length);
+  // the widest pillar label: every pillar column is at least that wide, so they stay equal even when narrow
+  const pillarHc = Math.max(0, ...columns.filter((x) => x.key !== COMPOSITE).map((x) => twoLineWidth(x.label)));
   const rankLabel = measure === COMPOSITE ? "Overall Score" : measureLabel;
   // in running text: "composite", but a pillar keeps its own casing ("Corporate RE market")
   const rankLabelInText = measure === COMPOSITE ? "overall score" : measureLabel;
@@ -333,7 +335,9 @@ export function Rankings() {
                   </th>
                 )}
                 {columns.map((col) => (
-                  <th key={col.key} scope="col" aria-sort={ariaSort(col.key)} className={`px-1 pb-2 text-left align-bottom ${col.key === COMPOSITE ? "composite-col" : ""}`}>
+                  <th key={col.key} scope="col" aria-sort={ariaSort(col.key)} className={`px-1 pb-2 text-left align-bottom ${col.key === COMPOSITE ? "composite-col" : ""}`}
+                    // the pillar columns share the room equally, whatever their labels' lengths (2026-12-18)
+                    style={col.key === COMPOSITE ? undefined : { width: `calc(64% / ${columns.filter((x) => x.key !== COMPOSITE).length})`, minWidth: `calc(${pillarHc + 1} * 0.68em + 30px)` }}>
                     <button type="button" onClick={() => sortBy(col.key)} className={`sort-btn group/s inline-flex items-end gap-1 pl-1 text-left text-caption leading-tight ${sortedCol === col.key ? "is-sorted font-semibold text-ink" : "font-semibold text-ink-2 hover:text-ink"}`}>
                       {/* --hc: the longer line of the label's best two-line split, so every header wraps to two lines (Ideation 2, 2026-12-15) */}
                       <span className="th-label" style={{ "--hc": twoLineWidth(col.label) + 1 } as React.CSSProperties}>{col.label}</span>
