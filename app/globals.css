@@ -2103,22 +2103,6 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2 .cl-feature .cl-prev dt { color: rgb(255 255 255 / .62); font-weight: 400; text-transform: uppercase; letter-spacing: .08em; font-family: var(--i2-mono); font-size: 11px; font-weight: 500; }
 .i2 .cl-feature .cl-prev dd { color: #fff; font-weight: 600; }
 .i2 .cl-feature .cl-prev .cl-none { color: rgb(255 255 255 / .62); font-weight: 400; }
-/* Ideation 2 · hero version 2: contour landscape with wind turbines (TopoTerrain), and the
-   review switcher between the two hero versions (HeroVisual) — user request 2026-12-15 */
-.i2-terrain { position: absolute; z-index: -1; pointer-events: none; }
-.i2-terrain canvas { display: block; }
-.i2-hero-terrain { left: 0; right: 0; bottom: 0; height: calc(var(--dome) + 22vh);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
-.i2-vswitch { position: fixed; z-index: 60; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: 2px; padding: 4px;
-  background: rgb(3 7 42 / .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / .16);
-  box-shadow: 0 12px 30px -14px rgb(3 7 42 / .6); font-family: var(--i2-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
-.i2-vswitch-label { padding: 0 10px 0 8px; color: rgb(255 255 255 / .6); }
-.i2-vswitch button { padding: 8px 12px; color: rgb(255 255 255 / .8); text-transform: inherit; letter-spacing: inherit; }
-.i2-vswitch button:hover { color: #fff; background: rgb(255 255 255 / .08); }
-.i2-vswitch button[aria-pressed="true"] { background: #fff; color: #03072a; }
-.i2-vswitch button:focus-visible { outline: 2px solid #00bcf3; outline-offset: 1px; }
-.i2-vswitch, .i2-vswitch button { white-space: nowrap; }
-@media (max-width: 479px) { .i2-vswitch-label { display: none; } .i2-vswitch button { padding: 8px 10px; } }
 /* Ideation 2 · hero figures and update line in one chip at the foot of the hero (same look as
    the version switcher); the switcher moves to the top right; both go once the page scrolls
    (user request 2026-12-15) */
@@ -2145,14 +2129,11 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
   .i2-chip-stat:last-child { border-right: 0; }
   .i2-chip-updated { padding: 9px 12px; font-size: 10px; line-height: 1.5; align-items: baseline; }
 }
-.i2-vswitch { left: auto; right: 16px; bottom: auto; top: 16px; translate: none; }
 .i2-hide-on-scroll { transition: opacity .35s ease, visibility .35s, translate .35s ease; }
 .i2-scrolled .i2-hide-on-scroll { opacity: 0; visibility: hidden; pointer-events: none; }
 .i2-scrolled .i2-hero-chipwrap { translate: 0 12px; }
 @media (prefers-reduced-motion: reduce) { .i2-hide-on-scroll { transition: none; } }
 @media (max-width: 639px) {
-  .i2-vswitch { right: 50%; translate: 50% 0; top: 10px; }
-  :root[data-i2-hero] .i2-hero-inner { padding-top: 64px; }
 }
 /* the hero chip as a small capsule on one line (user request 2026-12-15) */
 .i2-hero-chip { flex-wrap: nowrap; flex-direction: row; width: auto; border-radius: 999px; padding: 0 6px; font-size: 10px; letter-spacing: .07em; }

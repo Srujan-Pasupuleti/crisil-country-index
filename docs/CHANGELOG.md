@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Hero: the globe version only** (user's pick; local batch, not pushed). `HeroVisual.tsx` renders the
+  contour globe; the V2 landscape (`TopoTerrain.tsx`, deleted) and the V1/V2 switcher and its CSS removed.
 - **Pushed live** (user: "push"): `preview` → `main` (Policy recommendations placeholder, cards in one row).
 - **Policy cards: all four in one row from 640px up** (two by two on phones), user request. `globals.css`.
 - **Country pages: "Policy recommendations" placeholder section** (branch `preview`; user request), after
