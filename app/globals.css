@@ -2257,3 +2257,15 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 /* …and that sky is one gradient from the top of the hero to the section after it, which starts
    on the same sky colour: no step anywhere, held or not, desktop or phone */
 .i2 .i2-hero-pinwrap { background: linear-gradient(180deg, #e3ebf4 0%, var(--i2-sky-bg) 100%); }
+/* hero capsule a size up: larger text and info icon, roomier pill (user request 2026-12-18) */
+.i2-hero-chip { font-size: 11.5px; }
+.i2-hero-chip .i2-chip-stat { padding: 10px 16px; gap: 8px; }
+.i2-hero-chip .i2-chip-stat .i2-pill-value { font-size: 15px; }
+.i2-hero-chip .i2-chip-updated { padding: 10px 16px; gap: 9px; font-size: 11.5px; }
+.i2-hero-chip .i2-pill-dot, .i2-hero-chip .i2-live { width: 7px; height: 7px; }
+.i2-hero-chip .i2-upd-btn { width: 24px; height: 24px; }
+@media (max-width: 479px) {
+  .i2-hero-chip, .i2-hero-chip .i2-chip-updated { font-size: 10px; }
+  .i2-hero-chip .i2-chip-stat, .i2-hero-chip .i2-chip-updated { padding: 8px 9px; font-size: 10px; }
+  .i2-hero-chip .i2-chip-stat .i2-pill-value { font-size: 13px; }
+}

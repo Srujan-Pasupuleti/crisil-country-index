@@ -85,7 +85,7 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
               ? <span><span className="i2-lbl-long">Last updated on </span><span className="i2-lbl-short sr-only">Last updated on </span>{fmtDay(meta.last_updated)}</span>
               : <span>Updated monthly</span>}
             <span className="i2-upd">
-              <button type="button" className="i2-upd-btn" aria-label="About updates" aria-describedby="i2-upd-tip"><Info size={13} /></button>
+              <button type="button" className="i2-upd-btn" aria-label="About updates" aria-describedby="i2-upd-tip"><Info size={16} /></button>
               <span role="tooltip" id="i2-upd-tip" className="i2-upd-tip">
                 {UPDATE_NOTE}{updated && <><br /><span className="i2-upd-line">{updated}.</span></>}
               </span>
