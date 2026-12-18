@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Preview: theme carried in the page address.** The artifact viewer loads each page fresh, so neither storage nor `window.name` survived; the preview's link handler now adds `?theme=dark|light` and hands it to the theme script before it runs (localStorage, else `window.__themeHint`). The earlier `window.name` backup was removed: the viewer keeps its own data there. Preview only. `scripts/artifact-preview/export.py`.
+
 - **Theme kept between pages in the preview.** The switch also stores the choice on the tab (`window.name`), read before first paint when localStorage has nothing; the artifact preview's frame didn't keep localStorage between pages, so every page fell back to light. `app/layout.tsx`, `ThemeToggle.tsx`.
 
 - **Dark theme: white EnergyTag and TransitionZero logos.** Made from the coloured files (every pixel white, transparency kept), so all four collaborators show white with no plate in dark mode. `public/logos/*-white.png`, `lib/partners.ts`.

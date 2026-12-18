@@ -14,14 +14,14 @@ export const metadata: Metadata = {
   robots: showSampleBanner ? { index: false, follow: false } : undefined,
 };
 
-// Runs before first paint so the saved theme never flashes. Saved in localStorage, and also on the
-// tab (window.name) for frames where storage is blocked or reset per page, e.g. the artifact preview;
-// falls back to the visitor's system
+// Runs before first paint so the saved theme never flashes. Saved in localStorage; where storage is
+// blocked or reset per page, the artifact preview passes the choice as window.__themeHint (from the
+// page address); falls back to the visitor's system
 // setting, and to light if storage is blocked. (Ideation 2 was light-only from 2026-12-14; the
 // light/dark switch came back with its dark design on 2026-12-18.) When motion is allowed,
 // html.i2-motion lets the hero's intro start hidden (globals.css "Ideation 2"); if the hero's
 // script never runs, the class is dropped again after 4 s so nothing stays hidden.
-const themeScript = `(function(){var d=document.documentElement;var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){var m=/(?:^|;)theme=(dark|light)/.exec(window.name||'');t=m?m[1]:null}if(!t){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}d.dataset.theme=t;try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('i2-motion');setTimeout(function(){if(!window.__i2hero)d.classList.remove('i2-motion')},4000)}}catch(e){}})()`;
+const themeScript = `(function(){var d=document.documentElement;var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.__themeHint==='dark'||window.__themeHint==='light'?window.__themeHint:null}if(!t){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}d.dataset.theme=t;try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('i2-motion');setTimeout(function(){if(!window.__i2hero)d.classList.remove('i2-motion')},4000)}}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

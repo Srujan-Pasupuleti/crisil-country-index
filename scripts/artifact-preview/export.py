@@ -20,7 +20,14 @@ SRC_FILE = {"/": "index.html", "/methodology": "methodology.html", "/v1": "v1.ht
 
 # Links inside the site go to the flat files. Runs in the capture phase, before Next's router,
 # so a click never asks a server for the next page.
+# The preview's viewer loads every page fresh (storage and window.name don't carry over), so the
+# chosen theme travels in the address: ?theme=dark on each link, handed to the site's theme script
+# through localStorage and window.__themeHint before it runs (never window.name: the viewer uses it) (2026-12-18).
 ROUTER = """<script>TURBOPACK_CHUNK_BASE_PATH="./assets/";(function(){var M=%s;
+try{var q=/[?&]theme=(dark|light)/.exec(location.search);if(q){try{localStorage.setItem("theme",q[1])}catch(e){}
+window.__themeHint=q[1]}}catch(e){}
+function withTheme(t){var th=document.documentElement.dataset.theme;if(th!=="dark"&&th!=="light")return t;var i=t.indexOf("#");
+return i<0?t+"?theme="+th:t.slice(0,i)+"?theme="+th+t.slice(i)}
 function map(h){if(!h)return null;var u;try{u=new URL(h,"https://x.invalid"+location.pathname)}catch(e){return null}
 if(u.origin!=="https://x.invalid")return null;var p=u.pathname.replace(/\\/+$/,"")||"/";
 var hit=M[p];if(!hit){var b=p.split("/").pop();for(var k in M){if(M[k]===b)hit=b}}
@@ -28,7 +35,7 @@ return hit?hit+u.hash:null}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank"||e.metaKey||e.ctrlKey)return;
 var h=a.getAttribute("href");if(h.charAt(0)==="#")return;var t=map(h);if(!t)return;e.preventDefault();e.stopImmediatePropagation();
 var cur=location.pathname.split("/").pop()||"index.html";if(t.split("#")[0]===cur&&t.indexOf("#")>-1){var el=document.getElementById(t.split("#")[1]);if(el){el.scrollIntoView();return}}
-location.href=t},true);
+location.href=withTheme(t)},true);
 var P=history.pushState,R=history.replaceState;history.pushState=function(s,t,u){try{return P.call(this,s,t)}catch(e){}};history.replaceState=function(s,t,u){try{return R.call(this,s,t)}catch(e){}};
 })();</script>""" % json.dumps(PAGES)
 

@@ -22,9 +22,7 @@ export function ThemeToggle({ className = "theme-fab" }: { className?: string } 
       type="button"
       onClick={() => {
         document.documentElement.dataset.theme = next;
-        try { localStorage.setItem("theme", next); } catch { /* storage blocked: window.name below still carries it */ }
-        // also kept on the tab, which survives page changes where storage is blocked or reset (the artifact preview)
-        try { window.name = [...(window.name || "").split(";").filter((x) => x && !/^theme=/.test(x)), `theme=${next}`].join(";"); } catch { /* ignore */ }
+        try { localStorage.setItem("theme", next); } catch { /* storage blocked: still switches for this visit */ }
       }}
       className={className}
       aria-label={theme ? `Switch to ${next} theme` : "Switch theme"}
