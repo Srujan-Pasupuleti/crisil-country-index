@@ -172,7 +172,9 @@ load-bearing subset that must never be silently violated.
   a pillar → that pillar's score, band, rank and its KPIs ("parameters", 1–5).
 - **Rank history** (`lib/ranking.ts`, tested; `lib/admin/history.ts`): "Previous ranking" and
   "Movement vs. previous" on the active measure, from the latest earlier *published*
-  reporting period of the same kind (real vs sample). Movement only when both periods ranked
+  reporting period of the same kind (real vs sample). *Design preview (user, 2026-12-18):* `DESIGN_COMPARE_WITH_SAMPLE`
+  in `lib/admin/history.ts` lets the real period compare with the placeholder one, so the
+  "Change vs. previous" column shows; turn it off before launch. Movement only when both periods ranked
   the same countries on that measure; otherwise "—" with the reason. Nothing is inferred.
 - The sample-data notice shows only when `SHOW_SAMPLE_DATA_BANNER` is on **and**
   the data is a sample (`meta.sample !== false`) — real assessments never carry it.

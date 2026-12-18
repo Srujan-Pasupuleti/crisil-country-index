@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Design preview: compare with the previous (placeholder) month** (user request). `DESIGN_COMPARE_WITH_SAMPLE` in `lib/admin/history.ts` lets the current real period be compared with the earlier placeholder period, so "Change vs. previous" and the feature card's "Previous score" show values. Turn it off before launch. CLAUDE.md notes it.
+
 - **Partners: collaborator logos in aligned columns** — two columns from 1280px (Equatorise and TransitionZero start on the same line), one column below that. `app/globals.css`.
 
 - **Partners: real "In collaboration with" logos** — EnergyTag, Equatorise, IEEFA and TransitionZero (supplied by the user) replace the two placeholder boxes. White backgrounds made transparent and trimmed into `public/logos/*.png`; a new optional `h` on `PartnerLogo` sizes each by area so they look evenly weighted. `lib/partners.ts`, `components/public/PartnerLogoImage.tsx`, `app/globals.css`.

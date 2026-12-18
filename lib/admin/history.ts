@@ -14,6 +14,13 @@ import { backend, dataSource } from "./source";
  * Of those, the latest period wins, and within it the version published last. Whether a
  * movement can be claimed for a measure (same ranked countries) is lib/ranking.ts. The
  * demonstration history (lib/admin/demo.ts) has no stored data and never counts. */
+/** DESIGN PREVIEW (user request 2026-12-18: "since this is for design purposes, assume data from
+ *  the previous month"): while on, a real period may be compared with the earlier *placeholder*
+ *  period, so "Change vs. previous" and "Previous score" show something. Those changes are
+ *  against placeholder scores, not a real earlier assessment: set this to false before launch
+ *  (or once a second real period is published). */
+const DESIGN_COMPARE_WITH_SAMPLE = true;
+
 export async function readPreviousPeriod(current: Payload): Promise<PreviousPeriod | null> {
   if (dataSource() === "demo") return null;
   const store = backend();
@@ -24,7 +31,7 @@ export async function readPreviousPeriod(current: Payload): Promise<PreviousPeri
   const sample = current.meta.sample !== false;
   for (const v of candidates) {
     const p = await store.readPayload(v.id);
-    if (!p || (p.meta.sample !== false) !== sample) continue;
+    if (!p || (!DESIGN_COMPARE_WITH_SAMPLE && (p.meta.sample !== false) !== sample)) continue;
     return toPeriod(p, v.version);
   }
   return null;
