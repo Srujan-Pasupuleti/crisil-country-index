@@ -172,21 +172,17 @@ export function Rankings() {
   const scoreCell = (c: SummaryCountry, key: string, label: string, composite = false) => {
     const v = scoreOf(c, key);
     if (v == null) return <span className="text-caption text-muted">Not available</span>;
-    const dl = previous ? <ScoreDelta delta={deltaOf(c, key)} since={formatAsOf(previous.as_of)} /> : null;
     const b = bandFor(v, meta.score_bands);
     // a softly tinted chip: the number is the content, the band only tints it (named in
     // the shared legend above, in the hover title and in the accessible name)
     const chip = <ScoreChipCell value={whole(v)} fill={b.fill} ink={b.ink} composite={composite} />;
     const hint = `${label}: ${whole(v)} · ${b.label} (${b.min}–${b.max})`;
-    if (key === COMPOSITE) return <span className="score-with-delta"><span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, overall score ${whole(v)}, ${b.label} band`} role="img">{chip}</span>{dl}</span>;
+    if (key === COMPOSITE) return <span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, overall score ${whole(v)}, ${b.label} band`} role="img">{chip}</span>;
     return (
-      <span className="score-with-delta">
-        <button type="button" onClick={(e) => openScore(c.country_id, key, e.currentTarget)} title={`${hint}. Select for rationale and sources`}
-          aria-label={`${c.name}, ${label}: ${whole(v)}, ${b.label} band. Open rationale and sources`}
-          data-active={activeScore?.countryId === c.country_id && activeScore.pillarId === key ? "" : undefined}
-          className="score-cell flex px-1 py-0.5">{chip}</button>
-        {dl}
-      </span>
+      <button type="button" onClick={(e) => openScore(c.country_id, key, e.currentTarget)} title={`${hint}. Select for rationale and sources`}
+        aria-label={`${c.name}, ${label}: ${whole(v)}, ${b.label} band. Open rationale and sources`}
+        data-active={activeScore?.countryId === c.country_id && activeScore.pillarId === key ? "" : undefined}
+        className="score-cell flex px-1 py-0.5">{chip}</button>
     );
   };
 
@@ -214,13 +210,14 @@ export function Rankings() {
             {scoreCell(c, col.key, col.label, col.key === COMPOSITE)}
           </td>
         ))}
+        {previous && <td className="hist-col change-col px-2 py-1.5"><ScoreDelta delta={deltaOf(c, measure)} since={formatAsOf(previous.as_of)} /></td>}
       </tr>
     );
   };
 
   const groupRow = (L: string) => (
     <tr key={`g-${L}`} aria-hidden="false">
-      <th colSpan={columns.length + (SHOW_RANKS && mode === "ranked" ? 4 : 1)} scope="rowgroup" data-letter={L} className="az-head scroll-mt-32 border-b border-line pb-1.5 pt-5 pl-3 text-left text-small font-semibold text-ink">{L}</th>
+      <th colSpan={columns.length + (SHOW_RANKS && mode === "ranked" ? 4 : 1) + (previous ? 1 : 0)} scope="rowgroup" data-letter={L} className="az-head scroll-mt-32 border-b border-line pb-1.5 pt-5 pl-3 text-left text-small font-semibold text-ink">{L}</th>
     </tr>
   );
 
@@ -340,6 +337,11 @@ export function Rankings() {
                     </button>
                   </th>
                 ))}
+                {previous && (
+                  <th scope="col" className="hist-col change-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2">
+                    <span className="th-label">Change vs. previous</span><span className="sr-only">: {rankLabelInText}</span>
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -350,7 +352,7 @@ export function Rankings() {
               })}
               {pinned && (
                 <Fragment>
-                  <tr aria-hidden><td colSpan={columns.length + (SHOW_RANKS && mode === "ranked" ? 4 : 1)} className="py-1 text-center text-caption text-muted">· · ·</td></tr>
+                  <tr aria-hidden><td colSpan={columns.length + (SHOW_RANKS && mode === "ranked" ? 4 : 1) + (previous ? 1 : 0)} className="py-1 text-center text-caption text-muted">· · ·</td></tr>
                   {renderRow(pinned)}
                 </Fragment>
               )}
@@ -396,6 +398,12 @@ export function Rankings() {
                           </div>
                         </dl>
                       )}
+                      {previous && (
+                        <div className="flex items-center justify-between gap-3 py-1.5">
+                          <span className="text-small text-ink-2">Change vs. previous ({rankLabelInText})</span>
+                          <span className="w-28 shrink-0"><ScoreDelta delta={deltaOf(c, measure)} since={formatAsOf(previous.as_of)} /></span>
+                        </div>
+                      )}
                       <ul className="grid">
                         {columns.map((col) => (
                           <li key={col.key} className="flex items-center justify-between gap-3 border-t border-line py-1.5">
@@ -423,6 +431,7 @@ export function Rankings() {
             ? <>Previous ranking and movement compare {rankLabelInText} ranks with the {formatAsOf(previous.as_of)} assessment. Movement is shown only when the same countries were ranked in both.</>
             : <>Previous ranking and movement will appear once an earlier assessment period has been published.</>}</p>
         )}
+        {previous && <p>Change vs. previous compares each country&apos;s {rankLabelInText} with the {formatAsOf(previous.as_of)} assessment; it follows the &ldquo;Sort by&rdquo; measure.</p>}
         {mode === "ranked" && unranked > 0 && <p>{nCountries(unranked)} without a {rankLabelInText} score {unranked === 1 ? "is" : "are"} not listed.</p>}
         {notAssessed.length > 0 && <p>In the assessment scope, not yet assessed: {notAssessed.map((x) => x.name).join(", ")}. {notAssessed.length === 1 ? "It has" : "They have"} no scores yet.</p>}
       </div>
@@ -474,17 +483,18 @@ function Movement({ change }: { change?: RankChange }) {
   );
 }
 
-/** Score change since the previous published period: a small triangle and the points, green up,
- *  orange down, a dash when unchanged; the direction is also in words, so colour is never the
- *  only signal. "—" when this score wasn't published then. */
+/** "Change vs. previous" column (user, 2026-12-18: "keep it as a column but for score"): the
+ *  sorted measure's change in points since the previous published period, in the old movement
+ *  chip (triangle, green up / orange down, "0" when unchanged); the direction is also in words,
+ *  so colour is never the only signal. "—" when this score wasn't published then. */
 function ScoreDelta({ delta, since }: { delta: number | null; since: string }) {
-  if (delta == null) return <span className="score-delta is-none" title={`Not available for ${since}`}>—<span className="sr-only">, no score for {since}</span></span>;
-  if (delta === 0) return <span className="score-delta is-same num" title={`Unchanged since ${since}`}><span aria-hidden>–</span><span className="sr-only">, unchanged since {since}</span></span>;
+  if (delta == null) return <span className="text-small text-muted" title={`No score for ${since}`}>—<span className="sr-only">No score for {since}</span></span>;
+  if (delta === 0) return <span className="rank-move is-same num" title={`Unchanged since ${since}`}><span aria-hidden>–</span>0<span className="sr-only"> points, unchanged since {since}</span></span>;
   const up = delta > 0, n = Math.abs(delta);
   return (
-    <span className={`score-delta num ${up ? "is-up" : "is-down"}`} title={`${up ? "Up" : "Down"} ${n} since ${since}`}>
-      <svg aria-hidden width="8" height="7" viewBox="0 0 9 8" fill="currentColor">{up ? <path d="M4.5 0 9 8H0z" /> : <path d="M4.5 8 0 0h9z" />}</svg>{n}
-      <span className="sr-only">, {up ? "up" : "down"} {n} {n === 1 ? "point" : "points"} since {since}</span>
+    <span className={`rank-move num ${up ? "is-up" : "is-down"}`} title={`${up ? "Up" : "Down"} ${n} ${n === 1 ? "point" : "points"} since ${since}`}>
+      <svg aria-hidden width="9" height="8" viewBox="0 0 9 8" fill="currentColor">{up ? <path d="M4.5 0 9 8H0z" /> : <path d="M4.5 8 0 0h9z" />}</svg>{up ? "+" : "−"}{n}
+      <span className="sr-only"> {n === 1 ? "point" : "points"} {up ? "up" : "down"} since {since}</span>
     </span>
   );
 }
