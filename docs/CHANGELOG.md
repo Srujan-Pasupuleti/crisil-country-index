@@ -10,6 +10,7 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Pushed live** (user: "yes"): `preview` → `main` (shared Sources list removed).
 - **Country page: the shared "Sources (n)" list under a pillar's indicators removed** (branch `preview`;
   user request): each procurement route's row in the indicator's route table already shows its sources.
   Indicators with their own sources keep their lists. `KpiBreakdown.tsx`, comments in `RouteTable.tsx`.
