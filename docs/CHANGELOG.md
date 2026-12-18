@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Dark theme: arrows and hover text on white buttons visible.** The arrow box on the primary buttons ("Explore methodology", hero CTA), and the hero outline button and back-to-top on hover, used the text colour that is near-white in dark mode; they now use navy. `app/globals.css`.
+
 - **Country scorecards card: the divider beside the country list runs the full height** (user: the line stopped part-way). The list now stretches to the card's height on desktop. `app/globals.css`.
 
 - **Light/dark switch is back, with a dark design for Ideation 2** (user request; it was hidden when Ideation 2 went light-only). The floating switch (bottom right) is restored in the public layout; the pre-paint script again uses the saved choice, else the system setting, instead of forcing light. New block "Ideation 2 — dark theme" at the end of globals.css: navy grounds (#060923 family), cards a step up, white-at-low-opacity lines, white headings with light-blue key words, the hero panel deepening to navy-blue at its foot, partner logos on white plates; the hero, the methodology band and the footer stay as they were. `app/(public)/layout.tsx`, `app/layout.tsx`, `app/globals.css`, CLAUDE.md.

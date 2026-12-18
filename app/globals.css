@@ -2332,3 +2332,8 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 /* the country list runs the full height of the card on desktop, so its divider line reaches the
    bottom instead of stopping where the list ends (2026-12-18) */
 @media (min-width: 1024px) { .i2 .i2-stage .cl-bento > .cl-list { align-self: stretch; } }
+
+/* dark theme: white buttons keep navy content. The CTA arrow box, and the hero's outline button and
+   back-to-top on hover, took --i2-ink, which is near-white in dark, so they vanished (2026-12-18) */
+:root[data-theme="dark"] .i2 .hero-btn-primary .box { color: #030749; }
+:root[data-theme="dark"] .i2 :is(.i2-totop:hover, .i2-hero .hero-btn-ghost:hover) { color: #030749; }
