@@ -2208,3 +2208,7 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 /* hero headline: "Corporate Sourcing Index" on its own line (user request 2026-12-18) */
 .i2-hero-title { max-width: 980px; }
 .i2-hero-topic.is-line { display: block; }
+/* desktop hero hold without a GSAP pin (HeroI2Motion): the wrapper is 55vh taller than the
+   hero and the hero sticks to the top while the page scrolls through that extra height */
+.i2-hero-pinwrap.is-held::after { content: ""; display: block; height: 55vh; } /* in the content box: sticky moves within it, not padding */
+.i2-hero-pinwrap.is-held > #hero { position: sticky; top: 0; }

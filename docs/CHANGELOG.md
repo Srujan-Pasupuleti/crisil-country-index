@@ -10,6 +10,12 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Fix: "This page couldn't load" when leaving the home page on desktop** (branch `preview`; reported on
+  Vercel). The hero's GSAP scroll pin wrapped `#hero` in a pin-spacer, so React's client navigation hit
+  "insertBefore … not a child of this node". The hold is now CSS (`position: sticky` inside
+  `.i2-hero-pinwrap.is-held`, with a 55vh spacer) and the ScrollTrigger only scrubs; same look.
+  Reproduced and verified on a local production build (`next start`): 36 navigations, no errors.
+  `HeroI2.tsx`, `HeroI2Motion.tsx`, `app/globals.css`.
 - **Pushed live** (user: "yes"): `preview` → `main` (shared Sources list removed).
 - **Country page: the shared "Sources (n)" list under a pillar's indicators removed** (branch `preview`;
   user request): each procurement route's row in the indicator's route table already shows its sources.

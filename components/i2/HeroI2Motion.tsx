@@ -25,9 +25,16 @@ export function HeroI2Motion() {
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.registerPlugin(ScrollTrigger);
-      const tl = gsap.timeline({ scrollTrigger: { trigger: "#hero", start: "top top", end: "+=55%", scrub: 0.7, pin: true, anticipatePin: 1 } });
+      // No GSAP pin: a pin wraps #hero in a pin-spacer, moving it in the DOM, and React's next
+      // client navigation then failed ("insertBefore ... not a child of this node" → "This page
+      // couldn't load", 2026-12-18). The hold is CSS instead: the hero is sticky inside a taller
+      // wrapper (.i2-hero-pinwrap.is-held), and this timeline only scrubs over that extra height.
+      const wrap = document.querySelector<HTMLElement>(".i2-hero-pinwrap");
+      wrap?.classList.add("is-held");
+      const tl = gsap.timeline({ scrollTrigger: { trigger: wrap ?? "#hero", start: "top top", end: "+=55%", scrub: 0.7 } });
       tl.fromTo(".i2-hero-panel", { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(3% 3.5% 5% 3.5% round 20px)", ease: "none" }, 0)
         .to(".i2-hero-inner", { y: -30, ease: "none" }, 0);
+      return () => wrap?.classList.remove("is-held");
     });
     return () => { ctx.revert(); mm.revert(); };
   }, []);

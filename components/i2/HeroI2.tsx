@@ -23,7 +23,11 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
   const { meta, countries } = summary;
   const count = countries.length, pillars = summary.pillars.length;
   const updated = lastUpdatedLine(meta);
+  // The wrapper gives the desktop scroll hold its extra height (HeroI2Motion adds .is-held; the
+  // hero is sticky inside it). No GSAP pin, which moved #hero in the DOM and broke client
+  // navigation away from the home page (2026-12-18).
   return (
+    <div className="i2-hero-pinwrap">
     <section id="hero" aria-labelledby="hero-h" className="i2-hero">
       {/* keeps the live home page's GRA-look rules (globals.css "Version 5", scoped with
           :root:has(.hero[data-look="gra"])) for the rest of the page */}
@@ -84,5 +88,6 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
       </div>
       <HeroI2Motion />
     </section>
+    </div>
   );
 }
