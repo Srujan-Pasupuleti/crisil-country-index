@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Country pages: "Policy recommendations" placeholder section** (branch `preview`; user request), after
+  Pillar performance and before the previous/next countries: heading in the Pillar performance style,
+  placeholder text, four empty filled cards (4 across on desktop, 2 on tablet, 1 on phones).
+  `country/[slug]/page.tsx`, `.policy-cards` in `globals.css`.
 - **Pushed live** (user: "push"): `preview` → `main` (methodology header fill and leaked fade fix).
 - **Fix: methodology/country pages showed the home page's sky fade and a flat block behind the title
   after navigating from the home page** (branch `preview`; user report). Next keeps the home page (hidden)

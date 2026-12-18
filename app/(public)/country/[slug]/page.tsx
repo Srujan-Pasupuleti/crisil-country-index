@@ -225,6 +225,18 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
         <PillarExplorer key={country.country_id} rows={rows} min={meta.score_min} max={meta.score_max} legend={allBands(meta.score_bands).map((b) => ({ label: b.label, min: b.min, max: b.max, fill: b.fill }))}
           kpiScale={detail.kpis ? { levels: detail.kpis.levels, max: detail.kpis.max } : undefined} />
 
+        {/* ── policy recommendations (user request 2026-12-18): a placeholder until Crisil's
+            recommendations arrive — heading, dummy text and four empty cards; same heading
+            style as "Pillar performance" ── */}
+        <section id="policy" aria-labelledby="policy-h" className="scroll-mt-24 rule-green border-t py-10">
+          <h2 id="policy-h" className="gra-h text-heading-s font-bold tracking-[-0.02em]">Policy recommendations</h2>
+          <p className="mt-1 text-ui text-muted">Placeholder text: recommended policy actions to strengthen this market&rsquo;s readiness for corporate renewable sourcing will be added here.</p>
+          {/* empty placeholder cards: decorative until the content arrives */}
+          <div className="policy-cards mt-6" aria-hidden>
+            {[1, 2, 3, 4].map((n) => <div key={n} className="policy-card" />)}
+          </div>
+        </section>
+
         {/* ── continue exploring ── */}
         {/* just the previous / next country in the ranking; the heading is for screen readers only */}
         <section id="explore" aria-labelledby="explore-more-h" className="scroll-mt-4 pb-10">
