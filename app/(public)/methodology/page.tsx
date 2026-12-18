@@ -118,21 +118,38 @@ export default async function MethodologyPage() {
             {pillars.length === 0 ? <Missing what="pillar definitions" /> : (
               <div style={{ flex: "0 1 540px", minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "28px" }}>
                 {weighted.length > 0 && <WeightDonut pillars={pillars} />}
-                <ol style={{ flex: "1 1 260px", minWidth: 0 }}>
-                  {pillars.map((x, i) => (
-                    <li key={x.pillar_id} className="flex gap-3 border-line py-3" style={{ alignItems: "baseline", borderTopWidth: i > 0 ? 1 : 0 }}>
-                      <span aria-hidden style={{ width: 12, height: 12, flexShrink: 0, borderRadius: 3, background: PILLAR_COLOURS[i % PILLAR_COLOURS.length], transform: "translateY(1px)" }} />
-                      <div className="min-w-0" style={{ flex: 1 }}>
-                        <p className="text-body font-semibold text-ink">{x.name}</p>
-                        {x.description && <p className="mt-1 text-ui leading-relaxed text-ink-2">{x.description}</p>}
-                      </div>
-                      {weighted.length > 0 && (
-                        <p className="text-body font-semibold text-ink num" style={{ flexShrink: 0 }}>
-                          <span className="sr-only">Weight </span>{x.weight == null ? <span className="text-muted">—</span> : asShare ? `${Math.round(x.weight * 1000) / 10}%` : x.weight}
-                        </p>
-                      )}
-                    </li>
-                  ))}
+                {/* each pillar's weight rationale opens under its row, like a procurement route's
+                 * rationale on the country pages (artifact comment 2026-12-18); rows without one
+                 * stay plain */}
+                <ol className="weight-list" style={{ flex: "1 1 260px", minWidth: 0 }}>
+                  {pillars.map((x, i) => {
+                    const row = (
+                      <>
+                        <span aria-hidden className="weight-swatch" style={{ background: PILLAR_COLOURS[i % PILLAR_COLOURS.length] }} />
+                        <span className="min-w-0" style={{ flex: 1 }}>
+                          <span className="weight-name block text-body font-semibold text-ink">{x.name}</span>
+                          {x.description && <span className="mt-1 block text-ui leading-relaxed text-ink-2">{x.description}</span>}
+                        </span>
+                        {weighted.length > 0 && (
+                          <span className="text-body font-semibold text-ink num" style={{ flexShrink: 0 }}>
+                            <span className="sr-only">Weight </span>{x.weight == null ? <span className="text-muted">—</span> : asShare ? `${Math.round(x.weight * 1000) / 10}%` : x.weight}
+                          </span>
+                        )}
+                      </>
+                    );
+                    return (
+                      <li key={x.pillar_id} className="border-line" style={{ borderTopWidth: i > 0 ? 1 : 0 }}>
+                        {x.weight_rationale ? (
+                          <details className="weight-item">
+                            <summary className="weight-row">
+                              <ChevronRight size={14} className="weight-caret" />{row}
+                            </summary>
+                            <p className="weight-why text-ui leading-relaxed text-ink-2"><span className="sr-only">Why this weight: </span>{x.weight_rationale}</p>
+                          </details>
+                        ) : <div className="weight-row">{row}</div>}
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
             )}

@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Methodology: why each pillar has its weight** (artifact comment). The pillar list beside the donut now opens per row (caret, `<details>`) to show the pillar's weight rationale, the way route rationales open on country pages. The rationale comes from the workbook's pillar weight rationale: `Pillar.weight_rationale` is now carried into the published payload (`lib/types.ts`, `lib/cfe/compute.ts`), and the deploy-data payloads were filled from the workbook's scoring-methodology tab. `app/(public)/methodology/page.tsx`, `app/globals.css`.
+
 - **Methodology: Disclaimer section removed** (artifact comment), with its tab. `meta.disclaimer` is now not shown anywhere on the site; CLAUDE.md notes the override. `app/(public)/methodology/page.tsx`.
 
 - **Methodology breadcrumb says "Corporate Sourcing Index"** (artifact comment), in the header and the pinned bar, from `HERO_TOPIC` like the home headline, not the data's index name. `app/(public)/methodology/page.tsx`.

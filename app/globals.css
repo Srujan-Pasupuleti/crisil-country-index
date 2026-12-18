@@ -2225,3 +2225,16 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 /* the comparison table's sticky header is opaque (2026-12-18: rows showed through it on scroll);
    white like the panel it sits in, so nothing changes until it sticks */
 .i2 .i2-stage #rankings .rank-table thead th, .i2 .i2-stage #rankings .rank-table thead th.composite-col { background-color: #ffffff; }
+/* methodology: the pillar weights list; a row with a weight rationale opens to show it, like a
+   procurement route's rationale on the country pages (2026-12-18) */
+.weight-row { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; }
+.weight-swatch { width: 12px; height: 12px; flex-shrink: 0; border-radius: 3px; transform: translateY(1px); }
+.weight-item > summary { list-style: none; cursor: pointer; }
+.weight-item > summary::-webkit-details-marker { display: none; }
+.weight-item > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.weight-caret { flex-shrink: 0; align-self: center; margin-right: -4px; color: var(--link); transition: transform .15s; }
+.weight-item[open] .weight-caret { transform: rotate(90deg); }
+@media (hover: hover) { .weight-item > summary:hover .weight-name { text-decoration: underline; text-underline-offset: 4px; } }
+.weight-list:has(details) .weight-row:not(summary) { padding-left: 24px; } /* line up with rows that have a caret */
+.weight-why { margin: -4px 0 14px 50px; }
+@media (prefers-reduced-motion: reduce) { .weight-caret { transition: none; } }

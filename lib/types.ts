@@ -36,6 +36,8 @@ export type Pillar = {
   description: string;
   display_order: number;
   weight: number | null;
+  /** Why the pillar carries its weight (workbook `weight_rationale`; optional, older payloads lack it). */
+  weight_rationale?: string;
 };
 
 export type Reference = { title: string; publisher: string; url: string; published_date: string | null };

@@ -68,28 +68,32 @@
    "name": "Policy and regulatory landscape",
    "description": "",
    "display_order": 1,
-   "weight": 0.3
+   "weight": 0.3,
+   "weight_rationale": "Given the highest score as the policy and regulatory environment is a key enabler of corporate CFE procurement. The pillar influence the feasibility and attractiveness of CFE procurement."
   },
   {
    "pillar_id": "corporate_re_market",
    "name": "Corporate RE market",
    "description": "",
    "display_order": 2,
-   "weight": 0.25
+   "weight": 0.25,
+   "weight_rationale": "Reflects the scale and maturity of corporate renewable power adoption, and corporate commitments. A more developed corporate RE market indicates stronger demand and a more conducive environment for scaling CFE procurement."
   },
   {
    "pillar_id": "data_availability_and_transparency",
    "name": "Data availability and transparency",
    "description": "",
    "display_order": 3,
-   "weight": 0.15
+   "weight": 0.15,
+   "weight_rationale": "This pillar only assesses the availability of data portals across key categories, not information that directly facilitates corporate procurement. Hence, it has been assigned a lower weight as it reflects transparency rather than procurement readiness."
   },
   {
    "pillar_id": "24_7_cfe_readiness",
    "name": "24/7 CFE readiness",
    "description": "",
    "display_order": 4,
-   "weight": 0.3
+   "weight": 0.3,
+   "weight_rationale": "Assigned equal score compared to policy and regulatory landscape, as it assesses the practical ability of different procurement routes to enable continuous CFE procurement."
   }
  ],
  "scores": [

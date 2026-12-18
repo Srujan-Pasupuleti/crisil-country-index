@@ -90,7 +90,7 @@ export function toPayload(f: Framework): Payload {
     countries,
     not_assessed: byOrder(f.countries).filter((c) => !assessed.includes(c)).map((c) => ({ country_id: c.country_id, name: c.name, iso_code: c.iso_code, slug: c.slug, region: c.region ?? "" })),
     pillars: byOrder(f.pillars).map((p) => ({ pillar_id: p.pillar_id, name: p.name, description: p.description, display_order: p.display_order,
-      weight: totalWeight > 0 ? p.weight / totalWeight : null })),
+      weight: totalWeight > 0 ? p.weight / totalWeight : null, ...(p.weight_rationale ? { weight_rationale: p.weight_rationale } : {}) })),
     scores,
     framework: {
       scale: { min: f.meta.scale_min, max: f.meta.scale_max },
