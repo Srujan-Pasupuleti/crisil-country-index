@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Country page indicators: larger heading type** (user request): name 17px (was 13px), weight line
+  14px (was 12px), pie 16px. Every indicator in every pillar. `KpiBreakdown.tsx` (local batch).
 - **Country page legend:** "Index median" on its own line, Low/Moderate/High together on the next (user
   request). `PillarExplorer.tsx` (local batch).
 - **Country page: the chosen pillar's bar has strips as thick (relative to spacing) as the pillar list's

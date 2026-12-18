@@ -56,17 +56,17 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = 
         return (
           <li key={def.kpi_id} className="kpi-item">
             {showGroup && <p className="kpi-group">{def.group}</p>}
-            {/* heading (Figma 95:74992): name; weight as a pie in the pillar's colour and a
+            {/* heading (Figma 95:74992; larger type at the user's request 2026-12-18): name; weight as a pie in the pillar's colour and a
                 percentage, then "Assessed for each procurement route" where it applies; the
                 score on the right with what it is (a level, or "Route average") */}
             <div className="flex items-center gap-4">
               <div className="min-w-0 flex-1 py-px">
-                <h5 className="text-small font-semibold leading-[19.5px] text-ink">{def.name}</h5>
-                <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-caption leading-[18px] text-muted">
+                <h5 className="text-lead font-semibold leading-snug text-ink">{def.name}</h5>
+                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-ui leading-[21px] text-muted">
                   <span className="inline-flex items-center gap-1 font-semibold text-ink num">
-                    <WeightPie share={def.weight} start={starts[i]} colour={colour} size={14} />{share(def.weight)} of the pillar
+                    <WeightPie share={def.weight} start={starts[i]} colour={colour} size={16} />{share(def.weight)} of the pillar
                   </span>
-                  {def.by_route && <><span aria-hidden className="h-[13px] w-px bg-line" /><span>Assessed for each procurement route</span></>}
+                  {def.by_route && <><span aria-hidden className="h-[15px] w-px bg-line" /><span>Assessed for each procurement route</span></>}
                 </p>
               </div>
               <p className="w-[120px] shrink-0 text-right">
