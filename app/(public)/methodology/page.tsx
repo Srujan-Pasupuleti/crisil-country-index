@@ -116,7 +116,7 @@ export default async function MethodologyPage() {
               <p className="mt-4 text-body leading-relaxed text-ink-2">{UPDATE_NOTE}{lastUpdatedLine(meta) && <> {lastUpdatedLine(meta)}.</>}</p>
             </div>
             {pillars.length === 0 ? <Missing what="pillar definitions" /> : (
-              <div style={{ flex: "0 1 540px", minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "28px" }}>
+              <div style={{ flex: "0 1 540px", minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "flex-start" /* top, so opening a rationale never moves the donut (2026-12-18) */, gap: "28px" }}>
                 {weighted.length > 0 && <WeightDonut pillars={pillars} />}
                 {/* each pillar's weight rationale opens under its row, like a procurement route's
                  * rationale on the country pages (artifact comment 2026-12-18); rows without one
