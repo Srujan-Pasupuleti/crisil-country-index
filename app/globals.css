@@ -2205,3 +2205,6 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 /* section intro text runs the full content width (user request 2026-12-18): the scorecards
    and rankings intros, the methodology intro, the country header summary */
 .i2 .cl-lead, .i2 #rankings .wrap > p, .i2 #rankings > p, .i2 .page-head-rest > p, .i2 #country-hero p { max-width: none !important; }
+/* hero headline: "Corporate Sourcing Index" on its own line (user request 2026-12-18) */
+.i2-hero-title { max-width: 980px; }
+.i2-hero-topic.is-line { display: block; }

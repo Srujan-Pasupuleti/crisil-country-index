@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Hero headline: "Corporate Sourcing Index" on its own line**, pushed straight to `main` at the user's
+  request. `HeroI2.tsx` (topic span is a block line), `.i2-hero-title` max-width 980px so line one fits.
 - **Pushed live** (user: "push it"): `preview` merged into `main` (full-width intro text).
 - **Section intro text runs the full content width** (branch `preview`; user request). Removed the
   64ch/60ch caps on the scorecards intro (`.cl-lead`), the rankings intro (`Rankings.tsx`), the methodology

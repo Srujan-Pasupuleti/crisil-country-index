@@ -41,8 +41,9 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
         {/* shorter copy, same meaning (user request 2026-12-15), two-tone like the reference:
             the key words dark, the connecting words grey, the index name in GRA blue */}
         <h1 id="hero-h" className="i2-hero-title">
-          {words("Benchmark")}{words("country readiness", "is-muted")}<br className="i2-br" />
-          {words("with the", "is-muted")}<span className="i2-hero-topic">{words(HERO_TOPIC)}</span>
+          {words("Benchmark")}{words("country readiness", "is-muted")}{words("with the", "is-muted")}
+          {/* the index name always on its own line (user request 2026-12-18) */}
+          <span className="i2-hero-topic is-line">{words(HERO_TOPIC)}</span>
         </h1>
         <p className="i2-hero-lead" data-i2-intro>
           See how well countries enable businesses to buy renewable power, across four pillars, with transparent scoring and public evidence.
