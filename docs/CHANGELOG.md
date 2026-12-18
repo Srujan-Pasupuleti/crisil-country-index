@@ -10,6 +10,7 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Pushed live** (user: "yes"): `preview` → `main` (navigation crash fix).
 - **Fix: "This page couldn't load" when leaving the home page on desktop** (branch `preview`; reported on
   Vercel). The hero's GSAP scroll pin wrapped `#hero` in a pin-spacer, so React's client navigation hit
   "insertBefore … not a child of this node". The hold is now CSS (`position: sticky` inside
