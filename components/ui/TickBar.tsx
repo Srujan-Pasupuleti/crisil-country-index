@@ -1,4 +1,5 @@
-import type { CSSProperties } from "react";
+"use client";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /** A score as a row of thin ticks (design refresh 2026-12-14, in place of plain filled bars):
  *  ticks up to the score are full height in the band's colour, the rest short and grey, and an
@@ -20,4 +21,21 @@ export function TickBar({ value, min = 0, max = 100, colour, ticks = 44, marker 
       ))}
     </span>
   );
+}
+
+/** A TickBar that fills its width with ticks on a fixed pitch (user, 2026-12-18): the strips and
+ *  the gaps between them match a reference bar however wide this one is. `pitch` is the distance
+ *  from one strip to the next, as in the 40-tick bars of the country page's pillar list. Until
+ *  measured (first paint, no JS) it shows `ticks` ticks. */
+export function FittedTickBar({ pitch = 7.62, ticks = 40, ...props }: Omit<Parameters<typeof TickBar>[0], "ticks"> & { pitch?: number; ticks?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [n, setN] = useState(ticks);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => { const w = e.contentRect.width; if (w > 0) setN(Math.max(10, Math.round((w - 3) / pitch) + 1)); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [pitch]);
+  return <span ref={ref} className="block w-full"><TickBar {...props} ticks={n} /></span>;
 }

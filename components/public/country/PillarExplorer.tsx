@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useState } from "react";
-import { TickBar } from "@/components/ui/TickBar";
+import { FittedTickBar, TickBar } from "@/components/ui/TickBar";
 import { fmtScore, pillarPoints } from "@/lib/bands";
 import { ArrowUpRight, ChevronDown } from "@/components/ui/icons";
 import type { KpiLevel } from "@/lib/types";
@@ -160,8 +160,8 @@ function Detail({ r, max, kpiScale, colour, compact = false }: { r: PillarRow; m
               <span className="band-chip" style={{ background: r.band.fill, color: r.band.ink }}>{r.band.label}</span>
             </p>
             {/* the same 3px strips on about the same pitch as the pillar list's bars (user, 2026-12-18):
-                more ticks across the wider bar, not wider ticks */}
-            <TickBar key={r.id} className="mt-3" value={r.score} max={max} colour={r.band.fill} marker={r.median} height={26} ticks={compact ? 40 : 116} />
+                the same pitch too, so the wider bar simply has more ticks */}
+            <div className="mt-3"><FittedTickBar key={r.id} value={r.score} max={max} colour={r.band.fill} marker={r.median} height={26} /></div>
             <p className="mt-2 flex flex-wrap gap-x-2 text-ui leading-[21px] text-muted num">
               <span>Index median:</span>
               {r.median != null && d != null

@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Country page: the big pillar bar now matches the list's strips and gaps** — new `FittedTickBar` (`components/ui/TickBar.tsx`) measures its width and fits ticks on the list bars' pitch (3px strips, ~7.6px apart), so a wider bar just has more ticks. `components/public/country/PillarExplorer.tsx`.
+
 - **Comparison table: no "/30" after the column names** (user request); the maximum stays in each cell's hover text and accessible name. `components/public/explorer/Rankings.tsx`, `app/globals.css`.
 
 - **Country page: the big pillar bar's strips are 3px like the pillar list's** (user: they were thicker again). The `.tickbar--scaled` rule widened each strip with the bar; it is removed and the wide bar has more ticks instead (116; 40 on phones). `components/public/country/PillarExplorer.tsx`, `app/globals.css`.
