@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Dark theme: white EnergyTag and TransitionZero logos.** Made from the coloured files (every pixel white, transparency kept), so all four collaborators show white with no plate in dark mode. `public/logos/*-white.png`, `lib/partners.ts`.
+
 - **Dark theme: white Equatorise and IEEFA logos.** Supplied by the user; trimmed and sized like the coloured versions (`public/logos/*-white.png`), shown with no plate in dark mode via a new `srcDark` field. `lib/partners.ts`, `components/public/PartnerLogoImage.tsx`, `app/globals.css`.
 
 - **Dark theme: white GRA logo in Partners.** The partners section shows the white, transparent GRA logo with no plate in dark mode, matching the hero and footer. `components/public/PartnerLogoImage.tsx`, `app/globals.css`.

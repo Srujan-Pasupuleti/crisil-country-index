@@ -27,10 +27,10 @@ export const PARTNER_GROUPS: PartnerGroup[] = [
   // the collaborators' logos, supplied by the user 2026-12-18 (white backgrounds made transparent,
   // trimmed, 120px tall); `h` sizes each by area so wide and compact marks look equally weighted
   { role: "In collaboration with", logos: [
-    { name: "EnergyTag", src: "/logos/energytag.png", h: 56 },
+    { name: "EnergyTag", src: "/logos/energytag.png", srcDark: "/logos/energytag-white.png", h: 56 },
     { name: "Equatorise", src: "/logos/equatorise.png", srcDark: "/logos/equatorise-white.png", h: 46 },
     { name: "Institute for Energy Economics and Financial Analysis", src: "/logos/ieefa.png", srcDark: "/logos/ieefa-white.png", h: 42 },
-    { name: "TransitionZero", src: "/logos/transitionzero.png", h: 38 },
+    { name: "TransitionZero", src: "/logos/transitionzero.png", srcDark: "/logos/transitionzero-white.png", h: 38 },
   ] },
   { role: PRODUCER.role, logos: [CRISIL_LOGO] },
 ];
