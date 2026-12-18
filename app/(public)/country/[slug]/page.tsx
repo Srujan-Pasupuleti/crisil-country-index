@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryDetail, getPublishedSnapshot, showSampleNotice, summarise } from "@/lib/data";
 import { getSiteSnapshot } from "@/lib/preview";
-import { allBands, bandFor, fmtScore, formatAsOf, formatAsOfShort } from "@/lib/bands";
+import { allBands, bandFor, fmtScore, formatAsOf, formatAsOfShort, pillarOutOf, pillarPoints } from "@/lib/bands";
 import type { Reference } from "@/lib/types";
 import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 import { CountrySkeleton } from "@/components/public/country/CountrySkeleton";
@@ -99,7 +99,9 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
       const d = Math.round(country.composite_score!) - Math.round(compositeMedian); // from the whole numbers shown
       parts.push(d === 0 ? `${country.name}'s overall score equals the index median` : `${country.name}'s overall score is ${fmtScore(Math.abs(d))} ${Math.abs(d) === 1 ? "point" : "points"} ${d > 0 ? "above" : "below"} the index median`);
     }
-    if (strongest && weakest) parts.push(`its highest pillar is ${strongest.name} (${fmtScore(me.scores[strongest.pillar_id])}) and its lowest ${weakest.name} (${fmtScore(me.scores[weakest.pillar_id])})`);
+    // pillars compared on their 0–100 scores (each out of a different maximum), shown in points (2026-12-18)
+    const ptsOf = (p: { pillar_id: string; weight: number | null }) => `${fmtScore(pillarPoints(me.scores[p.pillar_id], p.weight))}/${pillarOutOf(p.weight, meta.score_max)}`;
+    if (strongest && weakest) parts.push(`its strongest pillar is ${strongest.name} (${ptsOf(strongest)}) and its weakest ${weakest.name} (${ptsOf(weakest)})`);
     if (!parts.length) return scored.length ? `${country.name} has published scores on ${scored.length} of ${pillars.length} pillars.` : null;
     const t = parts.join("; ");
     return t.charAt(0).toUpperCase() + t.slice(1) + ".";
@@ -128,6 +130,7 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
     return {
       id: p.pillar_id, name: p.name, description: p.description ?? "",
       score: sc?.score ?? null, median: medians[p.pillar_id] ?? null,
+      weight: p.weight, outOf: pillarOutOf(p.weight, meta.score_max),
       band: b ? { label: b.label, min: b.min, max: b.max, fill: b.fill, ink: b.ink } : null,
       rationale: sc?.rationale ?? "",
       references: (sc?.references ?? []).map((r: Reference) => ({ title: r.title, publisher: r.publisher, date: fmtDate(r.published_date), url: safeUrl(r.url) })),

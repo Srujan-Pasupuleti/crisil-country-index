@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { allBands, bandFor, formatAsOf } from "@/lib/bands";
+import { allBands, bandFor, formatAsOf, pillarOutOf, pillarPoints } from "@/lib/bands";
 import { compareRanks, ranksOn, type RankChange } from "@/lib/ranking";
 import { ChevronDown, SortArrows } from "@/components/ui/icons";
 import { Select } from "@/components/ui/Select";
@@ -48,10 +48,18 @@ export function Rankings() {
   const pendingJump = useRef<string | null>(null);
   const restoreY = useRef<number | null>(null);
 
+  // `outOf`: pillars score out of their share of the overall score (pillarOutOf, 2026-12-18)
   const columns = [
-    ...pillars.map((p) => ({ key: p.pillar_id, label: p.name })),
-    ...(meta.show_composite ? [{ key: COMPOSITE, label: "Overall Score" }] : []),
+    ...pillars.map((p) => ({ key: p.pillar_id, label: p.name, outOf: pillarOutOf(p.weight, meta.score_max) })),
+    ...(meta.show_composite ? [{ key: COMPOSITE, label: "Overall Score", outOf: meta.score_max }] : []),
   ];
+  const weightOf = (key: string) => (key === COMPOSITE ? null : pillars.find((p) => p.pillar_id === key)?.weight ?? null);
+  const outOfKey = (key: string) => (key === COMPOSITE ? meta.score_max : pillarOutOf(weightOf(key), meta.score_max));
+  /** A score as shown: a pillar's in points out of its share, the overall score as it is. */
+  const disp = (key: string, v: number) => (key === COMPOSITE ? v : pillarPoints(v, weightOf(key)));
+  /** A band's range on the active measure's own scale (a pillar's bands in its points). */
+  const bandRange = (b: { min: number; max: number }) => measure === COMPOSITE ? `${b.min}–${b.max}`
+    : `${Math.round(disp(measure, b.min))}–${b.max >= meta.score_max ? outOfKey(measure) : Math.round(disp(measure, b.max + 1)) - 1}`;
   const scoreOf = (c: SummaryCountry, key: string) => (key === COMPOSITE ? c.composite_score : c.scores[key] ?? null);
   const searched = useMemo(() => (sel.length ? countries.filter((c) => sel.includes(c.country_id)) : countries), [countries, sel]);
   const selKey = [...sel].sort().join(",");
@@ -167,7 +175,7 @@ export function Rankings() {
   };
   const deltaOf = (c: SummaryCountry, key: string): number | null => {
     const v = scoreOf(c, key), pv = prevScoreOf(c, key);
-    return v == null || pv == null ? null : Number(whole(v)) - Number(whole(pv));
+    return v == null || pv == null ? null : Number(whole(disp(key, v))) - Number(whole(disp(key, pv)));
   };
   const scoreCell = (c: SummaryCountry, key: string, label: string, composite = false) => {
     const v = scoreOf(c, key);
@@ -175,12 +183,13 @@ export function Rankings() {
     const b = bandFor(v, meta.score_bands);
     // a softly tinted chip: the number is the content, the band only tints it (named in
     // the shared legend above, in the hover title and in the accessible name)
-    const chip = <ScoreChipCell value={whole(v)} fill={b.fill} ink={b.ink} composite={composite} />;
-    const hint = `${label}: ${whole(v)} · ${b.label} (${b.min}–${b.max})`;
-    if (key === COMPOSITE) return <span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, overall score ${whole(v)}, ${b.label} band`} role="img">{chip}</span>;
+    const n = whole(disp(key, v)), of = outOfKey(key);
+    const chip = <ScoreChipCell value={n} fill={b.fill} ink={b.ink} composite={composite} />;
+    const hint = `${label}: ${n}/${of} · ${b.label}`;
+    if (key === COMPOSITE) return <span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, overall score ${n} out of ${of}, ${b.label} band`} role="img">{chip}</span>;
     return (
       <button type="button" onClick={(e) => openScore(c.country_id, key, e.currentTarget)} title={`${hint}. Select for rationale and sources`}
-        aria-label={`${c.name}, ${label}: ${whole(v)}, ${b.label} band. Open rationale and sources`}
+        aria-label={`${c.name}, ${label}: ${n} out of ${of}, ${b.label} band. Open rationale and sources`}
         data-active={activeScore?.countryId === c.country_id && activeScore.pillarId === key ? "" : undefined}
         className="score-cell flex px-1 py-0.5">{chip}</button>
     );
@@ -255,7 +264,7 @@ export function Rankings() {
           onChange={(v) => setBands(v === "all" ? null : new Set([Number(v)]))} className="col-span-10 min-w-0 [&>span]:sr-only lg:w-auto lg:[&>span]:not-sr-only [&>button]:lg:w-[200px]"
           options={[
             { value: "all", label: "All levels", meta: `${bandCounts.reduce((t, n) => t + n, 0)}` },
-            ...bands.map((b, i) => ({ value: String(i), label: b.label, hint: `${b.min}–${b.max}`, swatch: b.fill, meta: `${bandCounts[i]}`, disabled: bandCounts[i] === 0 })),
+            ...bands.map((b, i) => ({ value: String(i), label: b.label, hint: bandRange(b), swatch: b.fill, meta: `${bandCounts[i]}`, disabled: bandCounts[i] === 0 })),
             ...(filterBand && singleBand == null ? [{ value: "multi", label: "Several levels", disabled: true }] : []),
           ]} />
         <Select label="Sort by" value={measure} minMenuWidth={240} className="col-span-10 min-w-0 [&>span]:sr-only lg:w-auto lg:[&>span]:not-sr-only [&>button]:lg:w-[230px]"
@@ -277,7 +286,7 @@ export function Rankings() {
         {bands.map((b) => (
           <li key={b.label} className="flex shrink-0 items-center gap-1.5 max-[359px]:gap-1">
             <span aria-hidden className="legend-chip" style={{ "--chip": b.fill } as React.CSSProperties} />
-            <span className="text-ink-2">{b.label}</span><span className="text-muted num">{b.min}–{b.max}</span>
+            <span className="text-ink-2">{b.label}</span><span className="text-muted num">{bandRange(b)}</span>
           </li>
         ))}
       </ul>
@@ -336,7 +345,7 @@ export function Rankings() {
                   <th key={col.key} scope="col" aria-sort={ariaSort(col.key)} className={`px-1 pb-2 text-left align-bottom ${col.key === COMPOSITE ? "composite-col" : ""}`}>
                     <button type="button" onClick={() => sortBy(col.key)} className={`sort-btn group/s inline-flex items-end gap-1 pl-1 text-left text-caption leading-tight ${sortedCol === col.key ? "is-sorted font-semibold text-ink" : "font-semibold text-ink-2 hover:text-ink"}`}>
                       {/* --hc: the longer line of the label's best two-line split, so every header wraps to two lines (Ideation 2, 2026-12-15) */}
-                      <span className="th-label" style={{ "--hc": twoLineWidth(col.label) + 1 } as React.CSSProperties}>{col.label}</span>
+                      <span className="th-label" style={{ "--hc": twoLineWidth(`${col.label} /${col.outOf}`) + 1 } as React.CSSProperties}>{col.label} <span className="th-outof">/{col.outOf}</span></span>
                       <ChevronDown size={13} className={`mb-px shrink-0 transition-transform ${sortedCol === col.key ? "text-ink" : "text-transparent group-hover/s:text-muted"} ${sortedCol === col.key && dir === "asc" ? "rotate-180" : ""}`} />
                       <span className="sr-only">{sortedCol === col.key ? `, sorted ${dir === "desc" ? "highest first" : "lowest first"}. Select to reverse` : ". Select to sort by this"}</span>
                     </button>
@@ -377,8 +386,8 @@ export function Rankings() {
                   <div className="flex items-center gap-2 py-2.5 pr-1">
                     {SHOW_RANKS && mode === "ranked" && <span className="w-8 shrink-0 text-right text-small text-muted num">{ranks.get(c.country_id) ?? "–"}</span>}
                     <Link href={`/country/${c.slug}`} onClick={remember} className="tap min-w-0 flex-1 pl-1 text-body font-semibold leading-snug text-ink">{c.name}</Link>
-                    <span className="shrink-0" title={b ? `${b.label} (${b.min}–${b.max})` : undefined}>
-                      {v != null && b ? <><ScoreChipCell value={whole(v)} fill={b.fill} ink={b.ink} composite={measure === COMPOSITE} /><span className="sr-only">, {b.label} band</span></> : <span className="text-caption text-muted">Not available</span>}
+                    <span className="shrink-0" title={b && v != null ? `${whole(disp(measure, v))}/${outOfKey(measure)} · ${b.label}` : undefined}>
+                      {v != null && b ? <><ScoreChipCell value={whole(disp(measure, v))} fill={b.fill} ink={b.ink} composite={measure === COMPOSITE} /><span className="sr-only"> out of {outOfKey(measure)}, {b.label} band</span></> : <span className="text-caption text-muted">Not available</span>}
                     </span>
                     <button type="button" aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} ${c.name} pillar scores`} onClick={() => setExpanded(open ? null : c.country_id)} className="grid size-11 shrink-0 place-items-center text-muted">
                       <ChevronDown size={16} className={open ? "rotate-180" : ""} />

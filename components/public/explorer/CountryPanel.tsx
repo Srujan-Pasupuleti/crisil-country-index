@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { bandFor, fmtKpi, fmtScore } from "@/lib/bands";
+import { bandFor, fmtKpi, fmtScore, pillarOutOf, pillarPoints } from "@/lib/bands";
 import { flagOf } from "@/lib/flag";
 import { ArrowRight, Close } from "@/components/ui/icons";
 import { kpiScoreLabel } from "@/components/public/country/KpiBreakdown";
@@ -79,7 +79,7 @@ export function CountryPanel({ view }: { view: "globe" | "flat" }) {
         <div className="mt-5 flex min-h-[97px] items-center gap-5 border-y border-line py-5">
           {primary != null && band ? (
             <>
-              <span className="text-display font-semibold leading-[.9] tracking-[-0.04em] text-ink num">{fmtScore(primary)}</span>
+              <span className="text-display font-semibold leading-[.9] tracking-[-0.04em] text-ink num">{fmtScore(pillar ? pillarPoints(primary, pillar.weight) : primary)}<span className="text-heading-s font-normal tracking-normal text-muted">/{pillar ? pillarOutOf(pillar.weight, meta.score_max) : meta.score_max}</span></span>
               <span className="min-w-0 leading-tight">
                 <span className="block label text-muted">{primaryLabel}</span>
                 <span className="mt-1.5 inline-flex items-center gap-2 text-lead font-semibold text-ink">
@@ -138,11 +138,11 @@ export function CountryPanel({ view }: { view: "globe" | "flat" }) {
                   <li key={p.pillar_id}>
                     {/* the whole row opens the rationale drawer */}
                     <button type="button" onClick={(e) => openScore(c.country_id, p.pillar_id, e.currentTarget)}
-                      aria-label={`${p.name}: ${v != null && b ? `${fmtScore(v)}, ${b.label}` : "not available"}. Open rationale and sources`}
+                      aria-label={`${p.name}: ${v != null && b ? `${fmtScore(pillarPoints(v, p.weight))} out of ${pillarOutOf(p.weight, meta.score_max)}, ${b.label}` : "not available"}. Open rationale and sources`}
                       className="group -mx-2 grid w-[calc(100%+16px)] grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-2 px-2 py-2.5 text-left transition-colors hover:bg-sunken">
                       <span className="truncate text-ui text-ink-2 group-hover:text-ink">{p.name}</span>
                       {v != null && b
-                        ? <span className="text-ui font-semibold text-ink num">{fmtScore(v)}<span className="ml-1.5 text-caption font-normal text-muted">{b.label}</span></span>
+                        ? <span className="text-ui font-semibold text-ink num">{fmtScore(pillarPoints(v, p.weight))}<span className="font-normal text-muted">/{pillarOutOf(p.weight, meta.score_max)}</span><span className="ml-1.5 text-caption font-normal text-muted">{b.label}</span></span>
                         : <span className="text-caption text-muted">Not available</span>}
                       <span className="col-span-2 h-[3px] bg-[var(--line)]" aria-hidden>
                         {v != null && b && <span className="block h-full transition-[width] duration-500" style={{ width: pct(v), background: b.fill, boxShadow: "inset 0 0 0 .5px rgb(0 0 0 / .18)" }} />}

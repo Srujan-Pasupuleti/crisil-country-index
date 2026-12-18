@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { bandFor, fmtScore } from "@/lib/bands";
+import { bandFor, fmtScore, pillarOutOf, pillarPoints } from "@/lib/bands";
 import { flagOf } from "@/lib/flag";
 import { COMPOSITE, ranksOn } from "@/lib/ranking";
 import { TickBar } from "@/components/ui/TickBar";
@@ -75,9 +75,6 @@ export function CountryListView() {
     return m;
   }, [pillars, countries]);
   const c = list.find((x) => x.country_id === chosen) ?? list[0];
-  const weighted = ordered.filter((p) => p.weight != null);
-  const asShare = weighted.length > 0 && Math.abs(weighted.reduce((t, p) => t + p.weight!, 0) - 1) < 0.001;
-  const fmtWeight = (w: number | null) => (w == null ? null : asShare ? `${Math.round(w * 1000) / 10}%` : String(w));
   if (!c) return null;
 
   const comp = c.composite_score;
@@ -143,18 +140,21 @@ export function CountryListView() {
         </div>
 
         {ordered.map((p, i) => {
-          const v = c.scores[p.pillar_id], b = v != null ? bandFor(v, meta.score_bands) : null, w = fmtWeight(p.weight), md = medians.get(p.pillar_id) ?? null;
+          // points out of the pillar's share of the overall score (2026-12-18); the bar and band
+          // still read the 0–100 score, so its length and colour are unchanged
+          const v = c.scores[p.pillar_id], b = v != null ? bandFor(v, meta.score_bands) : null, md = medians.get(p.pillar_id) ?? null;
+          const pts = v != null ? pillarPoints(v, p.weight) : null, of = pillarOutOf(p.weight, meta.score_max);
           return (
             <div key={p.pillar_id} className="cl-card cl-tile" style={{ "--d": 2 + i } as React.CSSProperties}>
               <p className="cl-tile-name">{p.name}</p>
               <div className="cl-tile-row">
-                <p className="cl-tile-score num"><CountUp value={v} run={run} armed={armed} /><span>/{meta.score_max}</span></p>
+                <p className="cl-tile-score num"><CountUp value={pts} run={run} armed={armed} /><span>/{of}</span></p>
                 <span className="cl-bar-level">{b && <span aria-hidden className="cl-band-dot" style={{ background: b.fill }} />}{b ? b.label : "No score"}</span>
               </div>
               <TickBar key={`${c.country_id}-${run}`} value={armed ? 0 : v} colour={b?.fill} marker={md} height={30} ticks={40} />
               <div className="cl-bar-under">
-                <span className="cl-meta">{w ? `Weight ${w}` : ""}</span>
-                {md != null && <span className="cl-meta"><span aria-hidden className="cl-median-key" />Index median {fmtScore(md)}</span>}
+                <span className="cl-meta" />
+                {md != null && <span className="cl-meta"><span aria-hidden className="cl-median-key" />Index median {fmtScore(pillarPoints(md, p.weight))}</span>}
               </div>
             </div>
           );

@@ -13,7 +13,7 @@ import { MapControls, WheelHint, tween, useWheelZoom } from "./MapControls";
 import { Skel } from "@/components/ui/Skeleton";
 import type { MapRegion } from "@/lib/map-scope";
 
-export type MapItem = { id: string; iso: string; name: string; value: number | null; rank: number };
+export type MapItem = { id: string; iso: string; name: string; value: number | null; shown?: string; rank: number };
 
 const MAX_K = 12, PAD = 16;
 const SMALL = smallStates as unknown as Record<string, [number, number]>;
@@ -329,7 +329,7 @@ export function WorldMap({ ref, items, bands, activeBands, selectedId, onSelect,
           {!neutral && (
             <p className="mt-0.5 whitespace-nowrap text-caption text-muted">
               {hover.item.value != null
-                ? (() => { const b = bandFor(hover.item.value, bands); return <><span className="font-semibold text-ink num">{fmtScore(hover.item.value)}</span> · {b.label}</>; })()
+                ? (() => { const b = bandFor(hover.item.value, bands); return <><span className="font-semibold text-ink num">{hover.item.shown ?? fmtScore(hover.item.value)}</span> · {b.label}</>; })()
                 : "No score"}
             </p>
           )}

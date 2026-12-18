@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { allBands, bandFor, fmtScore } from "@/lib/bands";
+import { allBands, bandFor, fmtScore, pillarOutOf, pillarPoints } from "@/lib/bands";
 import type { CountryDetail } from "@/lib/data";
 import { KpiBreakdown } from "@/components/public/country/KpiBreakdown";
 import { pillarColour } from "@/components/ui/WeightPie";
@@ -57,6 +57,10 @@ export function ScoreDrawer({ target, onClose, onNavigate }: {
   const next = pi >= 0 && pi < pillars.length - 1 ? pillars[pi + 1] : null;
   const { score_min: lo, score_max: hi } = summary.meta;
   const pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
+  // the pillar in points out of its share of the overall score (2026-12-18); the scale bar and
+  // band still read the 0–100 score
+  const outOf = pillar ? pillarOutOf(pillar.weight, hi) : hi;
+  const ptsRange = (b: { min: number; max: number }) => `${Math.round(pillarPoints(b.min, pillar?.weight))}–${b.max >= hi ? outOf : Math.round(pillarPoints(b.max + 1, pillar?.weight)) - 1}`;
   // leaving for the profile: let the rankings remember how they were being browsed
   const remember = () => window.dispatchEvent(new Event("rankings:remember"));
 
@@ -79,12 +83,12 @@ export function ScoreDrawer({ target, onClose, onNavigate }: {
               <>
                 {/* the score, its band and range, then where it sits on the full scale */}
                 <div className="flex items-end gap-4 border-t border-line pt-5">
-                  <span className="text-display font-semibold leading-[.9] tracking-[-0.03em] text-ink num">{fmtScore(value)}</span>
+                  <span className="text-display font-semibold leading-[.9] tracking-[-0.03em] text-ink num">{fmtScore(pillarPoints(value, pillar.weight))}<span className="text-heading-s font-normal tracking-normal text-muted">/{outOf}</span></span>
                   <span className="pb-1 leading-tight">
                     <span className="flex items-center gap-2 text-lead font-semibold text-ink">
                       <span aria-hidden className="score-chip inline-block h-3.5 w-5" style={{ "--chip": band.fill } as React.CSSProperties} />{band.label}
                     </span>
-                    <span className="mt-1 block text-caption text-muted num">{band.min}–{band.max} band · scale {lo}–{hi}</span>
+                    <span className="mt-1 block text-caption text-muted num">{ptsRange(band)} band · scale {lo}–{outOf}</span>
                   </span>
                 </div>
                 <div className="relative mt-5" aria-hidden>
@@ -94,7 +98,7 @@ export function ScoreDrawer({ target, onClose, onNavigate }: {
                     ))}
                   </div>
                   <span className="absolute -top-1 h-3.5 w-[3px] -translate-x-1/2 bg-ink ring-2 ring-bg" style={{ left: `${pct(value)}%` }} />
-                  <div className="mt-1.5 flex justify-between text-caption text-muted num"><span>{lo}</span><span>{hi}</span></div>
+                  <div className="mt-1.5 flex justify-between text-caption text-muted num"><span>{lo}</span><span>{outOf}</span></div>
                 </div>
               </>
             ) : (

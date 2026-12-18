@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Pillar scores shown as points out of each pillar's share of 100** (user: pillar values are not weightages but parts of a score out of 100; e.g. India 23/30 on policy and regulation). New `pillarOutOf`/`pillarPoints` in `lib/bands.ts`; stored scores, bands, colours and bars are unchanged (0–100 per pillar). Updated: the comparison table (cells, headers "/30", hints, band ranges, change column, phone list), the feature card's pillar tiles (and their medians; the "Weight" line dropped), the globe/map hover, the country panel and score drawer, the country page (pillar list, detail, medians, takeaway now "strongest/weakest … (21/25)"), and the methodology (pillar list "30 pts", "30 of the overall 100 points", the scoring steps — the overall score is the sum of the pillar scores — and the bands as a share of the maximum). Rounded pillar points can differ by 1 from the rounded overall score.
+
 - **Reverted the equal pillar columns** — the user preferred the earlier widths, which follow each label. `components/public/explorer/Rankings.tsx`.
 
 - **Comparison table: removed the vertical divider** after the "Change vs. previous" column (user request). `app/globals.css`.

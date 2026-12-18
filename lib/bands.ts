@@ -53,6 +53,13 @@ export function allBands(bands: ScoreBand[]): Band[] {
 /** Scores (0–100) are shown as whole numbers everywhere on the public site; ranks, bands and
  *  comparisons still use the exact score. */
 export const fmtScore = (n: number) => String(Math.round(n));
+/** Pillar scores are shown as points out of the pillar's share of the overall score (user,
+ *  2026-12-18): a pillar weighted 30% scores out of 30, so the pillars add up to the overall
+ *  score out of 100 (India: 23/30 on policy and regulation). Scores are stored 0–100 per pillar
+ *  (bands, colours and bars still use that); these convert for display. Without a weight a
+ *  pillar keeps the full scale. */
+export const pillarOutOf = (weight: number | null | undefined, max: number) => (weight != null ? Math.round(weight * max) : max);
+export const pillarPoints = (v: number, weight: number | null | undefined) => (weight != null ? v * weight : v);
 /** KPI scores (the 1–5 scale, often a route average such as 4.2) keep one decimal. */
 export const fmtKpi = (n: number) => { const r = Math.round(n * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
 

@@ -13,7 +13,7 @@ import { GlobeAtmos } from "./GlobeAtmos";
 import { MapControls, WheelHint, tween, useWheelZoom } from "./MapControls";
 import { MAP_SCOPE } from "@/lib/map-scope";
 
-export type GlobeItem = { id: string; iso: string; name: string; value: number | null };
+export type GlobeItem = { id: string; iso: string; name: string; value: number | null; shown?: string };
 export type GlobeMode = "intro" | "explore";
 /** Where a geographic view is looking, shared when switching between globe and flat map. */
 export type GeoFocus = { ll: [number, number]; zoom: number };
@@ -465,7 +465,7 @@ export function Globe({ ref, items, bands, neutral, activeBands, selectedId, onS
           {!neutral && (
             <p className="mt-0.5 whitespace-nowrap text-caption text-muted">
               {hover.item.value != null
-                ? (() => { const b = bandFor(hover.item.value, bands); return <><span className="font-semibold text-ink num">{fmtScore(hover.item.value)}</span> · {b.label}</>; })()
+                ? (() => { const b = bandFor(hover.item.value, bands); return <><span className="font-semibold text-ink num">{hover.item.shown ?? fmtScore(hover.item.value)}</span> · {b.label}</>; })()
                 : "No score"}
             </p>
           )}

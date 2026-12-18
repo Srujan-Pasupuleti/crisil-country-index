@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { allBands, bandFor } from "@/lib/bands";
+import { allBands, bandFor, fmtScore, pillarOutOf, pillarPoints } from "@/lib/bands";
 import { ArrowDown, Close, GlobeIcon, MapIcon, PanelRight } from "@/components/ui/icons";
 import { CountryCombobox } from "../CountryCombobox";
 import { enterExplorer } from "../hero/enter-explorer";
@@ -40,7 +40,7 @@ type View = "globe" | "flat";
  *  half-globe and this one is simply in the flow. */
 export function ExploreWorkspace({ layout = "list" }: { layout?: "list" | "map" }) {
   const isList = layout === "list";
-  const { summary, selectedId, select, valueOf, rankOf, measureLabel, overview, bandFilter, toggleBand, clearBands } = useExplorer();
+  const { summary, selectedId, select, valueOf, rankOf, measure, measureLabel, overview, bandFilter, toggleBand, clearBands } = useExplorer();
   const { meta, countries } = summary;
   const bands = allBands(meta.score_bands);
   const [view, setView] = useState<View>(REGIONAL ? "flat" : "globe");
@@ -63,8 +63,13 @@ export function ExploreWorkspace({ layout = "list" }: { layout?: "list" | "map" 
   const mapRef = useRef<GeoViewHandle>(null);
 
   const items: MapItem[] = useMemo(
-    () => countries.map((c) => ({ id: c.country_id, iso: c.iso_code, name: c.name, value: valueOf(c), rank: rankOf(c.country_id) })),
-    [countries, valueOf, rankOf],
+    () => {
+      // the hover label: a pillar in points out of its share of the overall score (2026-12-18)
+      const p = summary.pillars.find((x) => x.pillar_id === measure);
+      const shownOf = (v: number | null) => (v == null ? undefined : p ? `${fmtScore(pillarPoints(v, p.weight))}/${pillarOutOf(p.weight, meta.score_max)}` : fmtScore(v));
+      return countries.map((c) => { const v = valueOf(c); return { id: c.country_id, iso: c.iso_code, name: c.name, value: v, shown: shownOf(v), rank: rankOf(c.country_id) }; });
+    },
+    [countries, valueOf, rankOf, measure, summary.pillars, meta.score_max],
   );
   const globeItems: GlobeItem[] = items;
   const missing = items.filter((i) => i.value == null).length;

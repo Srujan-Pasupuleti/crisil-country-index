@@ -6,7 +6,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { getSiteSnapshot } from "@/lib/preview";
 import { showSampleNotice } from "@/lib/data";
-import { allBands, formatAsOfShort, countWord, dashRanges } from "@/lib/bands";
+import { allBands, formatAsOfShort, countWord, dashRanges, pillarOutOf } from "@/lib/bands";
 import { Prose } from "@/components/public/Prose";
 import { NotPublished } from "@/components/public/NotPublished";
 import { SectionNav } from "@/components/public/methodology/SectionNav";
@@ -57,8 +57,6 @@ export default async function MethodologyPage() {
   const periodShort = formatAsOfShort(meta.as_of); // compact labels: "Nov 2026"; sentences keep "November 2026"
   const sample = showSampleNotice(meta);
   const weighted = pillars.filter((x) => x.weight != null);
-  // weights published as fractions of 1 read better as percentages; anything else is shown as published
-  const asShare = weighted.length > 0 && Math.abs(weighted.reduce((t, x) => t + x.weight!, 0) - 1) < 0.001;
   const span = meta.score_max - meta.score_min;
 
   return (
@@ -132,7 +130,9 @@ export default async function MethodologyPage() {
                         </span>
                         {weighted.length > 0 && (
                           <span className="text-body font-semibold text-ink num" style={{ flexShrink: 0 }}>
-                            <span className="sr-only">Weight </span>{x.weight == null ? <span className="text-muted">—</span> : asShare ? `${Math.round(x.weight * 1000) / 10}%` : x.weight}
+                            {/* the pillar's maximum points out of the overall score's 100 (2026-12-18: "not weightages
+                             * but a score out of 100") */}
+                            {x.weight == null ? <span className="text-muted">—</span> : <>{pillarOutOf(x.weight, meta.score_max)}<span className="text-ui font-normal text-muted"> pts</span><span className="sr-only"> out of {meta.score_max}</span></>}
                           </span>
                         )}
                       </>
@@ -144,7 +144,7 @@ export default async function MethodologyPage() {
                             <summary className="weight-row">
                               <ChevronRight size={14} className="weight-caret" />{row}
                             </summary>
-                            <p className="weight-why text-ui leading-relaxed text-ink-2"><span className="sr-only">Why this weight: </span>{x.weight_rationale}</p>
+                            <p className="weight-why text-ui leading-relaxed text-ink-2"><span className="sr-only">Why this share: </span>{x.weight_rationale}</p>
                           </details>
                         ) : <div className="weight-row">{row}</div>}
                       </li>
@@ -171,7 +171,9 @@ export default async function MethodologyPage() {
 
         <Section id="bands">
           <p className="text-body leading-[1.75] text-ink-2 num">
-            {meta.show_composite ? "Pillar and overall scores" : "Pillar scores"} run from {meta.score_min} to {meta.score_max} and fall into {countWord(bands.length)} readiness bands.
+            {meta.show_composite
+              ? <>The overall score runs from {meta.score_min} to {meta.score_max}. Each pillar scores out of its share of that total ({joinList(weighted.map((x) => `${x.name} ${pillarOutOf(x.weight, meta.score_max)}`))}), so the pillar scores add up to the overall score. A score falls into one of {countWord(bands.length)} readiness bands by its share of the maximum:</>
+              : <>Pillar scores run from {meta.score_min} to {meta.score_max} and fall into {countWord(bands.length)} readiness bands.</>}
           </p>
           {/* Figma 24:72075: one block per band, widths in proportion to each band's range, the
            * band's own fill with its ink (dark on light bands, white on deep ones) */}
@@ -180,7 +182,7 @@ export default async function MethodologyPage() {
               <li key={b.label} className="flex h-14 min-w-0 flex-col justify-center px-3"
                 style={{ flex: `${span > 0 ? b.max - b.min + 1 : 1} 1 0%`, background: b.fill, color: b.ink }}>
                 <span className="truncate text-ui font-semibold leading-[21px]">{b.label}</span>
-                <span className="truncate text-caption leading-[18px] num">{b.min}–{b.max}</span>
+                <span className="truncate text-caption leading-[18px] num">{b.min}–{b.max}{meta.show_composite && weighted.length > 0 ? "%" : ""}</span>
               </li>
             ))}
           </ul>
@@ -208,7 +210,6 @@ export default async function MethodologyPage() {
               return { score, head: i >= 0 && anchored[i].label ? `${score} (${anchored[i].label})` : String(score), key: i >= 0 ? KEYS[i] : null };
             });
             const grid = { "--cols": cols.length } as CSSProperties;
-            const pct = (w: number) => (asShare ? `${Math.round(w * 1000) / 10}%` : String(w));
             return (
               <div className="flex flex-col gap-8">
                 {/* no note: "How scores are calculated" already says how the scale works (2026-12-14) */}
@@ -237,7 +238,7 @@ export default async function MethodologyPage() {
                         {pl.weight != null && (
                           <div className="flex shrink-0 items-center gap-2">
                             {weighted.length > 1 && <PillarShareBar pillars={pillars} current={pi} />}
-                            <p className="text-small leading-[1.5] text-ink-2 num">{pct(pl.weight)} of the overall score</p>
+                            <p className="text-small leading-[1.5] text-ink-2 num">{pillarOutOf(pl.weight, meta.score_max)} of the overall {meta.score_max} points</p>
                           </div>
                         )}
                       </summary>
@@ -361,8 +362,10 @@ function ScoreSteps({ p }: { p: NonNullable<Awaited<ReturnType<typeof getSiteSna
   const steps = [
     { Icon: FadersHorizontal, title: "Indicator scores",
       text: scale ? `Each indicator is scored in whole numbers from ${scale.min} to ${scale.max}${anchors}; the scores between them fall between those descriptions. A score of 0 means the route or measure is not available in that market and counts as 0; routes that do not apply are left out.` : "Each indicator is scored against defined anchors." },
-    { Icon: Stack, title: "Pillar scores", text: `A pillar score is the weighted average of its indicator scores, expressed on a scale of ${meta.score_max}.` },
-    ...(meta.show_composite ? [{ Icon: GlobeGrid, title: "Overall Score", text: `The overall score is the weighted average of the pillar scores, expressed on a scale of ${meta.score_max}.` }] : []),
+    { Icon: Stack, title: "Pillar scores", text: meta.show_composite
+      ? `A pillar score is the weighted average of its indicator scores, expressed in points out of the pillar's share of the overall ${meta.score_max} (for example, out of 30 for a pillar worth 30).`
+      : `A pillar score is the weighted average of its indicator scores, expressed on a scale of ${meta.score_max}.` },
+    ...(meta.show_composite ? [{ Icon: GlobeGrid, title: "Overall Score", text: `The overall score is the sum of the pillar scores, out of ${meta.score_max}.` }] : []),
   ];
   return (
     <div>
@@ -448,7 +451,7 @@ function WeightDonut({ pillars }: { pillars: { pillar_id: string; name: string; 
           ))}
         </g>
         <text x="50%" y="47%" textAnchor="middle" style={{ fill: "var(--ink)", fontSize: 24, fontWeight: 600 }}>{pillars.length}</text>
-        <text x="50%" y="59%" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>weighted pillars</text>
+        <text x="50%" y="59%" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>pillars</text>
       </svg>
     </figure>
   );

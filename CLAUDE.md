@@ -115,8 +115,11 @@ load-bearing subset that must never be silently violated.
   *One exception, at the user's choice (2026-11-27):* the home-page hero headlines (all four
   versions) say "Corporate Sourcing Index" from `components/public/hero/topic.ts`, not a
   topic derived from the index name; everything else still shows `meta.index_name`.
-- **Agreed with the client:** pillars/composite shown 0–100 (pillar = KPI average
-  ÷ 5 × 100); bands Low 0–39 / Moderate 40–69 / High 70–100 (placeholder until
+- **Agreed with the client:** pillars/composite stored 0–100 (pillar = KPI average
+  ÷ 5 × 100). *Shown (user, 2026-12-18):* the overall score out of 100, each pillar in points
+  out of its share of it (30% pillar → out of 30; India 23/30), so the pillars add up to the
+  overall score — `pillarOutOf`/`pillarPoints` in `lib/bands.ts`; bands, colours and bars still
+  use the 0–100 value (band = share of the maximum); bands Low 0–39 / Moderate 40–69 / High 70–100 (placeholder until
   Crisil sets them); a KPI with no score is *not assessed* — excluded and its
   pillar's other weights scaled up, never counted as zero (the client's sheet
   scored it 0); scores off the 1/3/5 levels are warnings, not errors.

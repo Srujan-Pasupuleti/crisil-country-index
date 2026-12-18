@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useState } from "react";
 import { TickBar } from "@/components/ui/TickBar";
-import { fmtScore } from "@/lib/bands";
+import { fmtScore, pillarPoints } from "@/lib/bands";
 import { ArrowUpRight, ChevronDown } from "@/components/ui/icons";
 import type { KpiLevel } from "@/lib/types";
 import { KpiBreakdown, type KpiView } from "./KpiBreakdown";
@@ -9,7 +9,10 @@ import { pillarColour } from "@/components/ui/WeightPie";
 
 export type PillarRow = {
   id: string; name: string; description: string;
-  score: number | null; median: number | null;
+  score: number | null; median: number | null;   // 0–100, as stored (bars, bands)
+  /** shown as points out of the pillar's share of the overall score (2026-12-18): `weight` is
+   *  the pillar's share (0–1), `outOf` its maximum (30 for a 30% pillar) */
+  weight: number | null; outOf: number;
   band: { label: string; min: number; max: number; fill: string; ink: string } | null;
   rationale: string;
   references: { title: string; publisher: string; date: string | null; url: string | null }[];
@@ -18,7 +21,9 @@ export type PillarRow = {
 export type KpiScale = { levels: KpiLevel[]; min?: number; max: number };
 type Band = { label: string; min: number; max: number; fill: string; ink?: string };
 
-const diffOf = (r: PillarRow) => (r.score != null && r.median != null ? Math.round(r.score) - Math.round(r.median) : null); // from the whole numbers shown
+/** a 0–100 value as the points shown for this pillar */
+const pts = (r: PillarRow, v: number) => pillarPoints(v, r.weight);
+const diffOf = (r: PillarRow) => (r.score != null && r.median != null ? Math.round(pts(r, r.score)) - Math.round(pts(r, r.median)) : null); // from the whole numbers shown
 const signed = (d: number) => `${d > 0 ? "+" : d < 0 ? "−" : "±"}${fmtScore(Math.abs(d))}`;
 
 /** Pillar performance and its assessments in one place. The chart is the navigation:
@@ -49,7 +54,7 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
   const toggle = (id: string) => setExpanded((o) => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
   const label = (r: PillarRow) => r.score == null || !r.band ? `${r.name}: not scored`
-    : `${r.name}: ${fmtScore(r.score)} out of ${max}, ${r.band.label}${r.median != null ? `; index median ${fmtScore(r.median)}, ${signed(diffOf(r)!)}` : ""}`;
+    : `${r.name}: ${fmtScore(pts(r, r.score))} out of ${r.outOf}, ${r.band.label}${r.median != null ? `; index median ${fmtScore(pts(r, r.median))}, ${signed(diffOf(r)!)}` : ""}`;
 
   // the row's visual content (Figma "Frame 166"): name and score, then a thin bar filled to
   // the score in the band's colour, with a 2px ink line at the pillar's index median.
@@ -58,7 +63,7 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
       <span className="flex items-center gap-3 font-semibold" style={{ fontSize: 14, lineHeight: "20px" }}>
         <span className="min-w-0 flex-1 text-ink">{r.name}</span>
         {r.score != null
-          ? <span className="flex shrink-0 items-baseline gap-0.5 whitespace-nowrap num"><span className="text-ink">{fmtScore(r.score)}</span><span className="text-muted">/{max}</span></span>
+          ? <span className="flex shrink-0 items-baseline gap-0.5 whitespace-nowrap num"><span className="text-ink">{fmtScore(pts(r, r.score))}</span><span className="text-muted">/{r.outOf}</span></span>
           : <span className="shrink-0 font-normal text-muted">Not scored</span>}
       </span>
       {/* design refresh 2026-12-14: ticks in place of the thin bar; the taller ink tick is the index median */}
@@ -70,8 +75,8 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
     <div aria-hidden className="pillar-tip pointer-events-none absolute left-4 top-[calc(100%-4px)] z-20 whitespace-nowrap rounded-[4px] border border-line bg-raised px-3 py-2 text-caption shadow-soft">
       <span className="font-semibold text-ink">{r.name}</span>
       <span className="mt-0.5 block text-ink-2 num">
-        {fmtScore(r.score)} · {r.band.label}
-        {r.median != null && <> · median {fmtScore(r.median)} · <span className="font-semibold text-ink">{signed(diffOf(r)!)}</span></>}
+        {fmtScore(pts(r, r.score))}/{r.outOf} · {r.band.label}
+        {r.median != null && <> · median {fmtScore(pts(r, r.median))} · <span className="font-semibold text-ink">{signed(diffOf(r)!)}</span></>}
       </span>
     </div>
   );
@@ -149,8 +154,8 @@ function Detail({ r, max, kpiScale, colour, compact = false }: { r: PillarRow; m
           <>
             <p className="flex items-end justify-between gap-4">
               <span className="flex items-baseline gap-0.5 whitespace-nowrap font-semibold num">
-                <span className="text-title leading-[1.1] tracking-[-0.025em] text-ink">{fmtScore(r.score)}</span>
-                <span className="text-heading-s tracking-[-0.015em] text-muted">/{max}</span>
+                <span className="text-title leading-[1.1] tracking-[-0.025em] text-ink">{fmtScore(pts(r, r.score))}</span>
+                <span className="text-heading-s tracking-[-0.015em] text-muted">/{r.outOf}</span>
               </span>
               <span className="band-chip" style={{ background: r.band.fill, color: r.band.ink }}>{r.band.label}</span>
             </p>
@@ -158,7 +163,7 @@ function Detail({ r, max, kpiScale, colour, compact = false }: { r: PillarRow; m
             <p className="mt-2 flex flex-wrap gap-x-2 text-ui leading-[21px] text-muted num">
               <span>Index median:</span>
               {r.median != null && d != null
-                ? <span className="inline-flex flex-wrap gap-x-1.5"><span className="font-semibold text-ink">{fmtScore(r.median)}</span><span>({d === 0 ? "level with the median" : `${signed(d)} vs median`})</span></span>
+                ? <span className="inline-flex flex-wrap gap-x-1.5"><span className="font-semibold text-ink">{fmtScore(pts(r, r.median))}</span><span>({d === 0 ? "level with the median" : `${signed(d)} vs median`})</span></span>
                 : <span>not available</span>}
             </p>
           </>
