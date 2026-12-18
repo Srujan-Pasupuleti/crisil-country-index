@@ -32,7 +32,7 @@ export function HeroI2Motion() {
       const wrap = document.querySelector<HTMLElement>(".i2-hero-pinwrap");
       wrap?.classList.add("is-held");
       const tl = gsap.timeline({ scrollTrigger: { trigger: wrap ?? "#hero", start: "top top", end: "+=55%", scrub: 0.7 } });
-      tl.fromTo(".i2-hero-panel", { clipPath: "inset(0% 0% 0% 0% round 0px)", "--clip-b": "0%" }, { clipPath: "inset(3% 3.5% 5% 3.5% round 20px)", "--clip-b": "5%", ease: "none" }, 0)
+      tl.fromTo(".i2-hero-panel", { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", "--clip-b": "0%" }, { clipPath: "inset(3% 3.5% 5% 3.5% round 20px 20px 0px 0px)", "--clip-b": "5%", ease: "none" }, 0)
         .to(".i2-hero-inner", { y: -30, ease: "none" }, 0);
       return () => wrap?.classList.remove("is-held");
     });

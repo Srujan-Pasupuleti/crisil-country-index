@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Hero card: square bottom corners** when it shrinks on scroll (only the top two are rounded), so its bottom edge reads with the fade (user request). `components/i2/HeroI2Motion.tsx`.
+
 - **Hero bottom fade reworked** (user: it didn't follow the scroll, and left a visible band on smaller screens). Now a mask on the panel instead of a coloured overlay, so it fades into exactly what is behind at every size; the scroll timeline also tweens `--clip-b` (the clip's bottom inset), which keeps the fade on the visible edge as the panel shrinks. `app/globals.css`, `components/i2/HeroI2Motion.tsx`.
 
 - **Hero: soft fade at the bottom edge** — the dark panel's last 56–96px fade into the page's sky colour, so the globe no longer ends on a hard line; the band is short so little of the globe is covered. `app/globals.css` (`.i2-hero-panel::after`).
