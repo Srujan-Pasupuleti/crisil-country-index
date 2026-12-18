@@ -5,8 +5,8 @@ import { PreviewBar } from "@/components/public/PreviewBar";
 
 /* No site header or footer: the public site is embedded in a host page (iframe), which
  * provides its own chrome. Each page carries the sample-data notice in its own header;
- * the closing card (methodology introduction) ends every page. The full disclaimer
- * lives on /methodology — the per-page disclaimer was removed at the client's request. */
+ * the closing card (methodology introduction) ends every page. The per-page disclaimer
+ * was removed at the client's request, and the methodology page's Disclaimer section on 2026-12-18. */
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
     // Ideation 2: the .i2 scope (globals.css "Ideation 2") and its GSAP motion layer; light only,

@@ -243,6 +243,8 @@ load-bearing subset that must never be silently violated.
   replace them in that file's `CONTACTS`.
 - **Disclaimer slot, always present.** Footer block populated from
   `meta.disclaimer`. Reserve the layout space now even with placeholder text.
+  *Overridden at the user's request:* the per-page disclaimer was removed earlier and the
+  methodology page's Disclaimer section on 2026-12-18, so `meta.disclaimer` is shown nowhere now.
 - **Every published snapshot names who published it and when.** `published_by`
   / `published_at` (and `created_by` / `created_at`) are not optional fields.
 - **Accessibility floor on every public page.** Semantic HTML, visible keyboard

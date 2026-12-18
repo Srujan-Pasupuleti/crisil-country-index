@@ -25,7 +25,6 @@ const SECTIONS = [
   { id: "kpis", label: "Indicators & scoring anchors", key: "Indicators" },
   { id: "sources", label: "Data sources", key: "sources" },
   { id: "assumptions", label: "Assumptions & limitations", key: "limitations" },
-  { id: "disclaimer", label: "Disclaimer", key: "" },
 ] as const;
 
 /** Ideation 2 (2026-12-15): section headings are regular weight in navy with one key word in the
@@ -305,10 +304,8 @@ export default async function MethodologyPage() {
           </ul>
         </Section>
 
-        <Section id="disclaimer">
-          <p className="whitespace-pre-line text-body leading-[1.75] text-ink-2">{meta.disclaimer || "This index is not a credit rating."}</p>
-          {sample && <p className="mt-4 text-small font-semibold text-ink">Sample data — not a Crisil assessment</p>}
-        </Section>
+        {/* the Disclaimer section was removed (artifact comment 2026-12-18): meta.disclaimer is
+         * not shown anywhere now; put a section back here if the client wants it */}
         </div>
       </div>
       </div>

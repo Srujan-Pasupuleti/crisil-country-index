@@ -6,7 +6,7 @@ import { Streaks } from "@/components/i2/Streaks";
 
 /** The closing card on every public page: the methodology introduction on a dark,
  *  inset surface (no site footer: the embedding host provides its own). Not shown on
- *  /methodology, which needs no link to itself; that page carries the full disclaimer.
+ *  /methodology, which needs no link to itself.
  *  The home pages ("/" and the hero comparison's /hero/*) render their own (`home`), so the
  *  partner contacts can follow it (HomePage, ContactStrip); the layout's copy skips them.
  *  usePathname is safe here — unlike useSearchParams it does not push the markup out

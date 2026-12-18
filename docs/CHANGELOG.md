@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Methodology: Disclaimer section removed** (artifact comment), with its tab. `meta.disclaimer` is now not shown anywhere on the site; CLAUDE.md notes the override. `app/(public)/methodology/page.tsx`.
+
 - **Methodology breadcrumb says "Corporate Sourcing Index"** (artifact comment), in the header and the pinned bar, from `HERO_TOPIC` like the home headline, not the data's index name. `app/(public)/methodology/page.tsx`.
 
 - **Methodology header now matches the country pages:** the dark navy hero with its grid (breadcrumb, white "Methodology" title, meta line, intro), and the compact navy bar pinned at the top once the title scrolls away. `CountryStickyBar` takes an optional breadcrumb link and title id for this; the section tabs stick under it (`--country-head-h`). The old light sticky title (`StickyPageHead.tsx`) is deleted. `app/(public)/methodology/page.tsx`, `components/public/country/CountryStickyBar.tsx`, `app/globals.css`.
