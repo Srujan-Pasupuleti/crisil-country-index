@@ -140,7 +140,7 @@ export default async function MethodologyPage() {
                     return (
                       <li key={x.pillar_id} className="border-line" style={{ borderTopWidth: i > 0 ? 1 : 0 }}>
                         {x.weight_rationale ? (
-                          <details className="weight-item">
+                          <details className="weight-item" name="pillar-weight">{/* one open at a time (shared name: exclusive accordion) */}
                             <summary className="weight-row">
                               <ChevronRight size={14} className="weight-caret" />{row}
                             </summary>
