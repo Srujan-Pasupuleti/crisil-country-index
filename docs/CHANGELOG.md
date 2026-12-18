@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Pillar icons removed** from the country feature card's pillar tiles (artifact comment);
+  `components/i2/PillarIcon.tsx` deleted, `CountryListView.tsx` (local batch).
 - **Country feature card: "Previous score" in place of "Previous ranking"** (artifact comment): the
   previous comparable period's overall score, or "—" until one exists. `CountryListView.tsx` (local batch).
 - **Scorecards heading: "Country profiles and performance scores"** (was "rankings"; artifact comment).
