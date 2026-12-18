@@ -10,6 +10,7 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Pushed live** (user: "push"): `preview` → `main` (methodology header fill and leaked fade fix).
 - **Fix: methodology/country pages showed the home page's sky fade and a flat block behind the title
   after navigating from the home page** (branch `preview`; user report). Next keeps the home page (hidden)
   in the DOM, so `.i2:not(:has(#hero))` failed: the fade now sits on `.i2-hero-pinwrap`, `.i2` is plain
