@@ -15,6 +15,11 @@ export function PartnerLogoImage({ logo, className = "", alt }: { logo: PartnerL
     <Image src={logo.src} alt={label} width={158} height={60} className={`hero-logo-gra gra-on-light ${className}`} />
     <Image src="/logos/gra-logo-white.png" alt={label} width={158} height={60} className={`hero-logo-gra is-light gra-on-dark ${className}`} />
   </>;
-  return <Image src={logo.src} alt={label} width={200} height={60} unoptimized className={`partner-logo ${className}`}
-    style={logo.h ? { height: logo.h, width: "auto" } : undefined} />;
+  const style = logo.h ? { height: logo.h, width: "auto" } : undefined;
+  // a white version for the dark theme, where given; CSS shows one of the two
+  if (logo.srcDark) return <>
+    <Image src={logo.src} alt={label} width={200} height={60} unoptimized className={`partner-logo logo-on-light ${className}`} style={style} />
+    <Image src={logo.srcDark} alt={label} width={200} height={60} unoptimized className={`partner-logo logo-on-dark ${className}`} style={style} />
+  </>;
+  return <Image src={logo.src} alt={label} width={200} height={60} unoptimized className={`partner-logo ${className}`} style={style} />;
 }
