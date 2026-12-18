@@ -11,7 +11,7 @@ export default function MethodologyLoading() {
       <header className="rule-green border-b pb-10 pt-10 sm:pt-14">
         <Skel className="h-3.5 w-56" />
         <h1 className="gra-h no-rule mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l">Methodology</h1>
-        <p className="mt-3 max-w-[60ch] text-lead leading-relaxed text-ink-2">
+        <p className="mt-3 text-lead leading-relaxed text-ink-2">
           Understand how countries are assessed, how scores are assigned and the evidence behind the Country Index.
         </p>
         <Skel className="mt-4 h-3.5 w-72 max-w-full" />

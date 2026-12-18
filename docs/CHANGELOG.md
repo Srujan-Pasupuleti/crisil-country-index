@@ -8,6 +8,13 @@ To catch edits nobody has logged yet: `scripts/changes.sh` lists files changed s
 log was last brought up to date (`scripts/changes.sh diff` for the full diff). After
 logging them, run `scripts/changes.sh mark`.
 
+## 2026-12-18 · Claude chat session
+
+- **Section intro text runs the full content width** (branch `preview`; user request). Removed the
+  64ch/60ch caps on the scorecards intro (`.cl-lead`), the rankings intro (`Rankings.tsx`), the methodology
+  intro (`methodology/page.tsx`, `loading.tsx`) and the country header summary (`country/[slug]/page.tsx`,
+  `CountrySkeleton.tsx`); a CSS guard in `globals.css`. The centred hero text keeps its width.
+
 ## 2026-12-16 · Claude chat session
 
 - **Ideation 2 goes live** (user request: "update in the main site"). `ideation-2` fast-forwarded into

@@ -78,7 +78,7 @@ export default async function MethodologyPage() {
         <h1 className="gra-h no-rule mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l">Methodology</h1>
       </StickyPageHead>
       <div className="page-head-rest rule-green border-b pb-10">
-        <p className="max-w-[60ch] text-lead leading-relaxed text-ink-2">
+        <p className="text-lead leading-relaxed text-ink-2">
           Understand how countries are assessed, how scores are assigned and the evidence behind the Country Index.
         </p>
         <p className="mt-4 text-small text-muted num">

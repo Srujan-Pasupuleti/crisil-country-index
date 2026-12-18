@@ -2202,3 +2202,6 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 /* footer: the white, transparent GRA logo on the navy, no plate (user request 2026-12-15) */
 .i2-foot-logo { background: transparent; padding: 0; }
 .i2-foot-logo .hero-logo-gra { height: 32px; }
+/* section intro text runs the full content width (user request 2026-12-18): the scorecards
+   and rankings intros, the methodology intro, the country header summary */
+.i2 .cl-lead, .i2 #rankings .wrap > p, .i2 #rankings > p, .i2 .page-head-rest > p, .i2 #country-hero p { max-width: none !important; }

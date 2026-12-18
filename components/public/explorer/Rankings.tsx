@@ -210,7 +210,7 @@ export function Rankings() {
   return (
     <section id="rankings" aria-labelledby="rankings-h" className="wrap scroll-mt-4">
       <h2 id="rankings-h" tabIndex={-1} className="gra-h mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-ink outline-none">Every country, <span className="grad-text">every pillar</span></h2>
-      <p className="mt-4 max-w-[64ch] text-body text-muted">
+      <p className="mt-4 text-body text-muted">
         Compare country performance across key assessment pillars, explore rankings and scores, and uncover the evidence behind each assessment.
       </p>
       <p className="mt-2 text-small text-muted">Select a score to explore its rationale and sources.</p>

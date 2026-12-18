@@ -195,7 +195,7 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
               </dl>
             ) : <p className="mt-6 text-ui text-[rgb(255_255_255/0.75)]">No overall score is published for {country.name}.</p>}
 
-            {takeaway && <p className="mt-5 max-w-[64ch] text-body leading-relaxed text-[rgb(255_255_255/0.8)]">{takeaway}</p>}
+            {takeaway && <p className="mt-5 text-body leading-relaxed text-[rgb(255_255_255/0.8)]">{takeaway}</p>}
 
           </div>
 

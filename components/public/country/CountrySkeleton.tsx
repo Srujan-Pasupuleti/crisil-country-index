@@ -17,7 +17,7 @@ export function CountrySkeleton() {
               <div><Skel className="h-3 w-20" /><Skel className="mt-2 h-7 w-20" /></div>
               <div><Skel className="h-3 w-20" /><Skel className="mt-2 h-7 w-16" /></div>
             </div>
-            <SkelText className="mt-5 max-w-[64ch]" widths={[100, 72]} line="h-3.5" />
+            <SkelText className="mt-5" widths={[100, 72]} line="h-3.5" />
           </div>
         </div>
       </div>
