@@ -2222,7 +2222,7 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .i2 .page-head { background: transparent; transition: background-color .15s ease; }
 .i2 .page-head[data-stuck] { background: #f9f9f9; }
 /* country page: Policy recommendations placeholder — four empty filled cards (2026-12-18) */
-.policy-cards { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 640px) { .policy-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .policy-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* all four in one row from tablet width up (user request 2026-12-18); two by two on phones */
+.policy-cards { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .policy-cards { gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .policy-card { min-height: 180px; background: #eef1f5; }
