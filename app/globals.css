@@ -2236,3 +2236,6 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
    columns where they fit, one below that (2026-12-18) */
 .i2 .partner-group:has(.partner-logo) .partner-logos { display: grid; grid-template-columns: max-content; align-items: center; gap: 20px 48px; }
 @media (min-width: 1280px) { .i2 .partner-group:has(.partner-logo) .partner-logos { grid-template-columns: repeat(2, max-content); } }
+/* methodology pillar list: names on one line where there is room (2026-12-18) */
+@media (min-width: 1024px) { .weight-list .weight-name { white-space: nowrap; } }
+.weight-row > .num { margin-left: 24px; }

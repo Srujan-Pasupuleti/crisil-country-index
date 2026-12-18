@@ -103,8 +103,8 @@ export default async function MethodologyPage() {
         <Section id="about">
           {/* One description only: the framework text when published, else the intro. The pillars
            * and their weights are shown once, in the donut + list below. */}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", columnGap: "56px", rowGap: "32px" }}>
-            <div className="min-w-0" style={{ flex: "1 1 300px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", columnGap: "40px", rowGap: "32px" }}>
+            <div className="min-w-0" style={{ flex: "1 1 360px" }}>
               {meta.methodology.framework.trim()
                 ? <Published text={withoutWeights(meta.methodology.framework)} what="framework description" />
                 : meta.intro ? <p className="text-lead leading-[1.75] text-ink-2">{withoutWeights(meta.intro)}</p> : <Missing what="framework description" />}
@@ -114,12 +114,14 @@ export default async function MethodologyPage() {
               <p className="mt-4 text-body leading-relaxed text-ink-2">{UPDATE_NOTE}{lastUpdatedLine(meta) && <> {lastUpdatedLine(meta)}.</>}</p>
             </div>
             {pillars.length === 0 ? <Missing what="pillar definitions" /> : (
-              <div style={{ flex: "0 1 620px", minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "flex-start" /* top, so opening a rationale never moves the donut (2026-12-18) */, gap: "28px" }}>
+              <div style={{ flex: "0 1 auto", minWidth: 0, display: "flex", flexWrap: "wrap", alignItems: "flex-start" /* top, so opening a rationale never moves the donut (2026-12-18) */, gap: "20px" }}>
                 {weighted.length > 0 && <WeightDonut pillars={pillars} />}
                 {/* each pillar's weight rationale opens under its row, like a procurement route's
                  * rationale on the country pages (artifact comment 2026-12-18); rows without one
                  * stay plain */}
-                <ol className="weight-list" style={{ flex: "1 1 260px", minWidth: 0 }}>
+                {/* as wide as the longest pillar name needs (one line) and no wider, so the points sit
+                 * close to the names and the text beside gets the rest (2026-12-18) */}
+                <ol className="weight-list" style={{ flex: "0 1 auto", minWidth: 0 }}>
                   {pillars.map((x, i) => {
                     const row = (
                       <>

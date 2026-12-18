@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Methodology "About the index": text wider again, points closer to the pillar names** (user: text too narrow, gap too big). The pillar list is only as wide as its longest name (names on one line from 1024px, 24px before the points); the text takes the rest; gaps trimmed (56→40px, donut 28→20px). `app/(public)/methodology/page.tsx`, `app/globals.css`.
+
 - **Methodology "About the index": narrower text column** so every pillar name in the list beside the donut fits on one line (text basis 360→300px, donut + list 540→620px). `app/(public)/methodology/page.tsx`.
 
 - **Country page: the big pillar bar now matches the list's strips and gaps** — new `FittedTickBar` (`components/ui/TickBar.tsx`) measures its width and fits ticks on the list bars' pitch (3px strips, ~7.6px apart), so a wider bar just has more ticks. `components/public/country/PillarExplorer.tsx`.
