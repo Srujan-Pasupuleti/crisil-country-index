@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Light/dark switch is back, with a dark design for Ideation 2** (user request; it was hidden when Ideation 2 went light-only). The floating switch (bottom right) is restored in the public layout; the pre-paint script again uses the saved choice, else the system setting, instead of forcing light. New block "Ideation 2 — dark theme" at the end of globals.css: navy grounds (#060923 family), cards a step up, white-at-low-opacity lines, white headings with light-blue key words, the hero panel deepening to navy-blue at its foot, partner logos on white plates; the hero, the methodology band and the footer stay as they were. `app/(public)/layout.tsx`, `app/layout.tsx`, `app/globals.css`, CLAUDE.md.
+
 - **Hero capsule a size up** (user request): text 10→11.5px, figures 13→15px, info icon 13→16px, roomier padding; phones a step up too. `app/globals.css`, `components/i2/HeroI2.tsx`.
 
 - **Hero capsule moved outside the hero section** (user: still cut while scrolling — the section after the hero slid over it, because the hero section is its own stacking context). It now sits beside the section in the wrapper, so nothing covers it before it fades. `components/i2/HeroI2.tsx`, `app/globals.css`.

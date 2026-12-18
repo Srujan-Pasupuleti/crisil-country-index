@@ -2269,3 +2269,63 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
   .i2-hero-chip .i2-chip-stat, .i2-hero-chip .i2-chip-updated { padding: 8px 9px; font-size: 10px; }
   .i2-hero-chip .i2-chip-stat .i2-pill-value { font-size: 13px; }
 }
+
+/* ===== Ideation 2 — dark theme (user request 2026-12-18: the light/dark switch is back, with a
+   dark design for the current look). Same layout; the light grounds become the site's navy
+   (--bg #060923 family), cards a step up, lines white at low opacity, the blue key words lighter
+   so they keep contrast. The hero, the "How the scores are built" band and the footer were
+   already dark and stay as they are. Partner logos sit on white plates (their lettering is dark). */
+:root[data-theme="dark"] .i2 {
+  --i2-ink: #eef2fa; --i2-ink-2: #c9d0de; --i2-muted: #9aa5c3; --i2-blue: #5cc8f5;
+  --i2-bg: #060923; --i2-line: rgb(255 255 255 / .1); --i2-line-strong: rgb(255 255 255 / .22);
+  --i2-sky-bg: #0d1650; --ink: #f2f5fb;
+  --i2-s1: #0b1030; --i2-s2: #080c29; --i2-hover: #131a45;
+}
+:root[data-theme="dark"] { --i2-sky-bg: #0d1650; }
+/* grounds */
+:root[data-theme="dark"] :is(.i2, .i2:not(:has(#hero))) { background: #060923; }
+:root[data-theme="dark"] .i2 .i2-hero-pinwrap { background: linear-gradient(180deg, #0a0f35 0%, var(--i2-sky-bg) 100%); }
+:root[data-theme="dark"] .i2-stage::before { background: linear-gradient(180deg, var(--i2-sky-bg) 0, #060923 520px, #060923 100%); }
+:root[data-theme="dark"] .i2 .i2-stage .section-pad:has(#rankings) { background: var(--i2-s2); box-shadow: 0 0 0 100vmax var(--i2-s2); border-top-color: rgb(255 255 255 / .08); }
+:root[data-theme="dark"] .i2 section:has(> .partners-box) { background: #060923; box-shadow: 0 0 0 100vmax #060923; }
+:root[data-theme="dark"] .i2 .page-head[data-stuck] { background: #060923; }
+/* cards and panels */
+:root[data-theme="dark"] .i2 :is(.cl-card, #rankings .rank-scroll),
+:root[data-theme="dark"] .i2 .i2-stage :is(.cl-bento, .i2-panel) { background: var(--i2-s1); border-color: var(--i2-line); }
+:root[data-theme="dark"] .i2 .i2-stage .cl-card:not(.cl-feature) { background: var(--i2-s1); border-color: var(--i2-line); box-shadow: none; }
+:root[data-theme="dark"] .i2 .i2-stage .cl-card:not(.cl-feature):hover { border-color: var(--i2-line-strong); box-shadow: none; }
+:root[data-theme="dark"] .i2 .i2-stage .cl-bento > .cl-card.cl-list { border-color: var(--i2-line) !important; }
+:root[data-theme="dark"] .i2 .cl-list .cl-opt[aria-pressed="true"] { background: var(--i2-hover); }
+:root[data-theme="dark"] .i2 .i2-rank-panel { background: var(--i2-s1); border-color: var(--i2-line); box-shadow: none; }
+/* comparison table */
+:root[data-theme="dark"] .i2 #rankings .rank-table tbody tr:hover { background-color: var(--i2-hover); }
+:root[data-theme="dark"] .i2 .i2-stage #rankings .rank-table .composite-col { background-color: rgb(255 255 255 / .04); }
+:root[data-theme="dark"] .i2 .i2-stage #rankings .rank-table thead th,
+:root[data-theme="dark"] .i2 .i2-stage #rankings .rank-table thead th.composite-col { background-color: var(--i2-s1); }
+:root[data-theme="dark"] .i2 #rankings :is(thead, .sticky-col):not(.composite-col) { background-color: transparent; }
+/* buttons and small parts on the light page */
+:root[data-theme="dark"] .i2 .hero-btn-ghost { color: var(--i2-ink); border-color: var(--i2-line-strong); background: rgb(255 255 255 / .04); }
+:root[data-theme="dark"] .i2-pill { background: rgb(11 16 48 / .8); }
+:root[data-theme="dark"] .policy-card { background: var(--i2-s1); }
+/* partners: logos on white plates */
+:root[data-theme="dark"] .i2 .partner-tile:has(img) { padding: 8px 14px; border-radius: 6px; background: #ffffff; }
+/* dark: headings white, key words in light blue */
+:root[data-theme="dark"] .i2 :is(main h2.gra-h, main h1.gra-h, #explore-h, #rankings-h, #partners-h, #method-h, #contact-h, .closing h2, .i2-foot-h) { color: #f2f5fb !important; }
+:root[data-theme="dark"] .i2 :is(main h2, main h1) :is(.i2-kw, .grad-text) { color: #5cc8f5; }
+:root[data-theme="dark"] .i2 .gra-h { --gra-heading: #f2f5fb; }
+/* dark: the white buttons keep navy text */
+:root[data-theme="dark"] .i2 :is(.i2-hero, .closing) .hero-btn-primary { color: #030749; }
+/* dark: the hero panel deepens to navy-blue at the foot instead of pale sky, so it fades into the
+   navy page without a light band */
+:root[data-theme="dark"] .i2-hero-bg { background:
+  radial-gradient(120% 55% at 50% 112%, #1d3f7a 0%, #16306a 28%, rgb(22 48 106 / 0) 62%),
+  linear-gradient(180deg, #01042a 0%, #050932 22%, #0a1140 45%, #0f1a55 70%, #142563 88%, #16306a 100%); }
+/* dark: placeholder logo boxes stay outlined, not plated */
+:root[data-theme="dark"] .i2 .partner-tile:not(:has(img)) { background: transparent; padding: 0; }
+:root[data-theme="dark"] .i2 .partner-tile:has(img) { padding: 6px 12px; }
+/* dark: section intros in the light muted tone */
+:root[data-theme="dark"] .i2 :is(#map, #rankings, .partners-box) :is(h2 + p, .i2-sec-head p, .explore-reveal > p) { color: var(--i2-muted); }
+:root[data-theme="dark"] .logo-dummy { color: var(--i2-muted, #9aa5c3); }
+/* dark: the plates hug each logo, so two columns still fit */
+:root[data-theme="dark"] .i2 .partner-tile:has(img) { width: max-content; justify-self: start; padding: 5px 9px; }
+:root[data-theme="dark"] .i2 .partner-group:has(.partner-logo) .partner-logos { column-gap: 20px; }

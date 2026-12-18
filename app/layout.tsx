@@ -14,13 +14,12 @@ export const metadata: Metadata = {
   robots: showSampleBanner ? { index: false, follow: false } : undefined,
 };
 
-// Runs before first paint so the saved theme never flashes. Falls back to the
-// visitor's system setting. Storage can throw (private mode) — default to light.
-// Ideation 2 (branch ideation-2): light only, so the theme is always light, and it stays light
-// if anything (a saved preference, a host page) sets it to dark later, e.g. on going back. When motion is
-// allowed, html.i2-motion lets the hero's intro start hidden (globals.css "Ideation 2"); if the
-// hero's script never runs, the class is dropped again after 4 s so nothing stays hidden.
-const themeScript = `(function(){var d=document.documentElement;d.dataset.theme='light';try{new MutationObserver(function(){if(d.dataset.theme!=='light')d.dataset.theme='light'}).observe(d,{attributes:true,attributeFilter:['data-theme']})}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('i2-motion');setTimeout(function(){if(!window.__i2hero)d.classList.remove('i2-motion')},4000)}}catch(e){}})()`;
+// Runs before first paint so the saved theme never flashes; falls back to the visitor's system
+// setting, and to light if storage is blocked. (Ideation 2 was light-only from 2026-12-14; the
+// light/dark switch came back with its dark design on 2026-12-18.) When motion is allowed,
+// html.i2-motion lets the hero's intro start hidden (globals.css "Ideation 2"); if the hero's
+// script never runs, the class is dropped again after 4 s so nothing stays hidden.
+const themeScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t}catch(e){d.dataset.theme='light'}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('i2-motion');setTimeout(function(){if(!window.__i2hero)d.classList.remove('i2-motion')},4000)}}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

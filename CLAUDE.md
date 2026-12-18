@@ -28,6 +28,9 @@ load-bearing subset that must never be silently violated.
   site. New work now goes on `preview` again (then `main` on approval); `ideation-2` is kept as history.
   The hero uses the contour globe (user's pick 2026-12-18); the landscape version and the review
   switcher were removed (in git history).
+  *Light/dark (2026-12-18):* the theme switch is back (floating, bottom right) with a dark design
+  for Ideation 2 — the block "Ideation 2 — dark theme" at the end of globals.css; the saved choice,
+  else the system setting, picks the theme before first paint (`app/layout.tsx`).
 - Its own Claude artifact: "Corporate Sourcing Index (Ideation 2)"
   (https://claude.ai/artifact/ABYGEqF1f4phYUredfTWNp, slug 4a5af3b5-2d21-4422-b1bb-0320fa4bf7b5).
   After each change on this branch: `scripts/artifact-preview/build.sh <out>` (a new folder under
