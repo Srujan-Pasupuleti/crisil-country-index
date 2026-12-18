@@ -2,8 +2,8 @@ import Image from "next/image";
 import type { PartnerLogo } from "@/lib/partners";
 
 /** One partner logo. A dummy (no file yet) is a grey box with its label (.logo-dummy); GRA's PNG
- *  is cropped to its artwork (.hero-logo-gra); other files are SVGs, served as they are
- *  (next/image does not resize SVG). `alt=""` where the name is also given as text next to it. */
+ *  is cropped to its artwork (.hero-logo-gra); other files are served as they are
+ *  (unoptimized); `h` sets a logo's height when given. `alt=""` where the name is also given as text next to it. */
 export function PartnerLogoImage({ logo, className = "", alt }: { logo: PartnerLogo; className?: string; alt?: string }) {
   const label = alt ?? (logo.dummy ? `${logo.name} logo (placeholder)` : logo.name);
   // credited by name only, no logo (Crisil): the name as text in the site's heading style
@@ -11,5 +11,6 @@ export function PartnerLogoImage({ logo, className = "", alt }: { logo: PartnerL
   if (!logo.src)
     return <span role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : true} className={`logo-dummy ${className}`}>{logo.label ?? "LOGO"}</span>;
   if (logo.src.includes("gra-logo")) return <Image src={logo.src} alt={label} width={158} height={60} className={`hero-logo-gra ${className}`} />;
-  return <Image src={logo.src} alt={label} width={200} height={60} unoptimized className={`partner-logo ${className}`} />;
+  return <Image src={logo.src} alt={label} width={200} height={60} unoptimized className={`partner-logo ${className}`}
+    style={logo.h ? { height: logo.h, width: "auto" } : undefined} />;
 }
