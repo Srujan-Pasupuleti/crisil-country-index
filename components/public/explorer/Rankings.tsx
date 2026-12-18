@@ -345,7 +345,7 @@ export function Rankings() {
                   <th key={col.key} scope="col" aria-sort={ariaSort(col.key)} className={`px-1 pb-2 text-left align-bottom ${col.key === COMPOSITE ? "composite-col" : ""}`}>
                     <button type="button" onClick={() => sortBy(col.key)} className={`sort-btn group/s inline-flex items-end gap-1 pl-1 text-left text-caption leading-tight ${sortedCol === col.key ? "is-sorted font-semibold text-ink" : "font-semibold text-ink-2 hover:text-ink"}`}>
                       {/* --hc: the longer line of the label's best two-line split, so every header wraps to two lines (Ideation 2, 2026-12-15) */}
-                      <span className="th-label" style={{ "--hc": twoLineWidth(`${col.label} /${col.outOf}`) + 1 } as React.CSSProperties}>{col.label} <span className="th-outof">/{col.outOf}</span></span>
+                      <span className="th-label" style={{ "--hc": twoLineWidth(col.label) + 1 } as React.CSSProperties}>{col.label}</span>
                       <ChevronDown size={13} className={`mb-px shrink-0 transition-transform ${sortedCol === col.key ? "text-ink" : "text-transparent group-hover/s:text-muted"} ${sortedCol === col.key && dir === "asc" ? "rotate-180" : ""}`} />
                       <span className="sr-only">{sortedCol === col.key ? `, sorted ${dir === "desc" ? "highest first" : "lowest first"}. Select to reverse` : ". Select to sort by this"}</span>
                     </button>

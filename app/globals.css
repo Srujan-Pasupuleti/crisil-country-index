@@ -2236,5 +2236,3 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
    columns where they fit, one below that (2026-12-18) */
 .i2 .partner-group:has(.partner-logo) .partner-logos { display: grid; grid-template-columns: max-content; align-items: center; gap: 20px 48px; }
 @media (min-width: 1280px) { .i2 .partner-group:has(.partner-logo) .partner-logos { grid-template-columns: repeat(2, max-content); } }
-/* comparison table: a pillar's maximum after its name ("/30", 2026-12-18) */
-.rank-table .th-outof { color: var(--muted); white-space: nowrap; }
