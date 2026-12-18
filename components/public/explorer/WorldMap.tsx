@@ -257,7 +257,7 @@ export function WorldMap({ ref, items, bands, activeBands, selectedId, onSelect,
       aria-label={`${region ? "Asia-Pacific map" : "World map"}. Drag or use the arrow keys to move, plus and minus to zoom.`}>
       {W > 0 && (
         <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="flat-map block"
-          role="img" aria-label={`${neutral ? `${region ? "Asia-Pacific" : "World"} map of the ${items.length} assessed countries` : `${region ? "Asia-Pacific" : "World"} map coloured by ${metricLabel}`}. For keyboard and screen-reader access to countries, use the search or the rankings list.`}
+          role="img" aria-label={`${neutral ? `${region ? "Asia-Pacific" : "World"} map of the ${items.length} assessed countries` : `${region ? "Asia-Pacific" : "World"} map coloured by ${metricLabel}`}. For keyboard and screen-reader access to countries, use the search or the country list.`}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
           onPointerLeave={() => setHover(null)}
           onDoubleClick={(e) => { const p = local(e); zoomAt(2, p.x, p.y, true); }}>

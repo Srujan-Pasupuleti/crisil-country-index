@@ -182,10 +182,6 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
                     <TickBar className="score-block-ticks mt-3" value={country.composite_score!} min={meta.score_min} max={meta.score_max} colour={compositeBand.fill} marker={compositeMedian ?? null} height={22} ticks={56} />
                   </dd>
                 </div>
-                <div className="score-block-stat">
-                  <dt>Global rank:</dt>
-                  <dd><Link href="/#rankings" className="tap transition-colors hover:text-[#95c11f]"><span className="font-semibold text-white">#{me.rank}</span> of {composites.length}</Link></dd>
-                </div>
                 {compositeMedian != null && (
                   <div className="score-block-stat">
                     <dt>Index median:</dt>
@@ -238,19 +234,19 @@ async function CountryProfile({ params }: { params: Promise<{ slug: string }> })
         </section>
 
         {/* ── continue exploring ── */}
-        {/* just the previous / next country in the ranking; the heading is for screen readers only */}
+        {/* just the previous / next country in score order (no rank numbers, user request 2026-12-18); the heading is for screen readers only */}
         <section id="explore" aria-labelledby="explore-more-h" className="scroll-mt-4 pb-10">
           <h2 id="explore-more-h" className="sr-only">Continue exploring</h2>
-          <nav aria-label="Ranked neighbours" className="grid gap-px border-y border-line sm:grid-cols-2">
+          <nav aria-label="Other countries" className="grid gap-px border-y border-line sm:grid-cols-2">
             {prev ? (
               <Link href={`/country/${prev.slug}`} className="group flex items-center gap-3 py-4 pr-4 hover:bg-sunken/60">
                 <ArrowLeft size={16} className="shrink-0 text-muted transition-transform group-hover:-translate-x-0.5" />
-                <span><span className="block text-caption text-muted num">{meta.show_composite ? `Ranked above · #${prev.rank} of ${composites.length}` : "Previous"}</span><span className="block text-body font-semibold text-ink">{prev.name}</span></span>
+                <span><span className="block text-caption text-muted num">Previous</span><span className="block text-body font-semibold text-ink">{prev.name}</span></span>
               </Link>
             ) : <span className="hidden sm:block" />}
             {next && (
               <Link href={`/country/${next.slug}`} className="group flex items-center justify-end gap-3 py-4 pl-4 text-right hover:bg-sunken/60">
-                <span><span className="block text-caption text-muted num">{meta.show_composite ? `Ranked below · #${next.rank} of ${composites.length}` : "Next"}</span><span className="block text-body font-semibold text-ink">{next.name}</span></span>
+                <span><span className="block text-caption text-muted num">Next</span><span className="block text-body font-semibold text-ink">{next.name}</span></span>
                 <ArrowRight size={16} className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
               </Link>
             )}
@@ -287,7 +283,7 @@ function NotYetAssessed({ name, iso }: { name: string; iso: string }) {
       <div>
         <p className="eyebrow">In the assessment scope</p>
         <h1 className="t-h2 mt-3 flex items-center justify-center gap-3 text-ink">{flag && <span aria-hidden className="text-[0.8em]">{flag}</span>}{name}</h1>
-        <p className="t-lead mx-auto mt-4 max-w-[52ch] text-muted">{name}&apos;s assessment isn&apos;t available yet. Its scores, rankings and evidence will appear here once they are published.</p>
+        <p className="t-lead mx-auto mt-4 max-w-[52ch] text-muted">{name}&apos;s assessment isn&apos;t available yet. Its scores and evidence will appear here once they are published.</p>
         <div className="mt-8 flex justify-center">
           <Link href="/#map" className="btn">Explore assessed countries<span className="box"><ArrowLeft size={16} /></span></Link>
         </div>

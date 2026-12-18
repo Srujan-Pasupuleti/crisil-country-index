@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { bandFor, fmtScore, formatAsOf } from "@/lib/bands";
+import { bandFor, fmtScore } from "@/lib/bands";
 import { flagOf } from "@/lib/flag";
-import { COMPOSITE, compareRanks, ranksOn } from "@/lib/ranking";
+import { COMPOSITE, ranksOn } from "@/lib/ranking";
 import { TickBar } from "@/components/ui/TickBar";
 import { ArcGauge } from "@/components/ui/ArcGauge";
 import { useExplorer } from "./ExplorerContext";
@@ -61,7 +61,6 @@ export function CountryListView() {
   const { meta, pillars, countries, previous } = summary;
   const ordered = useMemo(() => [...pillars].sort((a, b) => a.display_order - b.display_order), [pillars]);
   const ranks = useMemo(() => ranksOn(countries, COMPOSITE), [countries]);
-  const changes = useMemo(() => compareRanks(countries, previous, COMPOSITE), [countries, previous]);
   const list = useMemo(() => [...countries].sort((a, b) => (ranks.get(a.country_id) ?? 1e9) - (ranks.get(b.country_id) ?? 1e9) || a.name.localeCompare(b.name)), [countries, ranks]);
   const [chosen, setChosen] = useState<string | null>(list[0]?.country_id ?? null);
   const [rootRef, view] = useInView<HTMLDivElement>();
@@ -76,11 +75,9 @@ export function CountryListView() {
     return m;
   }, [pillars, countries]);
   const c = list.find((x) => x.country_id === chosen) ?? list[0];
-  const n = ranks.size;
   const weighted = ordered.filter((p) => p.weight != null);
   const asShare = weighted.length > 0 && Math.abs(weighted.reduce((t, p) => t + p.weight!, 0) - 1) < 0.001;
   const fmtWeight = (w: number | null) => (w == null ? null : asShare ? `${Math.round(w * 1000) / 10}%` : String(w));
-  const prevText = (id: string) => { const ch = changes.get(id); return ch && ch.previous != null ? `${ch.previous} of ${ch.previousOf}` : null; };
   if (!c) return null;
 
   const comp = c.composite_score;
@@ -89,7 +86,6 @@ export function CountryListView() {
   const best = scored.reduce<typeof scored[number] | null>((m, p) => (!m || c.scores[p.pillar_id] > c.scores[m.pillar_id] ? p : m), null);
   const worst = scored.reduce<typeof scored[number] | null>((m, p) => (!m || c.scores[p.pillar_id] < c.scores[m.pillar_id] ? p : m), null);
   const flag = flagOf(c.iso_code);
-  const rank = ranks.get(c.country_id);
 
   return (
     // design refresh 2026-12-14 (user feedback): a grey band holding elevated white cards and one
@@ -100,13 +96,12 @@ export function CountryListView() {
         <nav aria-label="Assessed countries" className="cl-card cl-list" style={{ "--d": 0 } as React.CSSProperties}>
           <ul className="cl-opts">
             {list.map((x) => {
-              const v = x.composite_score, b = v != null ? bandFor(v, meta.score_bands) : null, f = flagOf(x.iso_code), p = prevText(x.country_id);
+              const v = x.composite_score, b = v != null ? bandFor(v, meta.score_bands) : null, f = flagOf(x.iso_code);
               return (
                 <li key={x.country_id}>
                   <button type="button" className="cl-opt" aria-pressed={x.country_id === c.country_id} onClick={() => setChosen(x.country_id)}>
-                    <span className="cl-rank num">{ranks.has(x.country_id) ? `#${ranks.get(x.country_id)}` : "—"}</span>
-                    <span className="cl-opt-name">{f && <span aria-hidden>{f} </span>}{x.name}
-                      {previous && <span className="cl-opt-prev">Previous: {p ?? "Not ranked"}</span>}</span>
+                    
+                    <span className="cl-opt-name">{f && <span aria-hidden>{f} </span>}{x.name}</span>
                     {v != null && b && <span className="rank-score num" style={{ "--chip": b.fill, "--chip-ink": b.ink } as React.CSSProperties}
                       aria-label={`overall score ${fmtScore(v)}, ${b.label}`}>{fmtScore(v)}</span>}
                   </button>
@@ -115,14 +110,13 @@ export function CountryListView() {
             })}
           </ul>
           {/* only once there is an earlier period to compare with (2026-12-14: no repeated "not ranked" notes) */}
-          {previous && <p className="cl-foot">Previous ranking compares overall ranks with the {formatAsOf(previous.as_of)} assessment.</p>}
         </nav>
 
         <div className="cl-card cl-feature" aria-live="polite" style={{ "--d": 1 } as React.CSSProperties}>
           <div aria-hidden className="cl-feature-bg" />
           <div className="cl-head">
             <div className="min-w-0">
-              <p className="cl-label">{rank ? `#${rank} of ${n} · ` : ""}Overall Score</p>
+              <p className="cl-label">Overall Score</p>
               <h3 className="cl-name" key={c.country_id}>{flag && <span aria-hidden>{flag} </span>}{c.name}</h3>
               {/* the previous period's overall score (user request 2026-12-18; was "Previous
                   ranking"): as published for that period, or "—" until an earlier assessment

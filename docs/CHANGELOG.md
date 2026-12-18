@@ -10,6 +10,11 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **No rank numbers anywhere** (user request, local batch). Home list and feature card ("#1", "#1 of 3 ·",
+  previous-ranking lines), table (`SHOW_RANKS = false` in `Rankings.tsx`: no Rank, Previous ranking or
+  Movement columns; "Ranked" → "By score", "Rank by" → "Sort by"), search options, explorer panel, country
+  header "Global rank", previous/next links ("Ranked above · #2 of 3" → "Previous"/"Next"), and wording.
+  Countries are still listed in score order.
 - **Route tables: "Finding" column now "Assessment"** (artifact comment). `RouteTable.tsx` (local batch).
 - **Country page indicators: larger heading type** (user request): name 17px (was 13px), weight line
   14px (was 12px), pie 16px. Every indicator in every pillar. `KpiBreakdown.tsx` (local batch).

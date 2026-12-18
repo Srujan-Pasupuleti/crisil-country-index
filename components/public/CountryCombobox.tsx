@@ -82,7 +82,6 @@ export function CountryCombobox({
                     <span className="n">{fmtScore(c.composite_score)}</span><span className="l">{b.label}</span>
                   </span>
                 )}
-                <span className="w-10 text-right text-caption text-muted num">#{c.rank}</span>
               </li>
             );
           })}

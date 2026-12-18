@@ -16,7 +16,7 @@ import { COMPOSITE, useExplorer } from "./ExplorerContext";
  *  Every row opens the rationale drawer for its pillar. The country (name, flag, shape) stays
  *  put while the tab changes; only the numbers and the list below swap. No cards, hairlines only. */
 export function CountryPanel({ view }: { view: "globe" | "flat" }) {
-  const { summary, byId, selectedId, select, rankOf, rankedCount, overview, measure, measureLabel, openScore } = useExplorer();
+  const { summary, byId, selectedId, select, overview, measure, measureLabel, openScore } = useExplorer();
   const { meta, pillars, kpis, kpiScale, notAssessed } = summary;
   const c = selectedId ? byId.get(selectedId) : undefined;
 
@@ -52,7 +52,6 @@ export function CountryPanel({ view }: { view: "globe" | "flat" }) {
   const primary = pillar ? c.scores[pillar.pillar_id] ?? null : meta.show_composite ? c.composite_score : null;
   const primaryLabel = pillar ? pillar.name : "Overall Score";
   const band = primary != null ? bandFor(primary, meta.score_bands) : null;
-  const rank = rankOf(c.country_id);
   const flag = flagOf(c.iso_code);
   const params = pillar ? kpis.filter((k) => k.pillar_id === pillar.pillar_id) : [];
   const pct = (v: number) => `${((v - meta.score_min) / (meta.score_max - meta.score_min)) * 100}%`;
@@ -62,7 +61,7 @@ export function CountryPanel({ view }: { view: "globe" | "flat" }) {
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="label text-muted num">
-            {c.iso_code}<span className="mx-2 text-line-strong">/</span>{rank ? <>#{rank} of {rankedCount} · {measureLabel}</> : <>Not ranked · {measureLabel}</>}
+            {c.iso_code}<span className="mx-2 text-line-strong">/</span>{measureLabel}
           </p>
           <h3 className="mt-2 flex items-center gap-2.5 text-heading-l font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
             {flag && <span aria-hidden className="text-[0.85em] leading-none">{flag}</span>}<span className="min-w-0">{c.name}</span>

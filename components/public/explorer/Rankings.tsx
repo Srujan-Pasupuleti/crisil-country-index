@@ -10,6 +10,10 @@ import { CountryMultiSelect } from "./CountryMultiSelect";
 import { nCountries } from "@/lib/plural";
 
 const PAGE = 25;
+// Rank numbers are not shown anywhere (user request 2026-12-18): no rank column, no previous
+// ranking or movement columns. Countries are still listed in score order ("By score"); set this to
+// true to bring the rank columns back.
+const SHOW_RANKS = false;
 const SAVED = "rankings-ui"; // UI state kept for the trip to a country profile and back
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const letterOf = (name: string) => { const c = norm(name).charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : "#"; };
@@ -183,9 +187,9 @@ export function Rankings() {
     const r = ranks.get(c.country_id);
     return (
       <tr key={c.country_id} className={`rank-row group border-b border-line ${sel ? "is-selected" : ""}`}>
-        {mode === "ranked" && <td className="sticky-col left-0 w-12 py-1.5 pr-2 text-right text-small text-muted num">{r ?? "–"}</td>}
-        <th scope="row" className={`sticky-col ${mode === "ranked" ? "left-12" : "left-0"} min-w-[124px] max-w-[240px] py-1.5 pl-3 pr-3 text-left font-normal lg:min-w-[180px]`}>{countryCell(c)}</th>
-        {mode === "ranked" && previous && <>
+        {SHOW_RANKS && mode === "ranked" && <td className="sticky-col left-0 w-12 py-1.5 pr-2 text-right text-small text-muted num">{r ?? "–"}</td>}
+        <th scope="row" className={`sticky-col ${SHOW_RANKS && mode === "ranked" ? "left-12" : "left-0"} min-w-[124px] max-w-[240px] py-1.5 pl-3 pr-3 text-left font-normal lg:min-w-[180px]`}>{countryCell(c)}</th>
+        {SHOW_RANKS && mode === "ranked" && previous && <>
           <td className="hist-col px-2 py-1.5"><PreviousRank change={changes.get(c.country_id)} /></td>
           <td className="hist-col px-2 py-1.5"><Movement change={changes.get(c.country_id)} /></td>
         </>}
@@ -200,7 +204,7 @@ export function Rankings() {
 
   const groupRow = (L: string) => (
     <tr key={`g-${L}`} aria-hidden="false">
-      <th colSpan={columns.length + (mode === "ranked" ? 4 : 1)} scope="rowgroup" data-letter={L} className="az-head scroll-mt-32 border-b border-line pb-1.5 pt-5 pl-3 text-left text-small font-semibold text-ink">{L}</th>
+      <th colSpan={columns.length + (SHOW_RANKS && mode === "ranked" ? 4 : 1)} scope="rowgroup" data-letter={L} className="az-head scroll-mt-32 border-b border-line pb-1.5 pt-5 pl-3 text-left text-small font-semibold text-ink">{L}</th>
     </tr>
   );
 
@@ -211,7 +215,7 @@ export function Rankings() {
     <section id="rankings" aria-labelledby="rankings-h" className="wrap scroll-mt-4">
       <h2 id="rankings-h" tabIndex={-1} className="gra-h mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l text-ink outline-none">Every country, <span className="grad-text">every pillar</span></h2>
       <p className="mt-4 text-body text-muted">
-        Compare country performance across key assessment pillars, explore rankings and scores, and uncover the evidence behind each assessment.
+        Compare country performance across key assessment pillars, explore scores, and uncover the evidence behind each assessment.
       </p>
       <p className="mt-2 text-small text-muted">Select a score to explore its rationale and sources.</p>
 
@@ -227,7 +231,7 @@ export function Rankings() {
             <label key={m} className="relative flex flex-1 cursor-pointer lg:flex-none">
               <input type="radio" name="rank-mode" value={m} checked={mode === m} onChange={() => setMode(m)} className="peer sr-only" />
               <span className="flex w-full items-center justify-center whitespace-nowrap px-2.5 lg:px-3.5 text-small font-semibold text-muted transition-colors hover:text-ink">
-                {m === "ranked" ? "Ranked" : "A–Z"}
+                {m === "ranked" ? "By score" : "A–Z"}
               </span>
             </label>
           ))}
@@ -241,7 +245,7 @@ export function Rankings() {
             ...bands.map((b, i) => ({ value: String(i), label: b.label, hint: `${b.min}–${b.max}`, swatch: b.fill, meta: `${bandCounts[i]}`, disabled: bandCounts[i] === 0 })),
             ...(filterBand && singleBand == null ? [{ value: "multi", label: "Several levels", disabled: true }] : []),
           ]} />
-        <Select label="Rank by" value={measure} minMenuWidth={240} className="col-span-10 min-w-0 [&>span]:sr-only lg:w-auto lg:[&>span]:not-sr-only [&>button]:lg:w-[230px]"
+        <Select label="Sort by" value={measure} minMenuWidth={240} className="col-span-10 min-w-0 [&>span]:sr-only lg:w-auto lg:[&>span]:not-sr-only [&>button]:lg:w-[230px]"
           onChange={(v) => { setMeasure(v); setDir("desc"); setMode("ranked"); }}
           options={[...columns].reverse().map((c) => ({ value: c.key, label: c.label }))} />
         <div className="col-span-20 flex flex-wrap items-center gap-x-3 lg:contents">
@@ -292,11 +296,11 @@ export function Rankings() {
         <div className="rank-scroll mt-5 hidden overflow-x-auto md:block xl:overflow-visible">
           <table className="rank-table w-full border-collapse">
             <caption className="sr-only">
-              {meta.index_name}: {mode === "az" ? "countries A to Z" : `ranked on ${rankLabel}, ${dir === "desc" ? "highest first" : "lowest first"}`}. Select a score for its rationale and sources.
+              {meta.index_name}: {mode === "az" ? "countries A to Z" : `sorted by ${rankLabel}, ${dir === "desc" ? "highest first" : "lowest first"}`}. Select a score for its rationale and sources.
             </caption>
             <thead className="z-10 xl:sticky xl:top-0">
               <tr className="border-b border-line-strong">
-                {mode === "ranked" && (
+                {SHOW_RANKS && mode === "ranked" && (
                   <th scope="col" className="sticky-col left-0 w-12 pb-2 pr-1 text-right align-bottom text-caption font-semibold leading-tight text-ink-2">
                     {/* rank order is the measure's order: rank 1 first = highest score first */}
                     <button type="button" onClick={() => setDir((d) => (d === "desc" ? "asc" : "desc"))} title="Sort by rank"
@@ -305,8 +309,8 @@ export function Rankings() {
                     </button>
                   </th>
                 )}
-                <th scope="col" className={`sticky-col ${mode === "ranked" ? "left-12" : "left-0"} pb-2 pl-3 text-left align-bottom text-caption font-semibold leading-tight text-ink-2`}>Country</th>
-                {mode === "ranked" && previous && <>
+                <th scope="col" className={`sticky-col ${SHOW_RANKS && mode === "ranked" ? "left-12" : "left-0"} pb-2 pl-3 text-left align-bottom text-caption font-semibold leading-tight text-ink-2`}>Country</th>
+                {SHOW_RANKS && mode === "ranked" && previous && <>
                   <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2"><span className="th-label">Previous ranking</span></th>
                   <th scope="col" className="hist-col px-2 pb-2 text-left align-bottom text-caption font-semibold leading-tight text-ink-2"><span className="th-label">Movement vs. previous</span></th>
                 </>}
@@ -316,7 +320,7 @@ export function Rankings() {
                       {/* --hc: the longer line of the label's best two-line split, so every header wraps to two lines (Ideation 2, 2026-12-15) */}
                       <span className="th-label" style={{ "--hc": twoLineWidth(col.label) + 1 } as React.CSSProperties}>{col.label}</span>
                       <ChevronDown size={13} className={`mb-px shrink-0 transition-transform ${sortedCol === col.key ? "text-ink" : "text-transparent group-hover/s:text-muted"} ${sortedCol === col.key && dir === "asc" ? "rotate-180" : ""}`} />
-                      <span className="sr-only">{sortedCol === col.key ? `, sorted ${dir === "desc" ? "highest first" : "lowest first"}. Select to reverse` : ". Select to rank by this"}</span>
+                      <span className="sr-only">{sortedCol === col.key ? `, sorted ${dir === "desc" ? "highest first" : "lowest first"}. Select to reverse` : ". Select to sort by this"}</span>
                     </button>
                   </th>
                 ))}
@@ -330,7 +334,7 @@ export function Rankings() {
               })}
               {pinned && (
                 <Fragment>
-                  <tr aria-hidden><td colSpan={columns.length + (mode === "ranked" ? 4 : 1)} className="py-1 text-center text-caption text-muted">· · ·</td></tr>
+                  <tr aria-hidden><td colSpan={columns.length + (SHOW_RANKS && mode === "ranked" ? 4 : 1)} className="py-1 text-center text-caption text-muted">· · ·</td></tr>
                   {renderRow(pinned)}
                 </Fragment>
               )}
@@ -353,7 +357,7 @@ export function Rankings() {
                 {newGroup && <li data-letter={L} className="scroll-mt-28 border-b border-line pb-1 pt-4 text-small font-semibold text-ink">{L}</li>}
                 <li className={`border-b border-line ${c.country_id === selectedId ? "bg-sunken" : ""}`}>
                   <div className="flex items-center gap-2 py-2.5 pr-1">
-                    {mode === "ranked" && <span className="w-8 shrink-0 text-right text-small text-muted num">{ranks.get(c.country_id) ?? "–"}</span>}
+                    {SHOW_RANKS && mode === "ranked" && <span className="w-8 shrink-0 text-right text-small text-muted num">{ranks.get(c.country_id) ?? "–"}</span>}
                     <Link href={`/country/${c.slug}`} onClick={remember} className="tap min-w-0 flex-1 pl-1 text-body font-semibold leading-snug text-ink">{c.name}</Link>
                     <span className="shrink-0" title={b ? `${b.label} (${b.min}–${b.max})` : undefined}>
                       {v != null && b ? <><ScoreChipCell value={whole(v)} fill={b.fill} ink={b.ink} composite={measure === COMPOSITE} /><span className="sr-only">, {b.label} band</span></> : <span className="text-caption text-muted">Not available</span>}
@@ -364,7 +368,7 @@ export function Rankings() {
                   </div>
                   {open && (
                     <div className="pb-3 pl-10 pr-2">
-                      {mode === "ranked" && previous && (
+                      {SHOW_RANKS && mode === "ranked" && previous && (
                         <dl className="grid">
                           <div className="flex items-center justify-between gap-3 border-t border-line py-1.5">
                             <dt className="text-small text-ink-2">Previous ranking</dt>
@@ -398,13 +402,13 @@ export function Rankings() {
 
       {/* what the previous-period columns compare with, and who isn't in the table */}
       <div className="mt-4 grid gap-1 text-caption leading-relaxed text-muted">
-        {mode === "ranked" && previous && (
+        {SHOW_RANKS && mode === "ranked" && previous && (
           <p>{previous
             ? <>Previous ranking and movement compare {rankLabelInText} ranks with the {formatAsOf(previous.as_of)} assessment. Movement is shown only when the same countries were ranked in both.</>
             : <>Previous ranking and movement will appear once an earlier assessment period has been published.</>}</p>
         )}
-        {mode === "ranked" && unranked > 0 && <p>{nCountries(unranked)} without a {rankLabelInText} score {unranked === 1 ? "is" : "are"} not ranked.</p>}
-        {notAssessed.length > 0 && <p>In the assessment scope, not yet assessed: {notAssessed.map((x) => x.name).join(", ")}. {notAssessed.length === 1 ? "It has" : "They have"} no scores or rankings yet.</p>}
+        {mode === "ranked" && unranked > 0 && <p>{nCountries(unranked)} without a {rankLabelInText} score {unranked === 1 ? "is" : "are"} not listed.</p>}
+        {notAssessed.length > 0 && <p>In the assessment scope, not yet assessed: {notAssessed.map((x) => x.name).join(", ")}. {notAssessed.length === 1 ? "It has" : "They have"} no scores yet.</p>}
       </div>
 
       {/* footer: how much is showing, and more */}

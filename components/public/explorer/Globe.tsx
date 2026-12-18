@@ -341,7 +341,7 @@ export function Globe({ ref, items, bands, neutral, activeBands, selectedId, onS
       {drawing && (
         <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className={`relative block ${viewZoom > 1.02 ? "overflow-hidden" : "overflow-visible"}`}
           role={explore ? "img" : undefined} aria-hidden={explore ? undefined : true}
-          aria-label={explore ? `Globe of the ${items.length} assessed countries${neutral ? "" : ", coloured by score band"}. For keyboard and screen-reader access to countries, use the search or the rankings list.` : undefined}>
+          aria-label={explore ? `Globe of the ${items.length} assessed countries${neutral ? "" : ", coloured by score band"}. For keyboard and screen-reader access to countries, use the search or the country list.` : undefined}>
           <defs>
             {/* unassessed land in score modes: neutral grey with a fine hatch, never a band */}
             <pattern id={id("gl-unassessed")} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
