@@ -1839,7 +1839,7 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 /* ── footer: Contact Us as a navy band ── */
 .i2-footer { position: relative; overflow: hidden; color: #ffffff; background:
   radial-gradient(50% 80% at 100% 0%, rgb(0 105 179 / .35), transparent 70%), radial-gradient(40% 60% at 0% 100%, rgb(149 193 31 / .12), transparent 70%), #030749;
-  box-shadow: 0 0 0 100vmax #030749; clip-path: inset(0 -100vmax); padding-top: clamp(64px, 8vw, 104px); }
+  box-shadow: 0 0 0 100vmax #030749; clip-path: inset(0 -100vmax); padding-top: clamp(64px, 8vw, 104px); padding-bottom: clamp(56px, 7vw, 96px); }
 .i2-foot-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid rgb(255 255 255 / .16); }
 .i2-foot-h { font-size: clamp(2.1rem, 3.9vw, 3.6rem); font-weight: 300; line-height: 1.04; letter-spacing: -0.04em; color: #ffffff; }
 .i2-totop { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .3); border-radius: 8px;

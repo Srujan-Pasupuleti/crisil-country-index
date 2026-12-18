@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ArrowUpRight } from "@/components/ui/icons";
-import { HERO_TOPIC } from "./hero/topic";
 
 /** Contact details for the index's two partners, at the end of the home page, after the
  *  closing card (user request 2026-11-27: option 1 of the placements suggested; all five
@@ -19,8 +18,8 @@ const CONTACTS: Contact[] = [
 
 /** Ideation 2 (2026-12-15, user: "I don't like the footer"): Contact Us is the page's footer, a
  *  full-width navy band: the heading with a "Back to top" link, the two organisations in two
- *  columns (role, logo on a white chip, name, email and website as ruled rows), and the index's
- *  name as a large faint wordmark along the bottom edge (decorative). */
+ *  columns (role, logo on a white chip, name, email and website as ruled rows).
+ *  (The faint index-name wordmark along the bottom was removed at the user's request, 2026-12-18.) */
 export function ContactStrip() {
   return (
     <section aria-labelledby="contact-h" className="i2-footer">
@@ -60,7 +59,6 @@ export function ContactStrip() {
           ))}
         </ul>
       </div>
-      <p aria-hidden className="i2-wordmark">{HERO_TOPIC}</p>
     </section>
   );
 }
