@@ -11,12 +11,16 @@ import Link from "next/link";
  *    the pillar list can stick below it.
  *  - Hidden, it is `inert` (nothing in it can be focused or read); shown, its breadcrumb link
  *    works like the real one. The page's own <h1> stays the heading. */
-export function CountryStickyBar({ name, flag, meta }: { name: string; flag: string | null; meta: string[] }) {
+/*  Also used by the methodology page (2026-12-18, user: "use the same design for methodology page
+ *  header"): `crumb` is the breadcrumb's parent link, `titleId` the id of the page's own <h1>. */
+export function CountryStickyBar({ name, flag, meta, crumb = { href: "/#map", label: "Country scorecards" }, titleId = "country-title" }: {
+  name: string; flag: string | null; meta: string[]; crumb?: { href: string; label: string }; titleId?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const title = document.getElementById("country-title");
+    const title = document.getElementById(titleId);
     const el = ref.current;
     if (!title || !el) return;
     const root = document.documentElement;
@@ -40,14 +44,14 @@ export function CountryStickyBar({ name, flag, meta }: { name: string; flag: str
       window.removeEventListener("resize", onScroll);
       root.style.removeProperty("--country-head-h");
     };
-  }, []);
+  }, [titleId]);
 
   return (
     <div ref={ref} className="country-sticky" data-shown={shown || undefined} inert={!shown}>
       <div className="wrap py-3">
         <nav aria-label="Breadcrumb" className="text-caption">
           <ol className="flex flex-wrap items-center gap-2 text-[rgb(255_255_255/0.6)]">
-            <li><Link href="/#map" className="tap transition-colors hover:text-white">Country scorecards</Link></li>
+            <li><Link href={crumb.href} className="tap transition-colors hover:text-white">{crumb.label}</Link></li>
             <li aria-hidden>/</li>
             <li aria-current="page" className="text-[rgb(255_255_255/0.9)]">{name}</li>
           </ol>

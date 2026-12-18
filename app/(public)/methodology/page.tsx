@@ -10,7 +10,7 @@ import { allBands, formatAsOfShort, countWord, dashRanges } from "@/lib/bands";
 import { Prose } from "@/components/public/Prose";
 import { NotPublished } from "@/components/public/NotPublished";
 import { SectionNav } from "@/components/public/methodology/SectionNav";
-import { StickyPageHead } from "@/components/public/methodology/StickyPageHead";
+import { CountryStickyBar } from "@/components/public/country/CountryStickyBar";
 import { ScaleStrip, stripSteps } from "@/components/public/ScaleStrip";
 import { Bank, Caret, ChevronRight, Database, Leaf, FadersHorizontal, FileCheck, Files, GlobeGrid, Info, Scales, Search, Stack } from "@/components/ui/icons";
 
@@ -62,33 +62,35 @@ export default async function MethodologyPage() {
   const span = meta.score_max - meta.score_min;
 
   return (
-    <article className="wrap pb-16 pt-6 sm:pt-10">
-      {/* Breadcrumb and title stay at the top while scrolling (user request 2026-11-26); the
-       * intro and meta line scroll away under them. The divider follows: it is drawn under the
-       * sticky bar once the page's own divider (below the meta line) has scrolled past. */}
-      <StickyPageHead>
-        <nav aria-label="Breadcrumb" className="text-small text-muted">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href="/" className="tap transition-colors hover:text-ink">{meta.index_name}</Link></li>
-            <li aria-hidden>/</li>
-            <li aria-current="page" className="text-ink-2">Methodology</li>
-          </ol>
-        </nav>
-        {/* the home page's section headline style (24px Bold, 32px from 640px) */}
-        <h1 className="gra-h no-rule mt-3 text-heading-m font-bold leading-tight tracking-tight sm:text-heading-l">Methodology</h1>
-      </StickyPageHead>
-      <div className="page-head-rest rule-green border-b pb-10">
-        <p className="text-lead leading-relaxed text-ink-2">
-          Understand how countries are assessed, how scores are assigned and the evidence behind the Country Index.
-        </p>
-        <p className="mt-4 text-small text-muted num">
-          {/* "Updated monthly" replaced the Updates & reporting period section (2026-11-26) */}
-          {/* the update dates are in "About the index" (2026-12-14: said once) */}
-          Reporting period {periodShort}<span aria-hidden> · </span>Updated monthly<span aria-hidden> · </span>{pillars.length} pillars<span aria-hidden> · </span>Scale {meta.score_min}–{meta.score_max}
-          {sample && <><span aria-hidden> · </span>Sample data — not a Crisil assessment</>}
-        </p>
-      </div>
+    <article className="pb-16">
+      {/* Same header as the country pages (user request 2026-12-18): the dark hero with its grid,
+       * then the compact navy bar pinned at the top once the title has scrolled away. */}
+      <CountryStickyBar name="Methodology" flag={null} titleId="method-title" crumb={{ href: "/", label: meta.index_name }}
+        meta={[`Reporting period ${periodShort}`, "Updated monthly", ...(sample ? ["Sample data — not a Crisil assessment"] : [])]} />
+      <header className="country-hero">
+        <div aria-hidden className="country-hero-grid" />
+        <div className="wrap relative py-8 lg:py-10">
+          <nav aria-label="Breadcrumb" className="text-small">
+            <ol className="flex flex-wrap items-center gap-2 text-[rgb(255_255_255/0.6)]">
+              <li><Link href="/" className="tap transition-colors hover:text-white">{meta.index_name}</Link></li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="text-[rgb(255_255_255/0.9)]">Methodology</li>
+            </ol>
+          </nav>
+          <h1 id="method-title" className="mt-5 text-title font-semibold leading-[1.05] tracking-[-0.03em] text-white">Methodology</h1>
+          <p className="mt-2 text-small text-[rgb(255_255_255/0.6)] num">
+            {/* "Updated monthly" replaced the Updates & reporting period section (2026-11-26) */}
+            {/* the update dates are in "About the index" (2026-12-14: said once) */}
+            Reporting period {periodShort}<span aria-hidden> · </span>Updated monthly<span aria-hidden> · </span>{pillars.length} pillars<span aria-hidden> · </span>Scale {meta.score_min}–{meta.score_max}
+            {sample && <><span aria-hidden> · </span>Sample data — not a Crisil assessment</>}
+          </p>
+          <p className="mt-5 text-body leading-relaxed text-[rgb(255_255_255/0.8)]">
+            Understand how countries are assessed, how scores are assigned and the evidence behind the Country Index.
+          </p>
+        </div>
+      </header>
 
+      <div className="wrap">
       <div className="method-layout pt-10">
         <SectionNav items={[...SECTIONS]} />
         <div className="min-w-0">
@@ -307,6 +309,7 @@ export default async function MethodologyPage() {
           {sample && <p className="mt-4 text-small font-semibold text-ink">Sample data — not a Crisil assessment</p>}
         </Section>
         </div>
+      </div>
       </div>
     </article>
   );

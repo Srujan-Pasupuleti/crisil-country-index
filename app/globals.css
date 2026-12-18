@@ -1191,11 +1191,11 @@ button.score-cell:hover .rank-score { box-shadow: inset 0 0 0 1px color-mix(in s
 /* methodology page (Figma 16:72019): sticky "on this page" tabs beside the sections.
  * Wide screens: a 240px column, 40px from the 1000px content. Narrow: a sticky scrolling row. */
 /* Everything sticky stacks: an administrator's preview bar (--preview-h), then the page's
- * breadcrumb + title (.page-head; its height is published as --page-head-h by
- * StickyPageHead.tsx), then the tabs. --stick is where the tabs and section jumps start. */
+ * pinned navy bar (CountryStickyBar, same as the country pages since 2026-12-18; it publishes
+ * --country-head-h while shown), then the tabs. --stick is where the tabs and section jumps start. */
 .page-head { position: sticky; top: var(--preview-h, 0px); z-index: 30; padding: 16px 0 12px; background: var(--bg); border-bottom: 1px solid transparent; }
 .page-head[data-stuck] { border-bottom-color: var(--rule-green); }
-.method-layout { --stick: calc(var(--preview-h, 0px) + var(--page-head-h, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); }
+.method-layout { --stick: calc(var(--preview-h, 0px) + var(--country-head-h, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); }
 .method-nav { position: sticky; top: var(--stick); z-index: 20; align-self: start; margin-bottom: 32px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .method-nav ul { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .method-nav ul::-webkit-scrollbar { display: none; }
@@ -1235,7 +1235,7 @@ button.score-cell:hover .rank-score { box-shadow: inset 0 0 0 1px color-mix(in s
 }
 
 /* an administrator's preview bar is sticky too: the methodology page's sticky parts sit below
- * it. These are first-paint estimates; StickyPageHead.tsx measures the bar and sets the exact
+ * it. These are first-paint estimates; CountryStickyBar.tsx measures the bar and sets the exact
  * --preview-h inline on <body>, which wins once the page is interactive. */
 body:has(.preview-bar) { --preview-h: 64px; }
 @media (width >= 64rem) { body:has(.preview-bar) { --preview-h: 48px; } }
@@ -2222,3 +2222,6 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .tickbar--scaled i.mark { flex-basis: max(2px, calc(100cqw / var(--tb-n, 40) * .25)); }
 /* "Change vs. previous" score column (2026-12-18): after Country, where rank movement used to be */
 .rank-table .change-col { border-right: 1px solid var(--line); }
+/* the comparison table's sticky header is opaque (2026-12-18: rows showed through it on scroll);
+   white like the panel it sits in, so nothing changes until it sticks */
+.i2 .i2-stage #rankings .rank-table thead th, .i2 .i2-stage #rankings .rank-table thead th.composite-col { background-color: #ffffff; }
