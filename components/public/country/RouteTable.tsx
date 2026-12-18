@@ -10,13 +10,13 @@ type Ref = KpiScore["references"][number];
 /** Which route a source belongs to. The workbook labels each source line with the route it
  *  supports ("Rooftop solar: https://…" → publisher "Rooftop solar"); the labels don't always
  *  match the route names exactly, so they are compared loosely (case, plural "s") with a few
- *  known aliases. Unmatched sources still appear in the pillar's Sources section. */
+ *  known aliases. */
 const ALIASES: Record<string, string> = { "green power exchange": "green power trading", rec: "recs" };
 const norm = (t: string) => { const x = t.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim(); return ALIASES[x] ?? x; };
 const same = (label: string, route: string) => { const a = norm(label), b = norm(route); return a === b || a.replace(/s$/, "") === b.replace(/s$/, ""); };
 
 /* A by-route KPI's routes: score and finding per route, and — one click away, under the row it
- * explains — that route's rationale and its sources (as well as in the pillar's Sources list). Each route name with a rationale is a button
+ * explains — that route's rationale and its sources. Each route name with a rationale is a button
  * (aria-expanded) that shows or hides a full-width row beneath it; routes without one are
  * plain text. Clicking anywhere on the row also toggles it, as a larger target. */
 export function RouteTable({ name, routes, references = [] }: { name: string; routes: Route[]; references?: Ref[] }) {

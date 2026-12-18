@@ -10,6 +10,9 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Country page: the shared "Sources (n)" list under a pillar's indicators removed** (branch `preview`;
+  user request): each procurement route's row in the indicator's route table already shows its sources.
+  Indicators with their own sources keep their lists. `KpiBreakdown.tsx`, comments in `RouteTable.tsx`.
 - **Hero headline: "Corporate Sourcing Index" on its own line**, pushed straight to `main` at the user's
   request. `HeroI2.tsx` (topic span is a block line), `.i2-hero-title` max-width 980px so line one fits.
 - **Pushed live** (user: "push it"): `preview` merged into `main` (full-width intro text).

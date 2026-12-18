@@ -31,10 +31,12 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = 
   // each slice starts where the previous indicator's ended, so the pies read as one pie
   // of the pillar split across its rows (as on the methodology page)
   const starts = pieStarts(kpis.map((k) => k.def));
-  // Sources (client request 2026-12-11): where every indicator that lists sources lists the
-  // same ones (e.g. Policy and regulatory landscape), they are shown once, below the
-  // indicators. Where indicators have their own sources (e.g. Corporate RE market), each keeps
-  // its own list, as before. Either way each link appears once per list.
+  // Sources: where every indicator that lists sources lists the same ones (e.g. Policy and
+  // regulatory landscape), no list repeats them; each procurement route's row in the
+  // indicator's route table (the accordion) shows its own sources. (A shared list below the
+  // indicators, client request 2026-12-11, was removed at the user's request 2026-12-18.)
+  // Where indicators have their own sources (e.g. Corporate RE market), each keeps its own
+  // list, as before. Each link appears once per list.
   const refKey = (ref: { url?: string | null; title?: string; publisher?: string | null }) => ref.url || `${ref.title}|${ref.publisher}`;
   const dedupe = <T extends { url?: string | null; title?: string; publisher?: string | null }>(refs: T[]) => {
     const seen = new Set<string>();
@@ -43,7 +45,6 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = 
   const lists = kpis.map((k) => k.score?.references ?? []).filter((r) => r.length > 0);
   const signature = (refs: typeof lists[number]) => [...new Set(refs.map(refKey))].sort().join("\n");
   const shared = lists.length > 1 && lists.every((r) => signature(r) === signature(lists[0]));
-  const sources = shared ? dedupe(lists[0]) : [];
   return (
     <>
     <ol className="kpi-list" style={{ "--tint": colour } as React.CSSProperties}>
@@ -109,13 +110,6 @@ export function KpiBreakdown({ kpis, levels, max, min, compact = false, scale = 
         );
       })}
     </ol>
-    {sources.length > 0 && (
-      <section className="mt-6">
-        {/* the same sub-heading style as "Indicators" above */}
-        <h4 className="text-lead font-semibold leading-snug tracking-[-0.01em] text-ink">Sources <span className="num">({sources.length})</span></h4>
-        <div className="mt-3"><SourceBadges refs={sources} /></div>
-      </section>
-    )}
     </>
   );
 }
