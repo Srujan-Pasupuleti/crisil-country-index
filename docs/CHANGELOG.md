@@ -10,6 +10,10 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Fix: methodology/country pages showed the home page's sky fade and a flat block behind the title
+  after navigating from the home page** (branch `preview`; user report). Next keeps the home page (hidden)
+  in the DOM, so `.i2:not(:has(#hero))` failed: the fade now sits on `.i2-hero-pinwrap`, `.i2` is plain
+  #f9f9f9. The sticky `.page-head` is transparent until stuck. `app/globals.css`.
 - **Pushed live** (user: "yes"): `preview` → `main` (navigation crash fix).
 - **Fix: "This page couldn't load" when leaving the home page on desktop** (branch `preview`; reported on
   Vercel). The hero's GSAP scroll pin wrapped `#hero` in a pin-spacer, so React's client navigation hit

@@ -2212,3 +2212,12 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
    hero and the hero sticks to the top while the page scrolls through that extra height */
 .i2-hero-pinwrap.is-held::after { content: ""; display: block; height: 55vh; } /* in the content box: sticky moves within it, not padding */
 .i2-hero-pinwrap.is-held > #hero { position: sticky; top: 0; }
+/* (2026-12-18) The sky fade now lives on the home hero's own wrapper, not on .i2 with a
+   :has(#hero) test: after a client navigation Next keeps the home page in the DOM (hidden), so
+   :has(#hero) still matched and the methodology and country pages showed the home fade. */
+.i2, .i2:not(:has(#hero)) { background: #f9f9f9; }
+.i2-hero-pinwrap { background: radial-gradient(100% 70vh at 50% 0%, var(--i2-sky-bg) 0%, #f9f9f9 100%) no-repeat, #f9f9f9; }
+/* the sticky title bar is filled only once it is stuck over content; before that it is
+   see-through, so it never shows as a block on the page ground (user request 2026-12-18) */
+.i2 .page-head { background: transparent; transition: background-color .15s ease; }
+.i2 .page-head[data-stuck] { background: #f9f9f9; }
