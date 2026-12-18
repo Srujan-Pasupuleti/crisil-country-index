@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Score change since the previous period, back in the comparison table.** Each score (pillars and overall) gets a small ▲/▼ with the points gained or lost, or a dash when unchanged, against the latest earlier published period of the same kind; tooltip and screen-reader text say "Up n since <date>". Shown only when such a period exists (real data is never compared with sample). `components/public/explorer/Rankings.tsx` (`ScoreDelta`), `app/globals.css`.
+
 - **No rank numbers anywhere** (user request, local batch). Home list and feature card ("#1", "#1 of 3 ·",
   previous-ranking lines), table (`SHOW_RANKS = false` in `Rankings.tsx`: no Rank, Previous ranking or
   Movement columns; "Ranked" → "By score", "Rank by" → "Sort by"), search options, explorer panel, country

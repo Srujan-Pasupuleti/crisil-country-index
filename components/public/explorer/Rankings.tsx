@@ -157,20 +157,36 @@ export function Rankings() {
   // the tables show scores as whole numbers (ranking and bands still use the exact score)
   const whole = (n: number) => String(Math.round(n));
 
+  // change since the previous comparable published period (user request 2026-12-18, in place of
+  // rank movement): the published score then, for this country and measure, or null. Nothing
+  // is inferred: no earlier period of the same kind (real vs sample) means no arrows at all.
+  const prevScoreOf = (c: SummaryCountry, key: string): number | null => {
+    const pc = previous?.countries.find((x) => x.country_id === c.country_id);
+    if (!pc) return null;
+    return key === COMPOSITE ? pc.composite_score : (pc.scores[key] ?? null);
+  };
+  const deltaOf = (c: SummaryCountry, key: string): number | null => {
+    const v = scoreOf(c, key), pv = prevScoreOf(c, key);
+    return v == null || pv == null ? null : Number(whole(v)) - Number(whole(pv));
+  };
   const scoreCell = (c: SummaryCountry, key: string, label: string, composite = false) => {
     const v = scoreOf(c, key);
     if (v == null) return <span className="text-caption text-muted">Not available</span>;
+    const dl = previous ? <ScoreDelta delta={deltaOf(c, key)} since={formatAsOf(previous.as_of)} /> : null;
     const b = bandFor(v, meta.score_bands);
     // a softly tinted chip: the number is the content, the band only tints it (named in
     // the shared legend above, in the hover title and in the accessible name)
     const chip = <ScoreChipCell value={whole(v)} fill={b.fill} ink={b.ink} composite={composite} />;
     const hint = `${label}: ${whole(v)} · ${b.label} (${b.min}–${b.max})`;
-    if (key === COMPOSITE) return <span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, overall score ${whole(v)}, ${b.label} band`} role="img">{chip}</span>;
+    if (key === COMPOSITE) return <span className="score-with-delta"><span className="score-cell flex px-1 py-0.5" title={hint} aria-label={`${c.name}, overall score ${whole(v)}, ${b.label} band`} role="img">{chip}</span>{dl}</span>;
     return (
-      <button type="button" onClick={(e) => openScore(c.country_id, key, e.currentTarget)} title={`${hint}. Select for rationale and sources`}
-        aria-label={`${c.name}, ${label}: ${whole(v)}, ${b.label} band. Open rationale and sources`}
-        data-active={activeScore?.countryId === c.country_id && activeScore.pillarId === key ? "" : undefined}
-        className="score-cell flex px-1 py-0.5">{chip}</button>
+      <span className="score-with-delta">
+        <button type="button" onClick={(e) => openScore(c.country_id, key, e.currentTarget)} title={`${hint}. Select for rationale and sources`}
+          aria-label={`${c.name}, ${label}: ${whole(v)}, ${b.label} band. Open rationale and sources`}
+          data-active={activeScore?.countryId === c.country_id && activeScore.pillarId === key ? "" : undefined}
+          className="score-cell flex px-1 py-0.5">{chip}</button>
+        {dl}
+      </span>
     );
   };
 
@@ -454,6 +470,21 @@ function Movement({ change }: { change?: RankChange }) {
   return (
     <span className={`rank-move num ${up ? "is-up" : "is-down"}`} title={`${Math.abs(m)} ${Math.abs(m) === 1 ? "place" : "places"} ${up ? "up" : "down"} since the previous assessment`}>
       <svg aria-hidden width="9" height="8" viewBox="0 0 9 8" fill="currentColor">{up ? <path d="M4.5 0 9 8H0z" /> : <path d="M4.5 8 0 0h9z" />}</svg>{Math.abs(m)}<span className="sr-only"> {Math.abs(m) === 1 ? "place" : "places"} {up ? "up" : "down"}</span>
+    </span>
+  );
+}
+
+/** Score change since the previous published period: a small triangle and the points, green up,
+ *  orange down, a dash when unchanged; the direction is also in words, so colour is never the
+ *  only signal. "—" when this score wasn't published then. */
+function ScoreDelta({ delta, since }: { delta: number | null; since: string }) {
+  if (delta == null) return <span className="score-delta is-none" title={`Not available for ${since}`}>—<span className="sr-only">, no score for {since}</span></span>;
+  if (delta === 0) return <span className="score-delta is-same num" title={`Unchanged since ${since}`}><span aria-hidden>–</span><span className="sr-only">, unchanged since {since}</span></span>;
+  const up = delta > 0, n = Math.abs(delta);
+  return (
+    <span className={`score-delta num ${up ? "is-up" : "is-down"}`} title={`${up ? "Up" : "Down"} ${n} since ${since}`}>
+      <svg aria-hidden width="8" height="7" viewBox="0 0 9 8" fill="currentColor">{up ? <path d="M4.5 0 9 8H0z" /> : <path d="M4.5 8 0 0h9z" />}</svg>{n}
+      <span className="sr-only">, {up ? "up" : "down"} {n} {n === 1 ? "point" : "points"} since {since}</span>
     </span>
   );
 }

@@ -2220,3 +2220,8 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 .tickbar--scaled { container-type: inline-size; }
 .tickbar--scaled i { flex: 0 0 calc(100cqw / var(--tb-n, 40) * .4); }
 .tickbar--scaled i.mark { flex-basis: max(2px, calc(100cqw / var(--tb-n, 40) * .25)); }
+/* score change since the previous period, beside each score in the table (2026-12-18) */
+.score-with-delta { display: inline-flex; align-items: center; gap: 6px; }
+.score-delta { display: inline-flex; align-items: center; gap: 3px; min-width: 2.2em; font-size: var(--fs-caption); font-weight: 600; color: var(--muted); }
+.score-delta.is-up { color: var(--move-up); }
+.score-delta.is-down { color: var(--move-down); }
