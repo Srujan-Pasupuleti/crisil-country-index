@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Dark theme: white GRA logo in Partners.** The partners section shows the white, transparent GRA logo with no plate in dark mode, matching the hero and footer. `components/public/PartnerLogoImage.tsx`, `app/globals.css`.
+
 - **Dark theme: arrows and hover text on white buttons visible.** The arrow box on the primary buttons ("Explore methodology", hero CTA), and the hero outline button and back-to-top on hover, used the text colour that is near-white in dark mode; they now use navy. `app/globals.css`.
 
 - **Country scorecards card: the divider beside the country list runs the full height** (user: the line stopped part-way). The list now stretches to the card's height on desktop. `app/globals.css`.
