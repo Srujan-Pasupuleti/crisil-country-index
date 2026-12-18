@@ -1664,7 +1664,7 @@ body:has(.closing-outer[data-home]) .closing-outer:not([data-home]) { display: n
 .i2 {
   --i2-ink: #030749; --i2-ink-2: #353535; --i2-muted: #54595f; --i2-blue: #0069b3; --i2-sky: #00bcf3; --i2-lime: #95c11f;
   --i2-bg: #f9f9f9; --i2-line: rgb(3 7 73 / .12); --i2-line-strong: rgb(3 7 73 / .28);
-  --i2-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --i2-mono: var(--font-open-sans), system-ui, sans-serif; /* was the system monospace; Open Sans since 2026-12-18 */
   --ink: #030749;
   background: var(--i2-bg);
 }
@@ -2210,3 +2210,7 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
 /* hero: the index name bolder than the rest of the headline (user request 2026-12-18) */
 .i2-hero-topic, .i2-hero-topic * { font-weight: 600; }
 .i2 .cl-feature .cl-prev .cl-prev-of { font-weight: 400; color: rgb(255 255 255 / .62); }
+/* the small uppercase labels use Open Sans too, not the system monospace (user request
+   2026-12-18); figures in them keep equal-width digits */
+
+.i2-mono, .i2 .cl-label, .i2 .cl-prev dt, .i2 .i2-hero-chip { font-variant-numeric: tabular-nums; }

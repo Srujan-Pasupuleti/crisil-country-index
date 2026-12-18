@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Small uppercase labels in Open Sans** (were the system monospace; user request): `--i2-mono`
+  now points at Open Sans, with tabular figures. `globals.css` (local batch).
 - **Pillar icons removed** from the country feature card's pillar tiles (artifact comment);
   `components/i2/PillarIcon.tsx` deleted, `CountryListView.tsx` (local batch).
 - **Country feature card: "Previous score" in place of "Previous ranking"** (artifact comment): the
