@@ -10,6 +10,7 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Pushed live** (user: "push"): `preview` → `main` (Policy recommendations placeholder, cards in one row).
 - **Policy cards: all four in one row from 640px up** (two by two on phones), user request. `globals.css`.
 - **Country pages: "Policy recommendations" placeholder section** (branch `preview`; user request), after
   Pillar performance and before the previous/next countries: heading in the Pillar performance style,
