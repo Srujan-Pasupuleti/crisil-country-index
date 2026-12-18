@@ -50,7 +50,7 @@ export function HeroI2({ summary, sample = true }: { summary: IndexSummary; samp
           <span className="i2-hero-topic is-line">{words(HERO_TOPIC)}</span>
         </h1>
         <p className="i2-hero-lead" data-i2-intro>
-          See how well countries enable businesses to buy renewable power, across four pillars, with transparent scoring and public evidence.
+          Explore how effectively countries enable businesses to procure renewable power across four key assessment pillars with transparent scoring, robust methodology, and publicly accessible evidence.
         </p>
         <div className="i2-hero-ctas hero-ctas" data-i2-intro>
           <ExploreCta />
