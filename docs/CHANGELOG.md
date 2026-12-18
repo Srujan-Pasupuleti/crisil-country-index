@@ -10,6 +10,8 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
+- **Theme kept between pages in the preview.** The switch also stores the choice on the tab (`window.name`), read before first paint when localStorage has nothing; the artifact preview's frame didn't keep localStorage between pages, so every page fell back to light. `app/layout.tsx`, `ThemeToggle.tsx`.
+
 - **Dark theme: white EnergyTag and TransitionZero logos.** Made from the coloured files (every pixel white, transparency kept), so all four collaborators show white with no plate in dark mode. `public/logos/*-white.png`, `lib/partners.ts`.
 
 - **Dark theme: white Equatorise and IEEFA logos.** Supplied by the user; trimmed and sized like the coloured versions (`public/logos/*-white.png`), shown with no plate in dark mode via a new `srcDark` field. `lib/partners.ts`, `components/public/PartnerLogoImage.tsx`, `app/globals.css`.
