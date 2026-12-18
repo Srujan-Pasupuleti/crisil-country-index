@@ -159,7 +159,9 @@ function Detail({ r, max, kpiScale, colour, compact = false }: { r: PillarRow; m
               </span>
               <span className="band-chip" style={{ background: r.band.fill, color: r.band.ink }}>{r.band.label}</span>
             </p>
-            <TickBar key={r.id} className="mt-3 tickbar--scaled" value={r.score} max={max} colour={r.band.fill} marker={r.median} height={26} ticks={60} />
+            {/* the same 3px strips on about the same pitch as the pillar list's bars (user, 2026-12-18):
+                more ticks across the wider bar, not wider ticks */}
+            <TickBar key={r.id} className="mt-3" value={r.score} max={max} colour={r.band.fill} marker={r.median} height={26} ticks={compact ? 40 : 116} />
             <p className="mt-2 flex flex-wrap gap-x-2 text-ui leading-[21px] text-muted num">
               <span>Index median:</span>
               {r.median != null && d != null

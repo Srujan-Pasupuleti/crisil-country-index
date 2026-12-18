@@ -2214,12 +2214,6 @@ html.tx-ready .i2 .explore-reveal { opacity: 1; transform: none; }
    2026-12-18); figures in them keep equal-width digits */
 
 .i2-mono, .i2 .cl-label, .i2 .cl-prev dt, .i2 .i2-hero-chip { font-variant-numeric: tabular-nums; }
-/* country page, the chosen pillar's big bar: strips as thick, relative to their spacing, as the
-   pillar list's bars beside it (3px strips on a 7.5px pitch, i.e. 40% of the pitch), however wide
-   the bar is (user request 2026-12-18) */
-.tickbar--scaled { container-type: inline-size; }
-.tickbar--scaled i { flex: 0 0 calc(100cqw / var(--tb-n, 40) * .4); }
-.tickbar--scaled i.mark { flex-basis: max(2px, calc(100cqw / var(--tb-n, 40) * .25)); }
 /* the comparison table's sticky header is opaque (2026-12-18: rows showed through it on scroll);
    white like the panel it sits in, so nothing changes until it sticks */
 .i2 .i2-stage #rankings .rank-table thead th, .i2 .i2-stage #rankings .rank-table thead th.composite-col { background-color: #ffffff; }
