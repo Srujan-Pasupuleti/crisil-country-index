@@ -10,7 +10,9 @@ logging them, run `scripts/changes.sh mark`.
 
 ## 2026-12-18 · Claude chat session
 
-- **Preview: theme carried in the file name.** The real viewer dropped the `?theme=` query too, so each preview page now also has a dark twin (`<page>--dark.html`); links go to the twin while dark is on, and it hands "dark" to the theme script. Preview only. `scripts/artifact-preview/export.py`.
+- **Country page: no green line under the header.** The pillar section right below the dark header lost its green top rule (user request). `components/public/country/PillarExplorer.tsx`.
+
+- **Preview: theme carried in the file name.** The real viewer dropped the `?theme=` query too, so each preview page now also has dark and light twins (`<page>--dark.html`, `--light.html`); links go to the twin of the theme on screen, which hands it to the theme script. Plain names follow the system setting. Preview only. `scripts/artifact-preview/export.py`.
 
 - **Preview: theme carried in the page address.** The artifact viewer loads each page fresh, so neither storage nor `window.name` survived; the preview's link handler now adds `?theme=dark|light` and hands it to the theme script before it runs (localStorage, else `window.__themeHint`). The earlier `window.name` backup was removed: the viewer keeps its own data there. Preview only. `scripts/artifact-preview/export.py`.
 

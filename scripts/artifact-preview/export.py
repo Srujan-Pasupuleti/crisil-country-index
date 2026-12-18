@@ -21,19 +21,20 @@ SRC_FILE = {"/": "index.html", "/methodology": "methodology.html", "/v1": "v1.ht
 # Links inside the site go to the flat files. Runs in the capture phase, before Next's router,
 # so a click never asks a server for the next page.
 # The preview's viewer loads every page fresh: storage, window.name and the address's query don't
-# carry over (seen in the real viewer 2026-12-18), but the file name must. So every page also has a
-# dark twin, <page>--dark.html; links go to the twin while the dark theme is on, and the twin hands
-# "dark" to the site's theme script (localStorage, else window.__themeHint) before it runs.
+# carry over (seen in the real viewer 2026-12-18), but the file name must. So every page also has
+# twins, <page>--dark.html and <page>--light.html; links go to the twin of the theme on screen
+# (chosen, or the system's), which hands it to the site's theme script (localStorage, else window.__themeHint) before it
+# runs. The plain names (the first page opened) follow the visitor's system setting.
 ROUTER = """<script>TURBOPACK_CHUNK_BASE_PATH="./assets/";(function(){var M=%s;
-try{if(/--dark\\.html$/.test(location.pathname)){window.__themeHint="dark";try{if(!localStorage.getItem("theme"))localStorage.setItem("theme","dark")}catch(e){}}else{window.__themeHint="light"}}catch(e){}
-function withTheme(t){var th=document.documentElement.dataset.theme;if(th!=="dark")return t;return t.replace(/\\.html(?=#|$)/,"--dark.html")}
+try{var tw=/--(dark|light)\\.html$/.exec(location.pathname);if(tw){window.__themeHint=tw[1];try{localStorage.setItem("theme",tw[1])}catch(e){}}}catch(e){}
+function withTheme(t){var th=document.documentElement.dataset.theme;if(th!=="dark"&&th!=="light")return t;return t.replace(/\\.html(?=#|$)/,"--"+th+".html")}
 function map(h){if(!h)return null;var u;try{u=new URL(h,"https://x.invalid"+location.pathname)}catch(e){return null}
 if(u.origin!=="https://x.invalid")return null;var p=u.pathname.replace(/\\/+$/,"")||"/";
-var hit=M[p];if(!hit){var b=p.split("/").pop().replace("--dark.html",".html");for(var k in M){if(M[k]===b)hit=b}}
+var hit=M[p];if(!hit){var b=p.split("/").pop().replace(/--(dark|light)\\.html$/,".html");for(var k in M){if(M[k]===b)hit=b}}
 return hit?hit+u.hash:null}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank"||e.metaKey||e.ctrlKey)return;
 var h=a.getAttribute("href");if(h.charAt(0)==="#")return;var t=map(h);if(!t)return;e.preventDefault();e.stopImmediatePropagation();
-var cur=(location.pathname.split("/").pop()||"index.html").replace("--dark.html",".html");if(t.split("#")[0]===cur&&t.indexOf("#")>-1){var el=document.getElementById(t.split("#")[1]);if(el){el.scrollIntoView();return}}
+var cur=(location.pathname.split("/").pop()||"index.html").replace(/--(dark|light)\\.html$/,".html");if(t.split("#")[0]===cur&&t.indexOf("#")>-1){var el=document.getElementById(t.split("#")[1]);if(el){el.scrollIntoView();return}}
 location.href=withTheme(t)},true);
 var P=history.pushState,R=history.replaceState;history.pushState=function(s,t,u){try{return P.call(this,s,t)}catch(e){}};history.replaceState=function(s,t,u){try{return R.call(this,s,t)}catch(e){}};
 })();</script>""" % json.dumps(PAGES)
@@ -61,7 +62,8 @@ for route, name in PAGES.items():
     html = html.replace("<head>", "<head>" + ROUTER, 1)
     html = html.replace("</title>", '</title><meta name="claude:search" content="Preview of the Corporate Sourcing Index website by the Global Renewables Alliance: country rankings, readiness levels, pillar scores, country scorecards and methodology. A working copy of the site for reviewing design changes before they go live."/>', 1)
     open(os.path.join(out, name), "w", encoding="utf-8").write(html)
-    open(os.path.join(out, name.replace(".html", "--dark.html")), "w", encoding="utf-8").write(html)
+    for th in ("dark", "light"):
+        open(os.path.join(out, name.replace(".html", f"--{th}.html")), "w", encoding="utf-8").write(html)
 
 # Next's static files: CSS urls point at ../media/
 shutil.copytree(os.path.join(src, ".next/static"), os.path.join(out, "assets/static"))

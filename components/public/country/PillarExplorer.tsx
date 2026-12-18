@@ -82,7 +82,7 @@ export function PillarExplorer({ rows, min, max, legend, kpiScale }: { rows: Pil
   );
 
   return (
-    <section id="performance" aria-labelledby="perf-h" className="scroll-mt-24 rule-green border-t py-10">
+    <section id="performance" aria-labelledby="perf-h" className="scroll-mt-24 py-10">
       <h2 id="perf-h" className="gra-h text-heading-s font-bold tracking-[-0.02em]">Pillar performance</h2>
       <p className="mt-1 text-ui text-muted">Explore each pillar&rsquo;s performance, rationale and supporting evidence.</p>
 
